@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学基礎 発展:電子の軌道をすべて知る</title>
+    <style>
+        :root {
+            --primary: #4834d4;
+            --primary-d: #3720a8;
+            --accent: #f5a623;
+            --bg: #f4f6fb;
+            --card: #fff;
+            --deep: #6c5ce7;
+            --light: #f8f7ff;
+            --correct: #27ae60;
+            --wrong: #e74c3c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background: var(--bg);
+            margin: 0; padding: 0;
+            line-height: 1.85;
+            color: #222;
+        }
+        canvas#confetti-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .top-banner {
+            background: linear-gradient(135deg, var(--deep), var(--primary));
+            color: #fff;
+            padding: 30px 20px 26px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(72, 52, 212, 0.25);
+        }
+        .top-banner .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .top-banner h1 { margin: 0 0 6px; font-size: 1.6em; font-weight: bold; }
+        .top-banner .subtitle { font-size: 0.95em; opacity: 0.9; }
+        .top-banner .school-tag { margin-top: 12px; font-size: 0.85em; opacity: 0.85; }
+
+        .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+        .intro-box {
+            background: #fff8e7;
+            border: 2px solid #f5a623;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            font-size: 0.95em;
+        }
+        .intro-box p { margin: 0 0 8px; }
+        .intro-box p:last-child { margin-bottom: 0; }
+        .intro-box .emoji { font-size: 1.4em; margin-right: 6px; }
+
+        .toc {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .toc h3 {
+            margin: 0 0 10px;
+            font-size: 1em;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+        .toc ol { margin: 0; padding-left: 22px; }
+        .toc li { margin: 4px 0; font-size: 0.92em; }
+        .toc a { color: #333; text-decoration: none; }
+        .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+        .section {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 26px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 8px;
+            margin: 0 0 18px;
+            font-size: 1.3em;
+        }
+        .section h3 {
+            color: var(--primary-d);
+            border-left: 5px solid var(--deep);
+            padding-left: 12px;
+            margin: 22px 0 12px;
+            font-size: 1.05em;
+        }
+        .section h4 { color: #333; margin: 16px 0 8px; font-size: 0.98em; }
+        .section p { margin: 10px 0; }
+
+        .key-point {
+            background: #fff8e7;
+            border: 1.5px dashed var(--accent);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .key-point .label {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        .analogy {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 0.95em;
+        }
+        .analogy .label {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 0.9em;
+        }
+
+        .step-card {
+            background: var(--light);
+            border-left: 4px solid var(--deep);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+        }
+        .step-card .step-num {
+            display: inline-block;
+            background: var(--deep);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9em;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        th {
+            background: #e8e6ff;
+            color: var(--primary-d);
+            font-weight: bold;
+        }
+
+        .orbital-diagram {
+            background: #f0edff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 14px 0;
+            text-align: center;
+        }
+        .orbital-diagram svg { max-width: 100%; height: auto; }
+        .orbital-diagram .caption {
+            font-size: 0.85em;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        /* 埋め込み図(インフォグラフィック) */
+        .infographic {
+            background: #fff;
+            border: 2px solid #e0dcff;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .infographic img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+        .infographic .caption {
+            font-size: 0.9em;
+            color: #4834d4;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .infographic .sub-caption {
+            font-size: 0.82em;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* ミニテスト */
+        .mini-test { margin: 22px 0 8px; }
+        .mini-test-toggle {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #f5a623, #e67e22);
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(245, 166, 35, 0.3);
+            transition: 0.2s;
+            text-align: left;
+        }
+        .mini-test-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4); }
+        .mini-test-toggle.open {
+            background: linear-gradient(135deg, #7f8c8d, #555);
+            border-radius: 12px 12px 0 0;
+        }
+        .mini-test-toggle .arrow { float: right; transition: transform 0.25s; display: inline-block; }
+        .mini-test-toggle.open .arrow { transform: rotate(180deg); }
+        .mini-test-toggle::before { content: '📝 '; }
+        .mini-test-toggle.passed::before { content: '✅ '; }
+        .mini-test-toggle.passed { background: linear-gradient(135deg, var(--correct), #16a085); }
+
+        .mini-test-body {
+            background: #fffbf5;
+            border: 2px solid #f5a623;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            padding: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+        .quiz-question {
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary);
+        }
+        .quiz-question .q-num {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .quiz-question .q-text { font-weight: bold; margin: 6px 0 10px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+        .quiz-option {
+            padding: 10px 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: #fff;
+        }
+        .quiz-option:hover { border-color: var(--primary); background: #f8f7ff; }
+        .quiz-option.selected { border-color: var(--primary); background: #f8f7ff; }
+        .quiz-option.correct { border-color: var(--correct); background: #e8f5e9; }
+        .quiz-option.wrong { border-color: var(--wrong); background: #ffeaea; }
+        .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.92em;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct { background: #e8f5e9; color: #1b5e20; border-left: 4px solid var(--correct); }
+        .quiz-feedback.wrong { background: #ffeaea; color: #7f1d1d; border-left: 4px solid var(--wrong); }
+
+        .mini-test-submit {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .mini-test-submit:hover { background: var(--primary-d); }
+        .mini-test-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .mini-test-result {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .mini-test-result.show { display: block; animation: slideIn 0.4s ease-out; }
+        .mini-test-result.pass { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #1b5e20; }
+        .mini-test-result.fail { background: linear-gradient(135deg, #fff8e7, #ffe0b2); color: #7a4d00; }
+
+        .highlight-word {
+            background: linear-gradient(transparent 60%, #ffe58f 60%);
+            padding: 0 2px;
+            font-weight: bold;
+        }
+
+        .summary-final {
+            background: linear-gradient(135deg, #fff8e7, #ffe6a5);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-top: 28px;
+            border: 2px solid var(--accent);
+        }
+        .summary-final h2 {
+            border-bottom: 3px solid var(--accent);
+            color: #b45309;
+        }
+
+        .message-to-student {
+            background: linear-gradient(135deg, var(--deep), var(--primary));
+            color: #fff;
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-top: 24px;
+        }
+        .message-to-student h3 {
+            color: #fff;
+            border-left: 5px solid #ffe58f;
+            margin-top: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .top-banner h1 { font-size: 1.35em; }
+            .section { padding: 20px 16px; }
+            table { font-size: 0.82em; }
+            th, td { padding: 6px 6px; }
+        }
+    </style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="top-banner">
+    <div class="tag">CHEMISTRY 発展 / 化学基礎</div>
+    <h1>電子の軌道をすべて知る</h1>
+    <div class="subtitle">s 軌道・p 軌道・d 軌道・f 軌道の世界</div>
+    <div class="school-tag">江原予備校 化学</div>
+</div>
+
+<div class="container">
+
+    <div class="intro-box">
+        <p><span class="emoji">🌱</span><b>このページについて</b></p>
+        <p>教科書では「電子は K殻、L殻、M殻に入っていく」と教わりますね。でも、実はその中身はもっと細かく分かれていて、<b>s 軌道・p 軌道・d 軌道・f 軌道</b> という4種類の「小部屋」があるのです。</p>
+        <p>このページでは、それぞれの軌道について丁寧に解説していきます。各単元の最後には <b>折りたたみ式のミニテスト</b> をつけましたので、理解できたか確認してみてください。全問正解すると花吹雪でお祝いします 🎉</p>
+        <p style="margin-top:14px; font-size:0.9em; color:#666;">※このページは化学基礎の発展内容です。無理せず、ご自身のペースで読み進めてください。</p>
+    </div>
+
+    <div class="toc">
+        <h3>📖 このページで学ぶこと</h3>
+        <ol>
+            <li><a href="#sec-overview">全体像 ─ 電子軌道の4種類</a></li>
+            <li><a href="#sec-shell">電子殻(K, L, M, N …)と軌道の関係</a></li>
+            <li><a href="#sec-s">s 軌道 ─ まんまるの球</a></li>
+            <li><a href="#sec-p">p 軌道 ─ ダンベル型 3方向</a></li>
+            <li><a href="#sec-d">d 軌道 ─ 四つ葉のクローバー型 5方向</a></li>
+            <li><a href="#sec-f">f 軌道 ─ 花びら型 7方向</a></li>
+            <li><a href="#sec-energy">エネルギー順序 ─ なぜ 3d より 4s が低いのか</a></li>
+            <li><a href="#sec-bond">軌道と化学結合 ─ σ結合とπ結合</a></li>
+            <li><a href="#sec-examples">実例で確認 ─ Na と Fe の電子配置</a></li>
+            <li><a href="#sec-summary">全体のまとめ</a></li>
+        </ol>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-overview">
+        <h2>1. 全体像 ─ 電子軌道の4種類</h2>
+        <p>電子の軌道には、<b>s、p、d、f</b> という 4種類があります。それぞれ形も、部屋の数も、入れる電子の数も違います。</p>
+
+        <div class="infographic">
+            <img src="images/orbital_summary.png" alt="電子の軌道の種類・形・電子数・エネルギー順序のまとめ図">
+            <div class="caption">▲ 電子の軌道:種類・形・電子数・エネルギー順序の全体像</div>
+            <div class="sub-caption">まずはこの1枚を頭に入れておくと、以下の説明がスッと理解できます</div>
+        </div>
+
+        <table>
+            <tr><th>軌道の種類</th><th>形</th><th>部屋の数</th><th>入れる電子数</th></tr>
+            <tr><td><b>s 軌道</b></td><td>球状(まんまる)</td><td>1個</td><td><b>2個</b></td></tr>
+            <tr><td><b>p 軌道</b></td><td>ダンベル型(8の字)</td><td>3個</td><td><b>6個</b></td></tr>
+            <tr><td><b>d 軌道</b></td><td>四つ葉のクローバー型</td><td>5個</td><td><b>10個</b></td></tr>
+            <tr><td><b>f 軌道</b></td><td>もっと複雑な花びら型</td><td>7個</td><td><b>14個</b></td></tr>
+        </table>
+
+        <div class="key-point">
+            <span class="label">POINT</span>
+            <b>「1つの部屋に電子は最大2個まで」</b> というルールがあります。だから、<br>
+            部屋の数 × 2 = 入れる電子数 になります。<br>
+            (電子には「上向き」と「下向き」のスピンがあり、対になって1部屋に入れるのです)
+        </div>
+
+        <div class="analogy">
+            <div class="label">💡 なるほどポイント</div>
+            高校で習う「K殻・L殻・M殻」は、実は<b>これらの s, p, d, f 軌道の集まり</b>なのです。次のセクションでその関係を見ていきます。
+        </div>
+
+        <!-- ミニテスト 1 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t1', this)">単元 1 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t1" style="display:none;">
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q1</span> <span class="q-text">s 軌道に入れる電子の最大数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">1個</div>
+                        <div class="quiz-option" data-idx="1">2個</div>
+                        <div class="quiz-option" data-idx="2">6個</div>
+                        <div class="quiz-option" data-idx="3">10個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q2</span> <span class="q-text">「部屋の数が5個で、電子が10個入る軌道」はどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">p 軌道</div>
+                        <div class="quiz-option" data-idx="1">d 軌道</div>
+                        <div class="quiz-option" data-idx="2">s 軌道</div>
+                        <div class="quiz-option" data-idx="3">f 軌道</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="3">
+                    <span class="q-num">Q3</span> <span class="q-text">正しい組み合わせはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">s 軌道 = ダンベル型</div>
+                        <div class="quiz-option" data-idx="1">p 軌道 = 球状</div>
+                        <div class="quiz-option" data-idx="2">d 軌道 = 花びら型</div>
+                        <div class="quiz-option" data-idx="3">f 軌道 = 花びら型</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t1', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-shell">
+        <h2>2. 電子殻(K, L, M, N …)と軌道の関係</h2>
+        <p>高校で習う <b>「K殻・L殻・M殻・N殻」</b> は、実は軌道の集まりです。</p>
+        <table>
+            <tr><th>電子殻</th><th>主量子数 n</th><th>含まれる軌道</th><th>最大電子数</th></tr>
+            <tr><td>K 殻</td><td>n=1</td><td>1s</td><td>2</td></tr>
+            <tr><td>L 殻</td><td>n=2</td><td>2s, 2p</td><td>2+6 = <b>8</b></td></tr>
+            <tr><td>M 殻</td><td>n=3</td><td>3s, 3p, 3d</td><td>2+6+10 = <b>18</b></td></tr>
+            <tr><td>N 殻</td><td>n=4</td><td>4s, 4p, 4d, 4f</td><td>2+6+10+14 = <b>32</b></td></tr>
+        </table>
+
+        <h3>各殻の最大電子数は 2n² で計算できます</h3>
+        <ul>
+            <li>K 殻(n=1): 2×1² = 2個</li>
+            <li>L 殻(n=2): 2×2² = 8個</li>
+            <li>M 殻(n=3): 2×3² = 18個</li>
+            <li>N 殻(n=4): 2×4² = 32個</li>
+        </ul>
+
+        <div class="key-point">
+            <span class="label">大事なルール</span>
+            <b>主量子数 n の殻には、n 種類の軌道が含まれます。</b>
+            <ul style="margin: 8px 0 0;">
+                <li>n=1(K) → s だけ(1種類)</li>
+                <li>n=2(L) → s, p(2種類)</li>
+                <li>n=3(M) → s, p, d(3種類)</li>
+                <li>n=4(N) → s, p, d, f(4種類)</li>
+            </ul>
+            つまり、「K殻は s のみ、L殻から p が加わり、M殻から d が加わり、N殻から f が加わる」という順序なのです。
+        </div>
+
+        <!-- ミニテスト 2 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t2', this)">単元 2 ミニテスト(全3問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t2" style="display:none;">
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q1</span> <span class="q-text">M 殻の最大電子数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">2個</div>
+                        <div class="quiz-option" data-idx="1">8個</div>
+                        <div class="quiz-option" data-idx="2">18個</div>
+                        <div class="quiz-option" data-idx="3">32個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q2</span> <span class="q-text">L 殻に含まれる軌道の組み合わせとして正しいものはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">2s のみ</div>
+                        <div class="quiz-option" data-idx="1">2s と 2p</div>
+                        <div class="quiz-option" data-idx="2">2s, 2p, 2d</div>
+                        <div class="quiz-option" data-idx="3">2s, 2p, 2d, 2f</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="0">
+                    <span class="q-num">Q3</span> <span class="q-text">N 殻(n=4)の最大電子数を、公式 2n² で求めるといくつになるでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">32個</div>
+                        <div class="quiz-option" data-idx="1">18個</div>
+                        <div class="quiz-option" data-idx="2">16個</div>
+                        <div class="quiz-option" data-idx="3">8個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t2', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-s">
+        <h2>3. s 軌道 ─ まんまるの球</h2>
+        <p>s 軌道は、原子核を中心にした <b>まんまるの球状</b> をしています。方向がないので、1個の s 軌道だけがあります。</p>
+
+        <div class="orbital-diagram">
+            <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="sgrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#6c5ce7" stop-opacity="0.2"/>
+                        <stop offset="70%" stop-color="#4834d4" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#3720a8" stop-opacity="0.15"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="100" cy="80" r="55" fill="url(#sgrad)" stroke="#4834d4" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <circle cx="100" cy="80" r="4" fill="#e74c3c"/>
+                <text x="100" y="150" text-anchor="middle" font-size="10" fill="#555">原子核(赤)を球状に取り囲む</text>
+            </svg>
+            <div class="caption">▲ s 軌道のイメージ</div>
+        </div>
+
+        <ul>
+            <li><b>1s</b> … K殻に含まれる s 軌道</li>
+            <li><b>2s</b> … L殻に含まれる s 軌道</li>
+            <li><b>3s</b> … M殻に含まれる s 軌道</li>
+        </ul>
+        <p>主量子数 n が大きくなるほど、球が大きくなっていきます。</p>
+
+        <div class="analogy">
+            <div class="label">💡 例えるなら</div>
+            s 軌道は、原子核を包む<b>丸い風船</b>のようなイメージです。n が大きい s 軌道は、風船をだんだん膨らませたような感じで、原子核から遠くまで広がります。
+        </div>
+
+        <!-- ミニテスト 3 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t3', this)">単元 3 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t3" style="display:none;">
+                <div class="quiz-question" data-answer="0">
+                    <span class="q-num">Q1</span> <span class="q-text">s 軌道の形はどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">球状(まんまる)</div>
+                        <div class="quiz-option" data-idx="1">ダンベル型</div>
+                        <div class="quiz-option" data-idx="2">クローバー型</div>
+                        <div class="quiz-option" data-idx="3">花びら型</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q2</span> <span class="q-text">s 軌道の部屋の数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">3個</div>
+                        <div class="quiz-option" data-idx="1">1個</div>
+                        <div class="quiz-option" data-idx="2">5個</div>
+                        <div class="quiz-option" data-idx="3">7個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t3', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-p">
+        <h2>4. p 軌道 ─ ダンベル型 3方向</h2>
+        <p>p 軌道は <b>ダンベル型(8の字型)</b> をしていて、原子核をはさんで両側にふくらんでいます。<b>x軸・y軸・z軸の3方向</b>に伸びる 3つの p 軌道があります。</p>
+
+        <div class="orbital-diagram">
+            <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="plobe" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#e67e22" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#c0392b" stop-opacity="0.15"/>
+                    </radialGradient>
+                </defs>
+                <!-- pₓ -->
+                <g>
+                    <ellipse cx="45" cy="80" rx="25" ry="15" fill="url(#plobe)" stroke="#c0392b" stroke-width="1"/>
+                    <ellipse cx="95" cy="80" rx="25" ry="15" fill="url(#plobe)" stroke="#c0392b" stroke-width="1"/>
+                    <circle cx="70" cy="80" r="3" fill="#333"/>
+                    <text x="70" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">pₓ (x方向)</text>
+                </g>
+                <!-- pᵧ -->
+                <g transform="translate(130,0)">
+                    <ellipse cx="70" cy="55" rx="15" ry="25" fill="url(#plobe)" stroke="#c0392b" stroke-width="1"/>
+                    <ellipse cx="70" cy="105" rx="15" ry="25" fill="url(#plobe)" stroke="#c0392b" stroke-width="1"/>
+                    <circle cx="70" cy="80" r="3" fill="#333"/>
+                    <text x="70" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">pᵧ (y方向)</text>
+                </g>
+                <!-- p_z (斜め表現) -->
+                <g transform="translate(260,0)">
+                    <ellipse cx="55" cy="60" rx="15" ry="22" fill="url(#plobe)" stroke="#c0392b" stroke-width="1" transform="rotate(-30 55 60)"/>
+                    <ellipse cx="85" cy="100" rx="15" ry="22" fill="url(#plobe)" stroke="#c0392b" stroke-width="1" transform="rotate(-30 85 100)"/>
+                    <circle cx="70" cy="80" r="3" fill="#333"/>
+                    <text x="70" y="150" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">p_z (z方向)</text>
+                </g>
+            </svg>
+            <div class="caption">▲ p 軌道は x, y, z の3方向にダンベル型で伸びる</div>
+        </div>
+
+        <ul>
+            <li><b>2p</b>(2pₓ, 2pᵧ, 2p_z の3つ) … L殻から登場します</li>
+            <li><b>3p</b> … M殻から</li>
+            <li><b>4p</b> … N殻から</li>
+        </ul>
+
+        <div class="key-point">
+            <span class="label">POINT</span>
+            p 軌道は 3つの部屋(pₓ, pᵧ, p_z)があり、それぞれに電子が最大2個ずつ入るので、<b>合計 3×2 = 6個</b> の電子が入ります。
+        </div>
+
+        <!-- ミニテスト 4 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t4', this)">単元 4 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t4" style="display:none;">
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q1</span> <span class="q-text">p 軌道の3つの部屋の名前として正しいのはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">pₐ, pᵦ, p_c</div>
+                        <div class="quiz-option" data-idx="1">p₁, p₂, p₃</div>
+                        <div class="quiz-option" data-idx="2">pₓ, pᵧ, p_z</div>
+                        <div class="quiz-option" data-idx="3">p⁺, p⁰, p⁻</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q2</span> <span class="q-text">p 軌道は最初にどの電子殻から登場するでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">K 殻</div>
+                        <div class="quiz-option" data-idx="1">L 殻</div>
+                        <div class="quiz-option" data-idx="2">M 殻</div>
+                        <div class="quiz-option" data-idx="3">N 殻</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t4', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-d">
+        <h2>5. d 軌道 ─ 四つ葉のクローバー型 5方向</h2>
+        <p>d 軌道は <b>四つ葉のクローバーのような形</b> をしていて、5種類の部屋があります。</p>
+
+        <div class="orbital-diagram">
+            <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="dlobe" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#27ae60" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#1b5e20" stop-opacity="0.15"/>
+                    </radialGradient>
+                </defs>
+                <g transform="translate(120,80)">
+                    <!-- 4つ葉クローバー -->
+                    <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#dlobe)" stroke="#1b5e20" stroke-width="1" transform="rotate(45)"/>
+                    <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#dlobe)" stroke="#1b5e20" stroke-width="1" transform="rotate(-45)"/>
+                    <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#dlobe)" stroke="#1b5e20" stroke-width="1" transform="rotate(135)"/>
+                    <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#dlobe)" stroke="#1b5e20" stroke-width="1" transform="rotate(-135)"/>
+                    <circle cx="0" cy="0" r="3" fill="#333"/>
+                </g>
+                <text x="120" y="165" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b5e20">d 軌道 (四つ葉クローバー型)</text>
+            </svg>
+            <div class="caption">▲ d 軌道の代表的な形(dₓᵧ など)</div>
+        </div>
+
+        <ul>
+            <li><b>dₓᵧ、dᵧ_z、dₓ_z、dₓ²₋ᵧ²</b> … 4種類は四つ葉クローバー型</li>
+            <li><b>d_z²</b> … 1種類だけ、ドーナツにダンベルを刺したような特殊な形</li>
+        </ul>
+
+        <ul>
+            <li><b>3d</b> は M殻から登場します(でも実際は 4s の後に電子が入ります。理由は次のセクションで!)</li>
+            <li>遷移金属(Fe, Cu, Zn など)の性質は、この 3d 軌道が担っています</li>
+        </ul>
+
+        <div class="analogy">
+            <div class="label">💡 なるほどポイント</div>
+            金属のもつ <b>美しい色</b>(たとえば銅の緑青、ルビーの赤色)は、この 3d 軌道の電子が光を吸収したり放出したりすることで生まれています。d 軌道は、金属を「金属らしく」している大切な軌道なのです。
+        </div>
+
+        <!-- ミニテスト 5 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t5', this)">単元 5 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t5" style="display:none;">
+                <div class="quiz-question" data-answer="3">
+                    <span class="q-num">Q1</span> <span class="q-text">d 軌道に入れる電子の最大数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">2個</div>
+                        <div class="quiz-option" data-idx="1">6個</div>
+                        <div class="quiz-option" data-idx="2">8個</div>
+                        <div class="quiz-option" data-idx="3">10個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q2</span> <span class="q-text">d 軌道は最初にどの電子殻から登場するでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">K 殻</div>
+                        <div class="quiz-option" data-idx="1">L 殻</div>
+                        <div class="quiz-option" data-idx="2">M 殻</div>
+                        <div class="quiz-option" data-idx="3">N 殻</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t5', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-f">
+        <h2>6. f 軌道 ─ 花びら型 7方向</h2>
+        <p>f 軌道は 7種類あり、形はさらに複雑です。<b>8つの花びらが立体的に並んだような形</b>をしています。</p>
+
+        <ul>
+            <li><b>4f</b> は N殻から登場します</li>
+            <li>ランタノイド(La〜Lu)の元素で活躍します</li>
+            <li><b>5f</b> はアクチノイド(U ウラン, Pu プルトニウム など、放射性元素)で使われます</li>
+        </ul>
+
+        <div class="analogy">
+            <div class="label">💡 なるほどポイント</div>
+            f 軌道はとても複雑な形をしていて、そこに入る電子が原子の性質に微妙な影響を与えています。ランタノイド元素は、スマートフォンの液晶や電気自動車のモーター用磁石などに使われていて、「<b>レアアース(希土類)</b>」と呼ばれています。<br>
+            現代のハイテク製品は、実は f 軌道電子の働きに支えられているのです。
+        </div>
+
+        <div class="key-point">
+            <span class="label">まとめ</span>
+            軌道の種類・部屋の数・電子数を整理してみましょう。
+            <table style="margin-top:10px;">
+                <tr><th>軌道</th><th>部屋数</th><th>電子数</th><th>登場する殻</th></tr>
+                <tr><td>s</td><td>1</td><td>2</td><td>K 殻以降すべて</td></tr>
+                <tr><td>p</td><td>3</td><td>6</td><td>L 殻以降</td></tr>
+                <tr><td>d</td><td>5</td><td>10</td><td>M 殻以降</td></tr>
+                <tr><td>f</td><td>7</td><td>14</td><td>N 殻以降</td></tr>
+            </table>
+        </div>
+
+        <!-- ミニテスト 6 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t6', this)">単元 6 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t6" style="display:none;">
+                <div class="quiz-question" data-answer="3">
+                    <span class="q-num">Q1</span> <span class="q-text">f 軌道に入れる電子の最大数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">6個</div>
+                        <div class="quiz-option" data-idx="1">10個</div>
+                        <div class="quiz-option" data-idx="2">12個</div>
+                        <div class="quiz-option" data-idx="3">14個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q2</span> <span class="q-text">f 軌道の部屋の数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">3個</div>
+                        <div class="quiz-option" data-idx="1">5個</div>
+                        <div class="quiz-option" data-idx="2">7個</div>
+                        <div class="quiz-option" data-idx="3">14個</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t6', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-energy">
+        <h2>7. エネルギー順序 ─ 電子はどの順で入るか</h2>
+        <p>電子は、<b>エネルギーが低い軌道から順に</b>詰まっていきます。ここが少しややこしいのですが、大事なポイントです。</p>
+
+        <h3>基本ルール</h3>
+        <p>同じ n(電子殻)の中では、<b>s < p < d < f</b> の順にエネルギーが高くなります。</p>
+        <ul>
+            <li>2s < 2p</li>
+            <li>3s < 3p < 3d</li>
+            <li>4s < 4p < 4d < 4f</li>
+        </ul>
+        <p>これは分かりやすいですね。<b>同じ殻の中では s が一番エネルギーが低くて、d や f はより高い</b>のです。</p>
+
+        <h3>ところが、殻をまたぐと逆転が起きます</h3>
+        <p>n が違う軌道どうしを比べると、こんな順序になるのです。</p>
+
+        <div class="key-point" style="font-family:monospace; text-align:center; font-size:0.92em;">
+            1s < 2s < 2p < 3s < 3p < <span style="color:#c0392b;"><b>4s < 3d</b></span> < 4p < <span style="color:#c0392b;"><b>5s < 4d</b></span> < 5p < <span style="color:#c0392b;"><b>6s < 4f < 5d</b></span> < 6p < 7s
+        </div>
+
+        <p>赤字にした部分に注目してください。</p>
+        <ul>
+            <li><b>3d より 4s のほうがエネルギーが低い!</b></li>
+            <li><b>4d より 5s のほうがエネルギーが低い!</b></li>
+            <li><b>4f より 5d より 6s のほうがエネルギーが低い!</b></li>
+        </ul>
+
+        <div class="infographic">
+            <img src="images/orbital_summary.png" alt="軌道のエネルギー順序を示すダイアグラム">
+            <div class="caption">▲ 中央のグラフに注目 ─ 「4s は 3d より下」「5s は 4d より下」がわかります</div>
+        </div>
+
+        <h3>❓ どうして「3s、3p、3d」と順序よく入らないのでしょうか?</h3>
+        <p>ここが、多くの生徒さんが「意味不明!」となる場所ですね。でも、実は非常にちゃんとした<b>物理的な理由</b>があります。丁寧にお話ししていきます。</p>
+
+        <h4>【理由①】s 軌道は「原子核にもぐりこめる」形をしている</h4>
+        <p>思い出してほしいのですが、軌道にはこんな形がありましたね。</p>
+        <ul>
+            <li><b>s 軌道</b> ─ 球状(まんまる)。原子核を中心に包み込む形</li>
+            <li><b>d 軌道</b> ─ 四つ葉のクローバー型。原子核から離れた場所に電子雲がある</li>
+        </ul>
+
+        <div class="step-card">
+            <span class="step-num">重要</span>
+            s 軌道は球状なので、電子は<b>原子核のすぐ近くを通る時間帯</b>があります。これを「s 軌道は原子核にもぐりこむ(penetration)」と表現します。<br><br>
+            一方、d 軌道は四つ葉クローバー型なので、電子は<b>原子核から一定の距離を保った位置</b>にいます。原子核に近づくことがあまりありません。
+        </div>
+
+        <h4>【理由②】原子核に近い電子ほど、強く引きつけられて安定</h4>
+        <p>電子と原子核の間には、電気の力(クーロン力)による引力が働いています。<b>距離が近いほど、引力は強い</b>のです(距離の2乗に反比例します)。</p>
+
+        <div class="step-card">
+            <span class="step-num">つまり</span>
+            <ul style="margin: 4px 0 0;">
+                <li>4s 軌道:主量子数 n=4 なので、平均的には遠いところにあるが、s 軌道特有の「もぐりこみ」で <b>ときどき原子核のすぐ近くに来る</b> → その瞬間に強く引きつけられて安定化</li>
+                <li>3d 軌道:主量子数 n=3 で 4s より近い場所にあるはずだが、四つ葉クローバー型なので<b>もぐりこみができず、原子核からある程度離れた位置に電子がとどまる</b> → 引力の恩恵をあまり受けられない</li>
+            </ul>
+        </div>
+
+        <div class="key-point">
+            <span class="label">結論</span>
+            この2つが競り合った結果、<b>4s のほうが 3d より少しだけエネルギーが低くなる</b> のです。だから、電子は 3d より先に 4s に入ります。
+        </div>
+
+        <h4>【理由③】遮蔽(しゃへい)効果も影響しています</h4>
+        <p>もう一つの視点です。3d 軌道は M殻に属しますが、実は<b>内側の 3s や 3p 軌道からの遮蔽を強く受けます</b>。</p>
+
+        <div class="step-card">
+            <span class="step-num">遮蔽って?</span>
+            原子核が持つ正の電荷は、内側の電子たちが「壁」となって外側の電子から見えにくくなります。この効果を「遮蔽(しゃへい)」といいます。<br><br>
+            3d は 3s・3p と同じ M殻にありますが、球状の s や p のほうが原子核の近くを通るので、3d はいわば「壁の外側」に押しやられているのです。結果として、3d の電子から見た「感じる正電荷(有効核電荷)」は、意外と小さくなります。
+        </div>
+
+        <div class="analogy">
+            <div class="label">💡 例え話でイメージすると</div>
+            テストで教室にいる生徒たちを考えてみてください。
+            <ul style="margin: 6px 0 0;">
+                <li>先生(=原子核)の <b>すぐ近くに座っている生徒</b>(s 軌道の電子)は、先生の目が届きやすく、しっかり見守られています(=強く引きつけられる)。</li>
+                <li>教室の <b>後ろの席の生徒</b>(d 軌道の電子)は、前の生徒たちの陰になっていて(=遮蔽)、先生からは見えにくくなっています。</li>
+                <li>ここで、後ろの席にいる生徒(3d)よりも、前の列で先生のすぐ隣に「時々」歩き寄れる生徒(4s)のほうが、先生とのつながりが強くなるのです。<br>
+                だから 4s は 3d より安定(エネルギーが低い)!
+            </ul>
+        </div>
+
+        <h3>だから K(カリウム) と Ca(カルシウム)は「例外」なのです</h3>
+        <p>高校で「K や Ca は M殻に電子が入りきらないうちに、N殻(4s)に入ってしまう」と習ったのを覚えていますか?これがまさに、今説明したエネルギー順序のせいなのです。</p>
+
+        <table>
+            <tr><th>元素</th><th>電子配置(電子殻表記)</th><th>説明</th></tr>
+            <tr>
+                <td><b>K</b>(原子番号19)</td>
+                <td>K(2) L(8) <b>M(8) N(1)</b></td>
+                <td>M殻(定員18)がまだ8個しか入っていないのに、N殻の 4s に入る</td>
+            </tr>
+            <tr>
+                <td><b>Ca</b>(原子番号20)</td>
+                <td>K(2) L(8) <b>M(8) N(2)</b></td>
+                <td>同じ理由で、4s に入る</td>
+            </tr>
+            <tr>
+                <td><b>Sc</b>(原子番号21)</td>
+                <td>K(2) L(8) <b>M(9) N(2)</b></td>
+                <td>ここでやっと M殻の 3d に電子が戻ります</td>
+            </tr>
+        </table>
+
+        <div class="key-point">
+            <span class="label">大事なポイント</span>
+            高校の教科書では「例外」として片付けられがちですが、本当は<b>ちゃんとした物理的理由がある「必然」</b>なのです。<br><br>
+            <b>「s 軌道はもぐりこめる。d 軌道はもぐりこめない」</b> ─ この1点を覚えておくだけで、周期表の不思議がスッと理解できるようになります。
+        </div>
+
+        <!-- ミニテスト 7 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t7', this)">単元 7 ミニテスト(全3問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t7" style="display:none;">
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q1</span> <span class="q-text">3d 軌道と 4s 軌道では、どちらがエネルギーが低いでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">3d のほうが低い</div>
+                        <div class="quiz-option" data-idx="1">4s のほうが低い</div>
+                        <div class="quiz-option" data-idx="2">まったく同じ</div>
+                        <div class="quiz-option" data-idx="3">元素による</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q2</span> <span class="q-text">カリウム K(原子番号19)の電子配置として正しいのはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">K(2) L(8) M(9)</div>
+                        <div class="quiz-option" data-idx="1">K(2) L(8) M(7) N(2)</div>
+                        <div class="quiz-option" data-idx="2">K(2) L(8) M(8) N(1)</div>
+                        <div class="quiz-option" data-idx="3">K(2) L(8) M(0) N(9)</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="0">
+                    <span class="q-num">Q3</span> <span class="q-text">同じ電子殻(同じ n)の中では、エネルギー順序はどうなるでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">s < p < d < f</div>
+                        <div class="quiz-option" data-idx="1">f < d < p < s</div>
+                        <div class="quiz-option" data-idx="2">s < d < p < f</div>
+                        <div class="quiz-option" data-idx="3">全部同じ</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t7', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-bond">
+        <h2>8. 軌道と化学結合 ─ σ結合とπ結合</h2>
+        <p>電子の軌道の話をここまで学んできましたが、実は<b>「軌道の形」がわかると、化学結合の種類も理解できる</b>のです。ここからは少し発展的な内容になりますが、原子が「手」でくっつく仕組みを見ていきましょう。</p>
+
+        <h3>共有結合には σ結合 と π結合 の 2種類があります</h3>
+        <p>原子どうしが電子を出し合って結合する「共有結合」ですが、実はその「重なり方」によって2種類に分かれます。</p>
+
+        <div class="infographic">
+            <img src="images/bond_sigma_pi.png" alt="σ結合とπ結合の比較図">
+            <div class="caption">▲ σ(シグマ)結合 と π(パイ)結合 の比較</div>
+            <div class="sub-caption">左が σ結合(正面から)、右が π結合(横並びに)</div>
+        </div>
+
+        <h3>σ(シグマ)結合 ─ 握手のようにしっかり</h3>
+        <div class="step-card">
+            <span class="step-num">特徴</span>
+            <ul style="margin: 4px 0 0;">
+                <li>2つの軌道が <b>正面から重なる</b></li>
+                <li>電子雲が <b>2つの原子核を結ぶ線上</b> にできる</li>
+                <li>重なりが強く、<b>強い結合</b> になる</li>
+                <li>結合軸を中心に <b>回転できる</b></li>
+                <li>単独で存在できる(1本目の結合は必ず σ結合)</li>
+            </ul>
+        </div>
+
+        <h3>π(パイ)結合 ─ 腕全体でふわっと</h3>
+        <div class="step-card">
+            <span class="step-num">特徴</span>
+            <ul style="margin: 4px 0 0;">
+                <li>2つの p軌道が <b>横並びに重なる</b></li>
+                <li>電子雲が <b>結合軸の上下(または左右)</b> にできる</li>
+                <li>重なりが弱く、<b>σ結合より弱い</b></li>
+                <li><b>回転できない</b>(回転すると重なりが切れてしまう)</li>
+                <li>単独では存在できない(必ず σ結合とセットで生じる)</li>
+            </ul>
+        </div>
+
+        <h3>単結合・二重結合・三重結合の中身</h3>
+        <p>ここが大事なポイントです。「二重結合」「三重結合」というのは、実は σ結合 と π結合 の組み合わせだったのです。</p>
+
+        <table>
+            <tr><th>結合の種類</th><th>σの数</th><th>πの数</th><th>合計</th><th>例</th></tr>
+            <tr><td><b>単結合</b>(─)</td><td>1</td><td>0</td><td>1本</td><td>エタン C-C</td></tr>
+            <tr><td><b>二重結合</b>(=)</td><td>1</td><td>1</td><td>2本</td><td>エチレン C=C</td></tr>
+            <tr><td><b>三重結合</b>(≡)</td><td>1</td><td>2</td><td>3本</td><td>アセチレン C≡C、窒素 N≡N</td></tr>
+        </table>
+
+        <div class="key-point">
+            <span class="label">大事な合言葉</span>
+            <b>「どんな結合でも、最初の1本は必ず σ結合。2本目以降が π結合になる」</b><br><br>
+            つまり:
+            <ul style="margin: 6px 0 0;">
+                <li>単結合 = σ</li>
+                <li>二重結合 = σ + π</li>
+                <li>三重結合 = σ + π + π</li>
+            </ul>
+        </div>
+
+        <h3>エチレン(C₂H₄)の二重結合ができる仕組み</h3>
+        <p>実際にエチレンの C=C 二重結合がどうやってできるのか、順を追って見てみましょう。ここで登場するのが <b>sp² 混成軌道</b> という考え方です。</p>
+
+        <div class="infographic">
+            <img src="images/ethylene_bond.png" alt="エチレンの二重結合形成プロセス">
+            <div class="caption">▲ エチレンの二重結合ができるまでのステップ</div>
+            <div class="sub-caption">3ステップで σ結合 と π結合 が組み合わさっていきます</div>
+        </div>
+
+        <div class="step-card">
+            <span class="step-num">ステップ1</span>
+            <b>混成軌道の準備</b><br>
+            炭素原子は 4本の「手」を持っていますが、二重結合を作るときは、4本のうち 3本を <b>sp² 混成軌道</b>(青色)にまとめて、残り 1本の p軌道(橙色)を垂直に残します。
+        </div>
+
+        <div class="step-card">
+            <span class="step-num">ステップ2</span>
+            <b>σ結合の形成</b><br>
+            2つの炭素原子の sp² 軌道が <b>正面から重なり合って</b>、1本目の強力な σ結合ができます。これが「握手」の部分です。
+        </div>
+
+        <div class="step-card">
+            <span class="step-num">ステップ3</span>
+            <b>π結合の形成</b><br>
+            σ結合の上に、残った p軌道どうしが <b>横並びに重なって</b>、2本目の π結合ができます。これで、σ結合と π結合を合わせて「二重結合」が完成します。
+        </div>
+
+        <div class="analogy">
+            <div class="label">🌱 なるほどポイント</div>
+            エチレン(C₂H₄)は、ビニール袋やペットボトル、ラップフィルムの原料になる<b>プラスチックの元</b>です。二重結合の「弱い方(π結合)」が切れやすいため、化学反応で次々と分子がつながって、長い鎖(=ポリエチレン)になります。<br><br>
+            身の回りのプラスチック製品は、まさに σ結合 と π結合 の性質の違いから生まれているのです。
+        </div>
+
+        <div class="key-point">
+            <span class="label">窒素分子 N₂ が反応しにくい理由</span>
+            空気の約8割を占める窒素分子 N₂ は、三重結合(σ + π + π)でしっかり結ばれています。これを切るには大きなエネルギーが必要なので、空気中にあってもほとんど反応しないのです。<br><br>
+            だから私たちは、酸素は激しく利用するのに、窒素は吸っても吐き出すだけ、なのですね。
+        </div>
+
+        <!-- ミニテスト 8 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t_bond', this)">単元 8 ミニテスト(全3問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t_bond" style="display:none;">
+                <div class="quiz-question" data-answer="0">
+                    <span class="q-num">Q1</span> <span class="q-text">単結合・二重結合・三重結合のうち、σ結合の本数はいくつでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">どれも1本</div>
+                        <div class="quiz-option" data-idx="1">1本、2本、3本</div>
+                        <div class="quiz-option" data-idx="2">2本、1本、0本</div>
+                        <div class="quiz-option" data-idx="3">結合の種類によらず0本</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q2</span> <span class="q-text">σ結合とπ結合について、正しい説明はどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">π結合は σ結合より強い</div>
+                        <div class="quiz-option" data-idx="1">σ結合は正面から、π結合は横並びに重なる</div>
+                        <div class="quiz-option" data-idx="2">σ結合は回転できず、π結合は回転できる</div>
+                        <div class="quiz-option" data-idx="3">π結合は単独でも存在できる</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q3</span> <span class="q-text">エチレン(C=C)の二重結合を構成しているのはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">σ結合が2本</div>
+                        <div class="quiz-option" data-idx="1">π結合が2本</div>
+                        <div class="quiz-option" data-idx="2">σ結合が1本と π結合が1本</div>
+                        <div class="quiz-option" data-idx="3">σ結合が1本と π結合が2本</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t_bond', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-examples">
+        <h2>9. 実例で確認 ─ Na と Fe の電子配置</h2>
+
+        <h3>例1:ナトリウム Na(原子番号11)</h3>
+        <p>Na は電子を 11個持っています。エネルギーの低い軌道から順に入れていきましょう。</p>
+        <table>
+            <tr><th>順番</th><th>軌道</th><th>入る電子</th><th>累計</th></tr>
+            <tr><td>1</td><td>1s</td><td>2個</td><td>2</td></tr>
+            <tr><td>2</td><td>2s</td><td>2個</td><td>4</td></tr>
+            <tr><td>3</td><td>2p</td><td>6個</td><td>10</td></tr>
+            <tr><td>4</td><td>3s</td><td><b>1個</b></td><td><b>11</b></td></tr>
+        </table>
+        <p>つまり、Na の電子配置は次のようになります。</p>
+        <div class="key-point" style="font-family:monospace; text-align:center; font-size:1.05em;">
+            <b>1s² 2s² 2p⁶ 3s¹</b><br>
+            (電子殻表記では:K(2) L(8) M(1))
+        </div>
+
+        <h3>例2:鉄 Fe(原子番号26)</h3>
+        <p>Fe は電子を 26個持っています。ここで <b>4s と 3d の順番の逆転</b> が登場します!</p>
+        <table>
+            <tr><th>順番</th><th>軌道</th><th>入る電子</th><th>累計</th></tr>
+            <tr><td>1</td><td>1s</td><td>2個</td><td>2</td></tr>
+            <tr><td>2</td><td>2s</td><td>2個</td><td>4</td></tr>
+            <tr><td>3</td><td>2p</td><td>6個</td><td>10</td></tr>
+            <tr><td>4</td><td>3s</td><td>2個</td><td>12</td></tr>
+            <tr><td>5</td><td>3p</td><td>6個</td><td>18</td></tr>
+            <tr><td>6</td><td><b>4s</b></td><td><b>2個</b></td><td><b>20</b></td></tr>
+            <tr><td>7</td><td><b>3d</b></td><td><b>6個</b></td><td><b>26</b></td></tr>
+        </table>
+        <p>Fe の電子配置は次のようになります。</p>
+        <div class="key-point" style="font-family:monospace; text-align:center; font-size:1em;">
+            <b>1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶</b>
+        </div>
+        <p><b>注目してください!</b>3d の前に、4s に電子が入っていますね。これが先ほど学んだエネルギー順序の話です。</p>
+
+        <!-- ミニテスト 8 -->
+        <div class="mini-test">
+            <button class="mini-test-toggle" onclick="toggleTest('t8', this)">単元 9 ミニテスト(全2問) <span class="arrow">▼</span></button>
+            <div class="mini-test-body" id="t8" style="display:none;">
+                <div class="quiz-question" data-answer="1">
+                    <span class="q-num">Q1</span> <span class="q-text">ナトリウム Na(原子番号11)の電子配置として正しいのはどれでしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">1s² 2s² 2p⁷</div>
+                        <div class="quiz-option" data-idx="1">1s² 2s² 2p⁶ 3s¹</div>
+                        <div class="quiz-option" data-idx="2">1s² 2s² 2p⁶ 3s² 3p¹</div>
+                        <div class="quiz-option" data-idx="3">1s² 2s⁹</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question" data-answer="2">
+                    <span class="q-num">Q2</span> <span class="q-text">鉄 Fe(原子番号26)の電子配置で、3d の前に電子が入るのはどの軌道でしょうか?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-idx="0">3p</div>
+                        <div class="quiz-option" data-idx="1">4p</div>
+                        <div class="quiz-option" data-idx="2">4s</div>
+                        <div class="quiz-option" data-idx="3">5s</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <button class="mini-test-submit" onclick="submitTest('t8', this)">答え合わせをする</button>
+                <div class="mini-test-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="summary-final" id="sec-summary">
+        <h2>10. 全体のまとめ</h2>
+        <p>ここまでの内容を、シンプルに整理しておきましょう。</p>
+
+        <h3>電子軌道は 4種類</h3>
+        <table>
+            <tr><th>軌道</th><th>形</th><th>部屋数</th><th>電子数</th></tr>
+            <tr><td><b>s</b></td><td>球</td><td>1</td><td>2</td></tr>
+            <tr><td><b>p</b></td><td>ダンベル</td><td>3</td><td>6</td></tr>
+            <tr><td><b>d</b></td><td>クローバー(+ドーナツ1つ)</td><td>5</td><td>10</td></tr>
+            <tr><td><b>f</b></td><td>花びら</td><td>7</td><td>14</td></tr>
+        </table>
+
+        <h3>電子が入る順序</h3>
+        <div class="key-point" style="font-family:monospace; font-size:0.88em; text-align:center; background:#fff;">
+            1s → 2s → 2p → 3s → 3p → <b>4s → 3d</b> → 4p → <b>5s → 4d</b> → 5p → <b>6s → 4f → 5d</b> → 6p → 7s
+        </div>
+
+        <div class="key-point" style="background:#fff; border-color:#b45309;">
+            <span class="label" style="background:#b45309;">大切な合言葉</span>
+            「<b>s は球、p はダンベル、d はクローバー、f は花びら</b>」<br>
+            「<b>電子は、エネルギーの低い軌道から順に入る</b>」<br><br>
+            この2つを押さえておけば、周期表の不思議がぐっと見えやすくなります。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="message-to-student">
+        <h3>🌸 最後に、生徒のみなさんへ</h3>
+        <p>ここまで読んでくれて、本当にありがとうございました。</p>
+        <p>電子の軌道の話は、教科書ではさらっと通り過ぎることが多い内容です。でも、実はここが化学の「奥の入り口」なのです。s、p、d、f という 4種類の軌道と、その中に電子がどう詰まっていくかを知るだけで、周期表の不思議、金属の色、化学反応の起こりやすさ、いろいろなことが「そういうことか!」と見えてきます。</p>
+        <p>もし今すぐには全部覚えられなくても、大丈夫です。焦らず、ご自身のペースで、少しずつ理解を深めていってください。分からないところがあったら、何度でも読み返してみてください。</p>
+        <p>「わからないけど、なんとなく面白そう」と感じてもらえたなら、それだけで、このページは役割を果たせたと思っています。</p>
+        <p style="text-align:right; margin-top:20px;">江原予備校 化学</p>
+    </div>
+
+    <div class="footer">
+        化学基礎 発展ページ / 電子の軌道をすべて知る<br>
+        江原予備校
+    </div>
+
+</div>
+
+<script>
+    // ===== ミニテスト機能 =====
+    function toggleTest(id, btn) {
+        const body = document.getElementById(id);
+        const isOpen = body.style.display !== 'none';
+        if (isOpen) {
+            body.style.display = 'none';
+            btn.classList.remove('open');
+        } else {
+            body.style.display = 'block';
+            btn.classList.add('open');
+        }
+    }
+
+    // 選択肢クリック
+    document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.addEventListener('click', function() {
+            if (this.classList.contains('disabled')) return;
+            // 同じ質問の他の選択肢の selected を解除
+            const question = this.closest('.quiz-question');
+            question.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+
+    // 答え合わせ
+    function submitTest(testId, btn) {
+        const body = document.getElementById(testId);
+        const questions = body.querySelectorAll('.quiz-question');
+        let allCorrect = true;
+        let answeredCount = 0;
+
+        questions.forEach(q => {
+            const correctIdx = parseInt(q.getAttribute('data-answer'), 10);
+            const selected = q.querySelector('.quiz-option.selected');
+            const options = q.querySelectorAll('.quiz-option');
+            const feedback = q.querySelector('.quiz-feedback');
+
+            if (!selected) {
+                allCorrect = false;
+                return;
+            }
+            answeredCount++;
+
+            const selectedIdx = parseInt(selected.getAttribute('data-idx'), 10);
+
+            // すべての選択肢を無効化
+            options.forEach(o => o.classList.add('disabled'));
+
+            // 正しい選択肢を緑、間違えた選択肢を赤に
+            options[correctIdx].classList.add('correct');
+            if (selectedIdx === correctIdx) {
+                feedback.textContent = '✓ 正解です!';
+                feedback.className = 'quiz-feedback show correct';
+            } else {
+                selected.classList.add('wrong');
+                feedback.textContent = '✗ 惜しい!正解は緑色の選択肢です。';
+                feedback.className = 'quiz-feedback show wrong';
+                allCorrect = false;
+            }
+        });
+
+        const result = body.querySelector('.mini-test-result');
+
+        if (answeredCount < questions.length) {
+            result.textContent = '⚠ すべての問題に答えてから、もう一度押してください。';
+            result.className = 'mini-test-result show fail';
+            // 選択肢の無効化を解除
+            body.querySelectorAll('.quiz-option').forEach(o => {
+                o.classList.remove('disabled', 'correct', 'wrong');
+            });
+            body.querySelectorAll('.quiz-feedback').forEach(f => {
+                f.className = 'quiz-feedback';
+            });
+            return;
+        }
+
+        btn.disabled = true;
+
+        if (allCorrect) {
+            result.innerHTML = '🎉 全問正解です!素晴らしい! 🎉<br>この単元はバッチリですね。';
+            result.className = 'mini-test-result show pass';
+            // 花吹雪を起動
+            startConfetti();
+            // トグルボタンを合格状態に
+            const toggle = document.querySelector(`[onclick="toggleTest('${testId}', this)"]`);
+            if (toggle) toggle.classList.add('passed');
+        } else {
+            result.innerHTML = 'もう少しです!間違えた問題を確認して、また挑戦してみてください。<br><button class="mini-test-submit" style="margin-top:10px;" onclick="retryTest(\'' + testId + '\')">もう一度チャレンジ</button>';
+            result.className = 'mini-test-result show fail';
+        }
+    }
+
+    function retryTest(testId) {
+        const body = document.getElementById(testId);
+        body.querySelectorAll('.quiz-option').forEach(o => {
+            o.classList.remove('disabled', 'correct', 'wrong', 'selected');
+        });
+        body.querySelectorAll('.quiz-feedback').forEach(f => {
+            f.className = 'quiz-feedback';
+            f.textContent = '';
+        });
+        body.querySelector('.mini-test-result').className = 'mini-test-result';
+        body.querySelector('.mini-test-submit').disabled = false;
+    }
+
+    // ===== 花吹雪 =====
+    const cvs = document.getElementById('confetti-canvas');
+    const ctx = cvs.getContext('2d');
+    let particles = [];
+    let confettiActive = false;
+
+    function resizeCanvas() {
+        cvs.width = window.innerWidth;
+        cvs.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startConfetti() {
+        particles = [];
+        for (let i = 0; i < 200; i++) {
+            particles.push({
+                x: Math.random() * cvs.width,
+                y: -20 - Math.random() * cvs.height * 0.3,
+                size: Math.random() * 8 + 4,
+                color: `hsl(${Math.random() * 360}, 80%, 65%)`,
+                speed: Math.random() * 3 + 2,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.15,
+                sway: Math.random() * 2 - 1,
+                life: 250
+            });
+        }
+        if (!confettiActive) {
+            confettiActive = true;
+            animateConfetti();
+        }
+    }
+
+    function animateConfetti() {
+        if (particles.length === 0) {
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            confettiActive = false;
+            return;
+        }
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        particles = particles.filter(p => {
+            p.y += p.speed;
+            p.x += p.sway;
+            p.angle += p.spin;
+            p.life--;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+            return p.y < cvs.height + 20 && p.life > 0;
+        });
+        requestAnimationFrame(animateConfetti);
+    }
+</script>
+
+</body>
+</html>
