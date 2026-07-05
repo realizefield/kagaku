@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学基礎 発展:周期表の傾向を「なぜ?」から理解する</title>
+    <style>
+        :root {
+            --primary: #4834d4;
+            --primary-d: #3720a8;
+            --accent: #f5a623;
+            --bg: #f4f6fb;
+            --card: #fff;
+            --deep: #6c5ce7;
+            --light: #f8f7ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background: var(--bg);
+            margin: 0; padding: 0;
+            line-height: 1.85;
+            color: #222;
+        }
+        .top-banner {
+            background: linear-gradient(135deg, var(--deep), var(--primary));
+            color: #fff;
+            padding: 30px 20px 26px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(72, 52, 212, 0.25);
+        }
+        .top-banner .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .top-banner h1 { margin: 0 0 6px; font-size: 1.6em; font-weight: bold; }
+        .top-banner .subtitle { font-size: 0.95em; opacity: 0.9; }
+        .top-banner .school-tag {
+            margin-top: 12px;
+            font-size: 0.85em;
+            opacity: 0.85;
+        }
+        .container {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .intro-box {
+            background: #fff8e7;
+            border: 2px solid #f5a623;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            font-size: 0.95em;
+        }
+        .intro-box p { margin: 0 0 8px; }
+        .intro-box p:last-child { margin-bottom: 0; }
+        .intro-box .emoji { font-size: 1.4em; margin-right: 6px; }
+        .toc {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .toc h3 {
+            margin: 0 0 10px;
+            font-size: 1em;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+        .toc ol { margin: 0; padding-left: 22px; }
+        .toc li { margin: 4px 0; font-size: 0.92em; }
+        .toc a { color: #333; text-decoration: none; }
+        .toc a:hover { color: var(--primary); text-decoration: underline; }
+        .section {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 26px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 8px;
+            margin: 0 0 18px;
+            font-size: 1.3em;
+        }
+        .section h3 {
+            color: var(--primary-d);
+            border-left: 5px solid var(--deep);
+            padding-left: 12px;
+            margin: 22px 0 12px;
+            font-size: 1.05em;
+        }
+        .section h4 {
+            color: #333;
+            margin: 16px 0 8px;
+            font-size: 0.98em;
+        }
+        .section p { margin: 10px 0; }
+        .key-point {
+            background: #fff8e7;
+            border: 1.5px dashed var(--accent);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .key-point .label {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+        .analogy {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 0.95em;
+        }
+        .analogy .label {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 0.9em;
+        }
+        .step-card {
+            background: var(--light);
+            border-left: 4px solid var(--deep);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+        }
+        .step-card .step-num {
+            display: inline-block;
+            background: var(--deep);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.9em;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        th {
+            background: #e8e6ff;
+            color: var(--primary-d);
+            font-weight: bold;
+        }
+        .formula {
+            background: #f0edff;
+            border: 1.5px solid #d4ccff;
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin: 12px auto;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--primary-d);
+            display: inline-block;
+        }
+        .formula-wrap { text-align: center; margin: 14px 0; }
+        .highlight-word {
+            background: linear-gradient(transparent 60%, #ffe58f 60%);
+            padding: 0 2px;
+            font-weight: bold;
+        }
+        .summary-final {
+            background: linear-gradient(135deg, #fff8e7, #ffe6a5);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-top: 28px;
+            border: 2px solid var(--accent);
+        }
+        .summary-final h2 {
+            border-bottom: 3px solid var(--accent);
+            color: #b45309;
+        }
+        .message-to-student {
+            background: linear-gradient(135deg, var(--deep), var(--primary));
+            color: #fff;
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-top: 24px;
+        }
+        .message-to-student h3 {
+            color: #fff;
+            border-left: 5px solid #ffe58f;
+            margin-top: 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85em;
+            color: #666;
+        }
+        .back-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+        .back-btn:hover { background: var(--primary-d); }
+        @media (max-width: 600px) {
+            .top-banner h1 { font-size: 1.35em; }
+            .section { padding: 20px 16px; }
+            table { font-size: 0.82em; }
+            th, td { padding: 6px 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="top-banner">
+    <div class="tag">CHEMISTRY 発展 / 化学基礎</div>
+    <h1>周期表の傾向を「なぜ?」から理解する</h1>
+    <div class="subtitle">原子半径・イオン化エネルギー・電子親和力・電気陰性度</div>
+    <div class="school-tag">江原予備校 化学</div>
+</div>
+
+<div class="container">
+
+    <div class="intro-box">
+        <p><span class="emoji">🌱</span><b>この発展ページについて</b></p>
+        <p>教科書には「原子半径は右にいくほど小さくなります」「イオン化エネルギーは右にいくほど大きくなります」と書かれていますね。</p>
+        <p>でも、「<b>どうして?</b>」と一度でも思ったことはありませんか?</p>
+        <p>このページでは、その「なぜ?」を、たった<b>2つの原理</b>だけで解き明かしていきます。テストで暗記するだけの知識が、「なるほど、そういう仕組みだったのか!」と腑に落ちる時間になれば嬉しいです。</p>
+        <p style="margin-top:14px; font-size:0.9em; color:#666;">※このページは化学基礎の発展内容です。基本問題を解くのに必要な知識ではありませんが、深く理解したい人はぜひ読んでみてください。</p>
+    </div>
+
+    <div class="toc">
+        <h3>📖 このページで学ぶこと</h3>
+        <ol>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-overview">周期表の傾向の全体図</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-zeff">準備:有効核電荷ってなに?</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-radius">原子半径の傾向</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-ie">イオン化エネルギーの傾向</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-ea">電子親和力の傾向</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-en">電気陰性度の傾向</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-yousei">陽性・陰性のまとめ</a></li>
+            <li><a href="file:///C:/Users/kogen/Downloads/chem_periodic_advanced_2.html#sec-summary">全体のまとめ</a></li>
+        </ol>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-overview">
+        <h2>1. 周期表の傾向の全体図</h2>
+        <p>まず、周期表を見てみると、いくつかの量が「規則的に変化」しているのがわかります。</p>
+        <table>
+            <tbody><tr><th>量</th><th>右へ進むと</th><th>下へ進むと</th></tr>
+            <tr><td><b>原子半径</b></td><td>小さくなる</td><td>大きくなる</td></tr>
+            <tr><td><b>イオン化エネルギー</b></td><td>大きくなる</td><td>小さくなる</td></tr>
+            <tr><td><b>電子親和力</b></td><td>大きくなる<br>(ハロゲンで最大)</td><td>小さくなる</td></tr>
+            <tr><td><b>電気陰性度</b></td><td>大きくなる</td><td>小さくなる</td></tr>
+            <tr><td><b>陽性(金属性)</b></td><td>弱くなる</td><td>強くなる</td></tr>
+            <tr><td><b>陰性(非金属性)</b></td><td>強くなる</td><td>弱くなる</td></tr>
+        </tbody></table>
+        <p>よく見ると、「原子半径」と<b>反対の傾向</b>を示すものと、<b>同じ傾向</b>を示すものがありますね。</p>
+        <div class="key-point">
+            <span class="label">POINT</span>
+            実は、これらの現象は、<b>たった2つの原理</b>で説明がつきます。
+            <ol>
+                <li><b>有効核電荷 Z_eff</b> … 原子核が最外殻電子を引っ張る力の強さ</li>
+                <li><b>原子半径</b> … 最外殻電子と原子核の距離</li>
+            </ol>
+            この2つを理解すると、周期表のあらゆる傾向が「見える」ようになります。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-zeff">
+        <h2>2. 準備:有効核電荷ってなに?</h2>
+
+        <h3>「見かけの正電荷」という考え方</h3>
+        <p>原子番号 Z の原子は、原子核に <b>+Z の正電荷</b> を持っています。ナトリウム(Z=11)なら+11、塩素(Z=17)なら+17です。</p>
+        <p>しかし、<span class="highlight-word">最外殻電子から見た「感じる正電荷」は、+Z よりずっと小さい</span>のです。</p>
+        <p>なぜかというと、最外殻電子と原子核の間には、<b>内側の電子(内殻電子)</b>がいて、これが原子核の正電荷を <b>遮蔽(しゃへい)</b> しているからです。</p>
+
+        <h3>具体的に見てみましょう</h3>
+        <p>ナトリウム Na(Z=11、電子配置 [Ne] 3s¹)の最外殻電子(3s¹)を考えます。</p>
+        <div class="step-card">
+            <span class="step-num">計算①</span>
+            原子核の電荷:<b>+11</b><br>
+            内殻電子(K殻+L殻)の数:10個 → <b>−10</b> の遮蔽<br>
+            最外殻から見た「見かけの電荷」= +11 − 10 = <b>約 +1</b>
+        </div>
+
+        <p>一方、塩素 Cl(Z=17、電子配置 [Ne] 3s² 3p⁵)の最外殻電子を考えます。</p>
+        <div class="step-card">
+            <span class="step-num">計算②</span>
+            原子核の電荷:<b>+17</b><br>
+            内殻電子(K殻+L殻)の数:10個 → <b>−10</b> の遮蔽<br>
+            最外殻から見た「見かけの電荷」= +17 − 10 = <b>約 +7</b>
+        </div>
+
+        <h3>これを「有効核電荷 Z_eff」と呼びます</h3>
+        <div class="formula-wrap">
+            <div class="formula">Z_eff = Z − S</div>
+        </div>
+        <ul>
+            <li><b>Z</b> … 実際の陽子数(原子番号)</li>
+            <li><b>S</b> … 遮蔽定数(内殻電子による遮蔽の効果)</li>
+            <li><b>Z_eff</b> … 有効核電荷(=最外殻電子が実際に感じる正電荷)</li>
+        </ul>
+
+        <div class="key-point">
+            <span class="label">なぜ大事?</span>
+            Z_eff は、<b>最外殻電子が原子核に引き寄せられる強さ</b> を表しています。
+            <ul style="margin:8px 0 0;">
+                <li>Z_eff が<b>大きい</b> → 原子核が電子を強く引きつける</li>
+                <li>Z_eff が<b>小さい</b> → 原子核が電子を弱くしか引きつけない</li>
+            </ul>
+            この考え方が、原子半径・イオン化エネルギー・電子親和力・電気陰性度、<b>すべての傾向を説明する鍵</b>になります。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-radius">
+        <h2>3. 原子半径の傾向</h2>
+
+        <h3>同周期(横方向)で原子半径が小さくなる理由</h3>
+        <p>第3周期の原子半径を見てみましょう。</p>
+        <table>
+            <tbody><tr><th>元素</th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th></tr>
+            <tr><td>Z</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+            <tr><td>内殻電子数</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+            <tr><td><b>Z_eff</b>(概算)</td><td><b>+1</b></td><td><b>+2</b></td><td><b>+3</b></td><td><b>+4</b></td><td><b>+5</b></td><td><b>+6</b></td><td><b>+7</b></td></tr>
+            <tr><td>原子半径(pm)</td><td>186</td><td>160</td><td>143</td><td>118</td><td>110</td><td>104</td><td><b>99</b></td></tr>
+        </tbody></table>
+
+        <p>不思議ですよね。<span class="highlight-word">電子が増えているのに、原子は逆に小さくなっている</span>のです。</p>
+
+        <div class="step-card">
+            <span class="step-num">なぜ?</span>
+            同じ第3周期の中では、<b>内殻電子(K殻+L殻)の数は10個のままで変わりません</b>。追加される電子は全部、同じM殻に入るからです。同じ殻の中の電子どうしは、遮蔽の効果があまり強くありません(同じ距離で回っているからです)。<br><br>
+            一方、<b>原子核の陽子は1個ずつ増えていく</b>。だから、Z_eff は <b>どんどん大きくなる</b> のです。<br><br>
+            Z_eff が大きくなると、原子核が最外殻電子を <b>より強く引きつける</b> ようになります。だから、原子半径は <b>小さくなる</b> のです。
+        </div>
+
+        <div class="analogy">
+            <div class="label">💡 一言でいうと</div>
+            「同じ殻に電子が追加されても、原子核の陽子は増える。だから電子はどんどん核に引き寄せられて、原子は小さくなる」
+        </div>
+
+        <h3>同族(縦方向)で原子半径が大きくなる理由</h3>
+        <p>今度は縦方向、1族(アルカリ金属など)を見てみましょう。</p>
+        <table>
+            <tbody><tr><th>元素</th><th>Li</th><th>Na</th><th>K</th><th>Rb</th><th>Cs</th></tr>
+            <tr><td>Z</td><td>3</td><td>11</td><td>19</td><td>37</td><td>55</td></tr>
+            <tr><td>最外殻</td><td>2s</td><td>3s</td><td>4s</td><td>5s</td><td>6s</td></tr>
+            <tr><td>原子半径(pm)</td><td>152</td><td>186</td><td>227</td><td>248</td><td>265</td></tr>
+        </tbody></table>
+
+        <p>こちらは直感通り、下に行くほど大きくなります。</p>
+
+        <div class="step-card">
+            <span class="step-num">なぜ?</span>
+            下に行くと、最外殻の主量子数 n が 1 ずつ大きくなります。n が大きい軌道は、原子核から遠くにあるので、原子は大きくなります。<br><br>
+            しかも、内側に電子殻が追加されていくので、<b>遮蔽が強くなり、Z_eff はほぼ横ばい</b>です。
+        </div>
+
+        <table>
+            <tbody><tr><th>元素</th><th>Z</th><th>内殻電子</th><th>Z_eff(概算)</th></tr>
+            <tr><td>Li</td><td>3</td><td>2</td><td>+1</td></tr>
+            <tr><td>Na</td><td>11</td><td>10</td><td>+1</td></tr>
+            <tr><td>K</td><td>19</td><td>18</td><td>+1</td></tr>
+        </tbody></table>
+
+        <p>1族はどれも Z_eff がだいたい +1 です。だから <b>最外殻電子は、大きくなる殻の遠いところをうろうろするだけ</b> で、有効な引力は変わりません。結果として、<b>原子はぐんぐん大きくなる</b> のです。</p>
+
+        <h3>まとめ:原子半径を決める2つの要素</h3>
+        <table>
+            <tbody><tr><th>方向</th><th>主量子数 n</th><th>Z_eff</th><th>結果</th></tr>
+            <tr><td>横に進む</td><td>変わらない</td><td>大きくなる</td><td><b>半径 小</b></td></tr>
+            <tr><td>下に進む</td><td>大きくなる</td><td>ほぼ変わらない</td><td><b>半径 大</b></td></tr>
+        </tbody></table>
+        <p>これが、周期表の左下 → 右上に向かって原子半径が小さくなる理由です。</p>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-ie">
+        <h2>4. イオン化エネルギーの傾向</h2>
+
+        <h3>そもそもイオン化エネルギーとは</h3>
+        <p><b>第一イオン化エネルギー(IE₁)</b>は、気体状態の原子から電子を1個取り除いて陽イオンにするのに必要な最小のエネルギーです。</p>
+        <div class="formula-wrap">
+            <div class="formula">M(気体) → M⁺(気体) + e⁻</div>
+        </div>
+
+        <h3>傾向</h3>
+        <ul>
+            <li><b>右へ → 大きくなる</b>(希ガスで最大)</li>
+            <li><b>下へ → 小さくなる</b></li>
+        </ul>
+
+        <h3>なぜ右に行くと大きくなるのか</h3>
+        <div class="step-card">
+            <span class="step-num">説明</span>
+            右に行くと Z_eff が大きくなる → 電子が原子核に強く引きつけられる → <b>その電子を引き剥がすのに大きなエネルギーが必要</b>。だからイオン化エネルギーは大きくなります。
+        </div>
+
+        <h3>なぜ下に行くと小さくなるのか</h3>
+        <div class="step-card">
+            <span class="step-num">説明</span>
+            下に行くと最外殻電子が <b>原子核から遠く</b> なります(主量子数 n が大きくなる)。Z_eff はほぼ変わらないので、電子と核の引力は <b>距離が離れる分だけ弱くなります</b>(クーロン力は距離の2乗に反比例するのです)。だから電子を引き剥がしやすくなる = イオン化エネルギーは小さくなります。
+        </div>
+
+        <h3>面白い「例外」があります</h3>
+        <p>周期表を横に進むイオン化エネルギーの変化は、実は<b>きれいな単調増加ではありません</b>。第2周期を見てみましょう。</p>
+        <table>
+            <tbody><tr><th>元素</th><th>Li</th><th>Be</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th><th>Ne</th></tr>
+            <tr><td>IE₁ (kJ/mol)</td><td>520</td><td>899</td><td><b>801</b></td><td>1086</td><td>1402</td><td><b>1314</b></td><td>1681</td><td>2081</td></tr>
+        </tbody></table>
+
+        <p style="color:#c0392b;"><b>Be(899)より B(801)のほうが小さい!</b><br>
+        <b>N(1402)より O(1314)のほうが小さい!</b></p>
+
+        <p>これはなぜでしょうか?ここが本当に面白いところです。</p>
+
+        <h4>例外①:Be → B の逆転</h4>
+        <div class="step-card">
+            <b>Be の電子配置:</b>1s² <b>2s²</b>(2s軌道が満杯)<br>
+            <b>B の電子配置:</b>1s² 2s² <b>2p¹</b>(2p軌道に1個)<br><br>
+            <b>2s は 2p よりエネルギーが低い</b>(=核に近い、安定な位置)ので、2s から電子を取るほうが難しいのです。B の最外電子は 2p にあるので取りやすい。だから B のほうが IE が小さくなります。
+        </div>
+
+        <h4>例外②:N → O の逆転</h4>
+        <div class="step-card">
+            <b>N の電子配置:</b>1s² 2s² <b>2p³</b>(2p軌道の3つの部屋に1個ずつ、フント則で安定)<br>
+            <b>O の電子配置:</b>1s² 2s² <b>2p⁴</b>(2p軌道の1部屋に電子2個が対をなす)<br><br>
+            <b>電子が対をなすと、電子同士の反発でエネルギーが上がって不安定</b>になります。O の 2p⁴ にはこの反発があるので、電子を1個取り除いたほうが、安定な N と同じ配置(2p³)になれます。だから <b>O は電子を出しやすい</b> = IE が小さいのです。
+        </div>
+
+        <div class="key-point">
+            <span class="label">まとめ</span>
+            この2つの例外は「<b>安定な電子配置は取り除きにくい</b>」というルールから来ています。
+            <ul style="margin:8px 0 0;">
+                <li>s² 満杯(Be) → 安定 → 取り除きにくい</li>
+                <li>p³ 半満杯(N) → 安定(フント則) → 取り除きにくい</li>
+                <li>p⁶ 満杯(Ne) → 安定 → 取り除きにくい(希ガスの安定性!)</li>
+            </ul>
+        </div>
+
+        <h3>第一・第二・第三イオン化エネルギーの階段</h3>
+        <p>Na のイオン化エネルギーを並べてみます。</p>
+        <table>
+            <tbody><tr><th></th><th>IE₁</th><th>IE₂</th><th>IE₃</th><th>IE₄</th></tr>
+            <tr><td>Na (kJ/mol)</td><td>495</td><td><b>4562</b></td><td>6910</td><td>9540</td></tr>
+        </tbody></table>
+
+        <p>IE₁ から IE₂ に <b>突然10倍近く跳ね上がる</b> のがわかりますね。なぜでしょうか?</p>
+
+        <div class="step-card">
+            <span class="step-num">説明</span>
+            <b>IE₁:</b>3s¹ の電子を取る = <b>最外殻電子</b> を取る<br>
+            <b>IE₂:</b>2p⁶ の電子を取る = <b>内殻電子(希ガス配置)</b> を取る<br><br>
+            内殻電子は原子核にはるかに近い距離にあり、Z_eff もずっと大きい(2p電子の Z_eff は約 +6.5)。だから <b>極端に取りにくい</b> のです。
+        </div>
+
+        <div class="analogy">
+            <div class="label">🌱 なるほどポイント</div>
+            これが「<b>Na は +1 イオンにはなりやすいが、+2 にはならない</b>」化学的理由です。「電子配置が希ガスと同じになるまで」電子を出し、そこで止まる。<br><br>
+            みなさんが習う <b>オクテット則(八隅則)</b> の背景には、こういうエネルギー的な現実があるのですね。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-ea">
+        <h2>5. 電子親和力の傾向</h2>
+
+        <h3>そもそも電子親和力とは</h3>
+        <p><b>電子親和力(EA)</b> は、気体状態の原子が電子を1個受け取って陰イオンになるときに <b>放出する</b> エネルギーです。</p>
+        <div class="formula-wrap">
+            <div class="formula">X(気体) + e⁻ → X⁻(気体)</div>
+        </div>
+        <p>EA が <b>大きい</b> = 電子を受け取ると <b>エネルギーが下がって安定になる</b> = 陰イオンになりたがる、ということです。</p>
+
+        <h3>傾向</h3>
+        <ul>
+            <li><b>右へ → 大きくなる</b>(<b>ハロゲンで最大</b>、希ガスは例外的にほぼゼロ)</li>
+            <li><b>下へ → 小さくなる</b></li>
+        </ul>
+
+        <h3>なぜ右に行くと大きくなるのか</h3>
+        <div class="step-card">
+            <span class="step-num">説明</span>
+            Z_eff が大きい原子は、新しく入ってくる電子も <b>強く引きつけて安定化</b> できます。だから電子親和力が大きくなります。<br><br>
+            特にハロゲン(17族)は、電子を1個もらうと <b>希ガス配置(np⁶)</b> になれます。この安定化が大きいので、電子親和力が最大になるのです。
+        </div>
+
+        <h3>なぜ希ガスは電子親和力がほぼゼロなのか</h3>
+        <div class="step-card">
+            <span class="step-num">説明</span>
+            希ガスは既に安定な np⁶ 配置なので、電子を追加するには <b>次のエネルギー準位(次の周期の s 軌道)</b> に入れないといけません。これは非常にエネルギーが高い場所なので、電子親和力は事実上マイナスになります。だから <b>希ガスは陰イオンになりません</b>。
+        </div>
+
+        <h3>ここも面白い例外があります</h3>
+        <p>第2周期のハロゲンである <b>F</b> の電子親和力(328 kJ/mol)は、実は <b>第3周期の Cl</b>(349 kJ/mol)より <b>少し小さい</b> のです!</p>
+
+        <div class="step-card">
+            <span class="step-num">なぜ?</span>
+            F は原子半径が非常に小さいので、既に 2p 軌道にはぎっしり電子が詰まっています。ここに <b>新しい電子を追加すると、電子間反発が大きい</b> のです。Cl のほうが原子半径が大きく、電子を受け入れる余裕があります。
+        </div>
+
+        <div class="key-point">
+            <span class="label">なるほど</span>
+            高校の教科書では「電子親和力が最大なのは Cl」と教わりますが、その本質は <b>「原子核の引力」と「電子間反発」の兼ね合い</b> で決まっているのです。<br><br>
+            Z_eff だけを見ると F のほうが大きい(引力大)ように思えますが、電子間反発という「もう一つの効果」があるために、Cl が最大になる。ここは非常に美しい現象です。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-en">
+        <h2>6. 電気陰性度の傾向</h2>
+
+        <h3>そもそも電気陰性度とは</h3>
+        <p><b>電気陰性度</b> は、化学結合において <b>共有電子対を自分のほうに引きつける強さ</b> を表す指標です。有名なのは <b>ポーリングの電気陰性度</b>(0〜4 程度のスケール)です。</p>
+
+        <h3>傾向</h3>
+        <ul>
+            <li><b>右へ → 大きくなる</b>(F が最大 3.98)</li>
+            <li><b>下へ → 小さくなる</b>(Cs が最小 0.79)</li>
+        </ul>
+
+        <h3>電気陰性度の正体</h3>
+        <p>実は、電気陰性度は <b>「イオン化エネルギー」と「電子親和力」の平均</b> のようなものです。</p>
+        <p><b>マリケンの電気陰性度</b>という定義があります。</p>
+        <div class="formula-wrap">
+            <div class="formula">電気陰性度 = (IE + EA) ÷ 2</div>
+        </div>
+        <p>つまり、電気陰性度が大きい原子とは、次の両方を兼ね備えている原子です。</p>
+        <ol>
+            <li><b>電子を離しにくい</b>(IE 大)</li>
+            <li><b>電子を受け取りやすい</b>(EA 大)</li>
+        </ol>
+
+        <div class="analogy">
+            <div class="label">💡 一言でいうと</div>
+            電気陰性度は「電子への欲張りさ」を表す指標です。<br>
+            電子を持っていたら手放したくない(IE 大)、目の前に電子が来たら喜んで受け取る(EA 大)、そんな原子が電気陰性度が大きいのです。
+        </div>
+
+        <h3>なぜフッ素が電気陰性度最大なのか</h3>
+        <p>F は次の条件がすべて重なっています。</p>
+        <div class="step-card">
+            <span class="step-num">F</span>
+            <ul style="margin:0;">
+                <li>第2周期(<b>原子半径が小さい</b> → 有効核電荷が電子に強く働く)</li>
+                <li>17族(<b>電子を1個受け取れば、He に次いで安定な Ne 配置</b>)</li>
+                <li>内殻電子は 1s² だけ(<b>遮蔽が最小</b>)</li>
+            </ul>
+        </div>
+        <p>これらの条件が全部そろって、電気陰性度が <b>周期表最大</b> になるのです。</p>
+        <p>※希ガスは、通常は電気陰性度が定義されません(化学結合を作らないので)。</p>
+
+        <h3>電気陰性度差と結合の性質</h3>
+        <p>これが実践的にとても重要です。2つの原子の電気陰性度の差で、結合のタイプが変わります。</p>
+        <table>
+            <tbody><tr><th>電気陰性度の差</th><th>結合の種類</th><th>例</th></tr>
+            <tr><td>0(同じ元素)</td><td>完全な共有結合</td><td>H₂, O₂, Cl₂</td></tr>
+            <tr><td>0 〜 約1.7</td><td>極性のある共有結合</td><td>H-O(差1.24), H-Cl(差0.96)</td></tr>
+            <tr><td>約1.7 以上</td><td>イオン結合</td><td>Na-Cl(差2.23), K-F(差3.19)</td></tr>
+        </tbody></table>
+
+        <div class="key-point">
+            <span class="label">POINT</span>
+            「電気陰性度の差が大きいほど、電子が偏る」という考え方の応用です。<br><br>
+            これから化学基礎の先で、共有結合とイオン結合を勉強していきますが、この2つは実は<b>連続した現象</b>なのです。「差が0なら完全な共有結合、差が大きくなるにつれて電子の偏りが強くなり、最後は完全に電子が移ってイオン結合」という具合ですね。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="section" id="sec-yousei">
+        <h2>7. 陽性・陰性のまとめ</h2>
+
+        <p>「陽性が強い」「陰性が強い」というのは、これまでの量を <b>総合した表現</b> です。</p>
+
+        <h3>陽性(電子を出しやすい性質)</h3>
+        <ul>
+            <li><b>イオン化エネルギーが小さい</b>元素は電子を出しやすい → 陽イオンになりやすい</li>
+            <li>周期表の <b>左下に行くほど陽性が強い</b></li>
+            <li>最強の陽性元素:Cs(セシウム)、Fr(フランシウム)</li>
+            <li>アルカリ金属(1族) &gt; アルカリ土類金属(2族) &gt; その他の金属</li>
+        </ul>
+
+        <h3>陰性(電子を受け取りやすい性質)</h3>
+        <ul>
+            <li><b>電子親和力が大きい・電気陰性度が大きい</b> 元素は電子を受け取りやすい → 陰イオンになりやすい</li>
+            <li>周期表の <b>右上に行くほど陰性が強い</b>(希ガスを除く)</li>
+            <li>最強の陰性元素:F(フッ素)、O(酸素)</li>
+        </ul>
+
+        <h3>化学反応の駆動力</h3>
+        <p>そして、多くの化学反応は次のように起こります。</p>
+        <div class="key-point">
+            <span class="label">大原則</span>
+            「<b>陽性の強い元素が電子を出し、陰性の強い元素が受け取る</b>」
+        </div>
+
+        <ul>
+            <li><b>Na + Cl → NaCl</b>:陽性の強い Na が電子を出し、陰性の強い Cl が受け取る → <b>イオン結合</b></li>
+            <li><b>金属 + 酸 → 塩 + H₂</b>:金属の電子が水素イオンに移る</li>
+            <li><b>酸化・還元反応</b>:電子のやり取りそのもの</li>
+        </ul>
+
+        <div class="analogy">
+            <div class="label">🌱 なるほどポイント</div>
+            <b>周期表の左下と右上を意識できる人は、化学反応の見通しがつきやすくなります。</b><br>
+            「この物質はどんな反応をするだろう?」と考えるとき、まず「これは陽性?陰性?」と見るクセをつけると、化学が急に見通しよくなりますよ。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="summary-final" id="sec-summary">
+        <h2>8. 全体のまとめ:すべては2つの原理から</h2>
+        <p>長い旅でしたが、伝えたかったことはシンプルです。</p>
+        <p>周期表の傾向はすべて、<b>「有効核電荷 Z_eff」と「原子半径」</b> の2つで説明できます。</p>
+        <table>
+            <tbody><tr><th>傾向</th><th>説明</th></tr>
+            <tr><td><b>右へ → 原子半径小</b></td><td>同じ殻に電子追加、陽子は増える → Z_eff 大 → 引力大</td></tr>
+            <tr><td><b>下へ → 原子半径大</b></td><td>新しい殻に電子、遮蔽増加で Z_eff ほぼ横ばい → 距離だけ増える</td></tr>
+            <tr><td><b>右へ → IE 大</b></td><td>Z_eff 大 + 距離小 → 電子取りにくい</td></tr>
+            <tr><td><b>下へ → IE 小</b></td><td>距離大 → 電子取りやすい</td></tr>
+            <tr><td><b>右へ → EA 大</b></td><td>Z_eff 大 → 電子入りやすい(F/Cl は例外)</td></tr>
+            <tr><td><b>右へ → 電気陰性度大</b></td><td>IE 大 + EA 大 → 電子引きつけ強</td></tr>
+        </tbody></table>
+
+        <div class="key-point" style="background:#fff; border-color:#b45309;">
+            <span class="label" style="background:#b45309;">合言葉</span>
+            「<b>原子核の引力の強さ(Z_eff)と、電子までの距離</b>。この2つが鍵!」<br><br>
+            これさえ頭に入っていれば、周期表の傾向を丸暗記する必要はありません。「なぜ?」と聞かれても、自信をもって答えられるようになりますよ。
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <div class="message-to-student">
+        <h3>🌸 最後に</h3>
+        <p>ここまで読んでくれて、本当にありがとうございました。</p>
+        <p>教科書には「こうなります」としか書かれていないことでも、その裏には必ず<b>「なぜそうなるのか」</b> という理由があります。その理由をたどっていくと、化学は暗記の科目ではなく、<b>「筋の通った物語」</b> として見えてきます。</p>
+        <p>この発展ページの内容は、テストで出るわけではありません。でも、「なるほど!」と感じる瞬間があったなら、それは<b>あなたが化学と仲良くなった証拠</b>です。</p>
+        <p>基礎をしっかり固めながら、たまにこういう「なぜ?」の世界にも足を運んでみてください。少しずつ、化学が好きになっていくかもしれません。</p>
+        <p style="text-align:right; margin-top:20px;">江原予備校 化学</p>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+        <a href="file:///C:/Users/kogen/Downloads/index.html" class="back-btn">← トップに戻る</a>
+    </div>
+
+    <div class="footer">
+        化学基礎 発展ページ / 周期表の傾向を「なぜ?」から理解する<br>
+        江原予備校
+    </div>
+
+</div>
+
+
+
+</body></html>
