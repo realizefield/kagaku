@@ -297,13 +297,13 @@ main{padding:20px 14px 0;}
   <div class="crumb">化学基礎 / 酸と塩基・中和 / 7 / 練習問題</div>
   <h1>練習問題：二段滴定（炭酸ナトリウムの中和）</h1>
   <p class="sub">レッスンで学んだパターンと目のつけどころを確認します。<br>わからないときは「ヒント」ボタンで途中式を確認できます。</p>
-  <div class="meta"><span class="badge">📝 全20問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+  <div class="meta"><span class="badge">📝 全22問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
 </header>
 <main>
 <div class="bottom-actions">
   <div class="progress-wrap">
     <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
-    <div class="progress-text" id="prog-text">0 / 20 回答済み</div>
+    <div class="progress-text" id="prog-text">0 / 22 回答済み</div>
   </div>
   <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
 </div>
@@ -409,15 +409,26 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="b">イ：0.15g</button>
 <button class="q4-c" data-v="c">ウ：0.57g</button>
 <button class="q4-c" data-v="d">エ：9.54g</button></div><div class="q4-exp">正解は<strong>ア：0.12g</strong>。<br>NaOH の分＝12.20－0.27＝11.93mL。\(y=\dfrac{0.200\times11.93}{10.0}=0.2386\) mol/L → 40×0.2386＝9.54g。<br>水＝10.24－0.572－9.54＝<strong>0.12g</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">19</span><div><div class="q-stem">Na₂CO₃ を不純物としてふくむ NaOH 10.0g を水に溶かして 1000mL にし、10.0mL を 0.100mol/L 塩酸で滴定。フェノールフタレインで 21.70mL、メチルオレンジでさらに 2.00mL。10.0g 中の Na₂CO₃ は何 g か。（Na₂CO₃＝106.0）</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">1000mL のうち 10.0mL だけ滴定 → 100倍にもどす</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.06g</button>
+<button class="q4-c" data-v="b">イ：2.12g</button>
+<button class="q4-c" data-v="c">ウ：4.24g</button>
+<button class="q4-c" data-v="d">エ：0.212g</button></div><div class="q4-exp">正解は<strong>イ：2.12g</strong>。<br>Na₂CO₃ の分は b＝2.00mL → 10.0mL 中 \(0.100\times\dfrac{2.00}{1000}=2.00\times10^{-4}\) mol。1000mL では 100倍 → 0.0200mol × 106.0＝<strong>2.12g</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">20</span><div><div class="q-stem">上の問題で、NaOH の純度は？（NaOH＝40.0）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：78.8%</button>
+<button class="q4-c" data-v="b">イ：88.0%</button>
+<button class="q4-c" data-v="c">ウ：21.2%</button>
+<button class="q4-c" data-v="d">エ：97.0%</button></div><div class="q4-exp">正解は<strong>ア：78.8%</strong>。<br>NaOH の分＝21.70－2.00＝19.70mL → 10.0mL 中 \(1.97\times10^{-3}\) mol、全体で 0.197mol × 40.0＝7.88g。\(\dfrac{7.88}{10.0}\times100=\) <strong>78.8%</strong>。</div></div>
 </div>
 <div class="section-block"><div class="section-title"><span class="num">4</span>パターン③：Na₂CO₃ ＋ NaHCO₃<span class="tag">応用</span></div>
 <div class="hint-box"><div class="label">📌 復習</div>a＜b。Na₂CO₃ の分＝a、もとの NaHCO₃ の分＝b－a。</div>
-<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">19</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合水溶液 20mL を 0.10mol/L 塩酸で滴定。第1中和点まで 10mL、第2中和点まで通算 40mL。NaHCO₃ の濃度は？</div></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">21</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合水溶液 20mL を 0.10mol/L 塩酸で滴定。第1中和点まで 10mL、第2中和点まで通算 40mL。NaHCO₃ の濃度は？</div></div></div>
 <div class="q4-choices"><button class="q4-c" data-v="a">ア：0.050mol/L</button>
 <button class="q4-c" data-v="b">イ：0.10mol/L</button>
 <button class="q4-c" data-v="c">ウ：0.15mol/L</button>
 <button class="q4-c" data-v="d">エ：0.20mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.10mol/L</strong>。<br>b＝40－10＝30mL、NaHCO₃ の分＝b－a＝20mL。\(y\times20=0.10\times20\) → y＝<strong>0.10mol/L</strong>。</div></div>
-<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">20</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合物の溶液 A 4.00g を 0.100mol/L 塩酸で滴定。フェノールフタレインで 12.0mL、メチルオレンジでさらに 18.0mL。溶液 A 中の NaHCO₃ の質量パーセント濃度は？（NaHCO₃＝84）〈横浜国立大〉</div></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">22</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合物の溶液 A 4.00g を 0.100mol/L 塩酸で滴定。フェノールフタレインで 12.0mL、メチルオレンジでさらに 18.0mL。溶液 A 中の NaHCO₃ の質量パーセント濃度は？（NaHCO₃＝84）〈横浜国立大〉</div></div></div>
 <div class="q4-choices"><button class="q4-c" data-v="a">ア：1.26%</button>
 <button class="q4-c" data-v="b">イ：2.52%</button>
 <button class="q4-c" data-v="c">ウ：3.18%</button>
