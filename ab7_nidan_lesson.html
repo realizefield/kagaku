@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二段滴定（炭酸ナトリウムの中和） | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab7_nidan_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 7</div>
+  <h1>二段滴定（炭酸ナトリウムの中和）</h1>
+  <p class="sub">炭酸ナトリウム Na₂CO₃ を塩酸で滴定すると、中和点が <strong>2回</strong> あらわれます。「1回目まで」「2回目まで」の体積を図で整理すれば、NaOH との混合物の問題もパターンで解けます。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>潮解と風解</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th></th><th>潮解（ちょうかい）</th><th>風解（ふうかい）</th></tr>
+<tr><td>どうなる？</td><td>結晶が空気中の<strong>水分を吸って溶ける</strong>（ベトベト）</td><td>水和物の結晶が<strong>水和水を失って</strong>くずれる（カラカラ）</td></tr>
+<tr><td>例</td><td>NaOH、KOH、MgCl₂、P₄O₁₀</td><td>Na₂CO₃・10H₂O → Na₂CO₃・H₂O</td></tr>
+</table></div>
+<div class="read-box"><p>固体の NaOH は空気中の水分を吸収するので、質量を正確にはかるのはむずかしいです。さらに放置すると、空気中の CO₂ も吸収して、表面が<strong>炭酸ナトリウム Na₂CO₃</strong> に変わります。</p><p>\[\mathrm{2NaOH + CO_2 \longrightarrow Na_2CO_3 + H_2O}\]</p><p>だから「空気中に放置した NaOH」は、NaOH と Na₂CO₃ の<strong>混合物</strong>になっています。これを調べるのが二段滴定です。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>潮解は「<strong>潮（しお）＝水で、ぬれて溶ける</strong>」、風解は「<strong>風にふかれて、かわいてくずれる</strong>」とイメージしましょう。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>潮解する物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaCl</button>
+<button class="q4-c" data-v="b">イ：NaOH</button>
+<button class="q4-c" data-v="c">ウ：Na₂CO₃・10H₂O</button>
+<button class="q4-c" data-v="d">エ：CaCO₃</button></div><div class="q4-exp">正解は<strong>イ：NaOH</strong>。<br><strong>NaOH</strong> は空気中の水分を吸って溶けます（潮解）。Na₂CO₃・10H₂O は風解します。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>NaOH を空気中に放置すると表面にできる物質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaHCO₃</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃</button>
+<button class="q4-c" data-v="c">ウ：Na₂O</button>
+<button class="q4-c" data-v="d">エ：NaCl</button></div><div class="q4-exp">正解は<strong>イ：Na₂CO₃</strong>。<br>2NaOH ＋ CO₂ → <strong>Na₂CO₃</strong> ＋ H₂O</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>炭酸ナトリウムの二段階中和</div>
+<div class="rule-box"><div class="rule-box-title">【重要】Na₂CO₃ を塩酸で中和すると2段階で進む</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>第一段階　Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong><br>終わり（第一中和点）は弱い塩基性 → <strong>フェノールフタレイン</strong>（赤 → 無色）</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>第二段階　NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong><br>終わり（第二中和点）は弱い酸性（CO₂ が溶けている）→ <strong>メチルオレンジ</strong>（黄 → 赤）</div></div>
+</div></div>
+<div class="read-box"><p>第一段階と第二段階は<strong>同時には起こりません</strong>。CO₃²⁻ のほうが HCO₃⁻ より H⁺ を受け取る力が強いので、CO₃²⁻ が残っている間は、HCl は CO₃²⁻ とだけ反応します。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br><strong>2段の階段</strong>です。1段目（CO₃²⁻ → HCO₃⁻）をのぼりきるまで、2段目（HCO₃⁻ → CO₂）には進めません。<br>しかも Na₂CO₃ 1個から NaHCO₃ が1個できるので、<strong>1段目と2段目の高さ（HCl の体積）は同じ</strong>です。</div>
+<figure class="fig"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="340" height="250" fill="#fff"/>
+<line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="220.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="188.9" x2="328" y2="188.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="192.9" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="161.7" x2="328" y2="161.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="165.7" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="134.6" x2="328" y2="134.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="138.6" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="107.4" x2="328" y2="107.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="111.4" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="80.3" x2="328" y2="80.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="84.3" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="53.1" x2="328" y2="53.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="57.1" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="26.0" x2="328" y2="26.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="30.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="121.0" x2="328" y2="121.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="216" x2="40.0" y2="220" stroke="#334155"/>
+<text x="40.0" y="232" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="155.2" y1="216" x2="155.2" y2="220" stroke="#334155"/>
+<text x="155.2" y="232" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="270.4" y1="216" x2="270.4" y2="220" stroke="#334155"/>
+<text x="270.4" y="232" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="328.0" y1="216" x2="328.0" y2="220" stroke="#334155"/>
+<text x="328.0" y="232" font-size="11" text-anchor="middle" fill="#475569">25</text>
+<line x1="40" y1="26" x2="40" y2="216" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="216" x2="328" y2="216" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="121.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 121.0)">pH</text>
+<text x="184.0" y="244" font-size="12" text-anchor="middle" fill="#334155">加えた塩酸〔mL〕</text>
+<text x="184.0" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">0.10mol/L Na₂CO₃ 10mL を 0.10mol/L 塩酸で滴定</text>
+<rect x="40" y="83.0" width="288" height="24.4" fill="#db2777" opacity=".18"/>
+<text x="44" y="99.2" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="156.3" width="288" height="17.6" fill="#ea580c" opacity=".18"/>
+<text x="44" y="169.1" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,57.8 40.7,58.3 41.4,58.7 42.2,59.1 42.9,59.6 43.6,60.0 44.3,60.4 45.0,60.8 45.8,61.2 46.5,61.6 47.2,61.9 47.9,62.3 48.6,62.6 49.4,63.0 50.1,63.3 50.8,63.6 51.5,64.0 52.2,64.3 53.0,64.6 53.7,64.8 54.4,65.1 55.1,65.4 55.8,65.7 56.6,65.9 57.3,66.2 58.0,66.4 58.7,66.7 59.4,66.9 60.2,67.1 60.9,67.4 61.6,67.6 62.3,67.8 63.0,68.0 63.8,68.2 64.5,68.4 65.2,68.6 65.9,68.8 66.6,69.0 67.4,69.2 68.1,69.4 68.8,69.6 69.5,69.8 70.2,70.0 71.0,70.1 71.7,70.3 72.4,70.5 73.1,70.7 73.8,70.8 74.6,71.0 75.3,71.2 76.0,71.4 76.7,71.5 77.4,71.7 78.2,71.8 78.9,72.0 79.6,72.2 80.3,72.3 81.0,72.5 81.8,72.6 82.5,72.8 83.2,72.9 83.9,73.1 84.6,73.2 85.4,73.4 86.1,73.6 86.8,73.7 87.5,73.9 88.2,74.0 89.0,74.1 89.7,74.3 90.4,74.4 91.1,74.6 91.8,74.7 92.6,74.9 93.3,75.0 94.0,75.2 94.7,75.3 95.4,75.5 96.2,75.6 96.9,75.8 97.6,75.9 98.3,76.1 99.0,76.2 99.8,76.3 100.5,76.5 101.2,76.6 101.9,76.8 102.6,76.9 103.4,77.1 104.1,77.2 104.8,77.4 105.5,77.5 106.2,77.7 107.0,77.8 107.7,78.0 108.4,78.1 109.1,78.3 109.8,78.4 110.6,78.6 111.3,78.7 112.0,78.9 112.7,79.1 113.4,79.2 114.2,79.4 114.9,79.5 115.6,79.7 116.3,79.9 117.0,80.0 117.8,80.2 118.5,80.4 119.2,80.5 119.9,80.7 120.6,80.9 121.4,81.0 122.1,81.2 122.8,81.4 123.5,81.6 124.2,81.8 125.0,82.0 125.7,82.1 126.4,82.3 127.1,82.5 127.8,82.7 128.6,82.9 129.3,83.2 130.0,83.4 130.7,83.6 131.4,83.8 132.2,84.0 132.9,84.3 133.6,84.5 134.3,84.7 135.0,85.0 135.8,85.2 136.5,85.5 137.2,85.8 137.9,86.1 138.6,86.4 139.4,86.7 140.1,87.0 140.8,87.3 141.5,87.6 142.2,88.0 143.0,88.4 143.7,88.8 144.4,89.2 145.1,89.6 145.8,90.1 146.6,90.6 147.3,91.1 148.0,91.7 148.7,92.3 149.4,93.0 150.2,93.7 150.9,94.6 151.6,95.6 152.3,96.6 153.0,97.9 153.8,99.4 154.5,101.1 155.2,102.9 155.9,104.7 156.6,106.3 157.4,107.8 158.1,109.1 158.8,110.2 159.5,111.1 160.2,112.0 161.0,112.7 161.7,113.4 162.4,114.1 163.1,114.6 163.8,115.2 164.6,115.7 165.3,116.1 166.0,116.6 166.7,117.0 167.4,117.4 168.2,117.7 168.9,118.1 169.6,118.4 170.3,118.8 171.0,119.1 171.8,119.4 172.5,119.7 173.2,119.9 173.9,120.2 174.6,120.5 175.4,120.7 176.1,121.0 176.8,121.2 177.5,121.5 178.2,121.7 179.0,121.9 179.7,122.2 180.4,122.4 181.1,122.6 181.8,122.8 182.6,123.0 183.3,123.2 184.0,123.4 184.7,123.6 185.4,123.8 186.2,124.0 186.9,124.2 187.6,124.3 188.3,124.5 189.0,124.7 189.8,124.9 190.5,125.1 191.2,125.2 191.9,125.4 192.6,125.6 193.4,125.7 194.1,125.9 194.8,126.1 195.5,126.2 196.2,126.4 197.0,126.5 197.7,126.7 198.4,126.9 199.1,127.0 199.8,127.2 200.6,127.3 201.3,127.5 202.0,127.6 202.7,127.8 203.4,127.9 204.2,128.1 204.9,128.2 205.6,128.4 206.3,128.5 207.0,128.7 207.8,128.8 208.5,129.0 209.2,129.1 209.9,129.3 210.6,129.4 211.4,129.6 212.1,129.7 212.8,129.9 213.5,130.0 214.2,130.2 215.0,130.3 215.7,130.5 216.4,130.6 217.1,130.8 217.8,130.9 218.6,131.0 219.3,131.2 220.0,131.3 220.7,131.5 221.4,131.6 222.2,131.8 222.9,132.0 223.6,132.1 224.3,132.3 225.0,132.4 225.8,132.6 226.5,132.7 227.2,132.9 227.9,133.0 228.6,133.2 229.4,133.4 230.1,133.5 230.8,133.7 231.5,133.8 232.2,134.0 233.0,134.2 233.7,134.3 234.4,134.5 235.1,134.7 235.8,134.9 236.6,135.0 237.3,135.2 238.0,135.4 238.7,135.6 239.4,135.8 240.2,136.0 240.9,136.1 241.6,136.3 242.3,136.5 243.0,136.7 243.8,136.9 244.5,137.2 245.2,137.4 245.9,137.6 246.6,137.8 247.4,138.0 248.1,138.3 248.8,138.5 249.5,138.8 250.2,139.0 251.0,139.3 251.7,139.5 252.4,139.8 253.1,140.1 253.8,140.4 254.6,140.7 255.3,141.0 256.0,141.3 256.7,141.7 257.4,142.0 258.2,142.4 258.9,142.8 259.6,143.2 260.3,143.7 261.0,144.1 261.8,144.7 262.5,145.2 263.2,145.8 263.9,146.5 264.6,147.2 265.4,148.0 266.1,148.9 266.8,150.0 267.5,151.3 268.2,153.0 269.0,155.2 269.7,158.3 270.4,162.9 271.1,167.4 271.8,170.6 272.6,172.7 273.3,174.3 274.0,175.5 274.7,176.6 275.4,177.5 276.2,178.2 276.9,178.9 277.6,179.5 278.3,180.1 279.0,180.6 279.8,181.0 280.5,181.4 281.2,181.8 281.9,182.2 282.6,182.5 283.4,182.9 284.1,183.2 284.8,183.5 285.5,183.7 286.2,184.0 287.0,184.2 287.7,184.5 288.4,184.7 289.1,184.9 289.8,185.1 290.6,185.3 291.3,185.5 292.0,185.7 292.7,185.9 293.4,186.1 294.2,186.3 294.9,186.4 295.6,186.6 296.3,186.7 297.0,186.9 297.8,187.0 298.5,187.2 299.2,187.3 299.9,187.4 300.6,187.6 301.4,187.7 302.1,187.8 302.8,187.9 303.5,188.1 304.2,188.2 305.0,188.3 305.7,188.4 306.4,188.5 307.1,188.6 307.8,188.7 308.6,188.8 309.3,188.9 310.0,189.0 310.7,189.1 311.4,189.2 312.2,189.3 312.9,189.4 313.6,189.5 314.3,189.6 315.0,189.7 315.8,189.7 316.5,189.8 317.2,189.9 317.9,190.0 318.6,190.1 319.4,190.1 320.1,190.2 320.8,190.3 321.5,190.4 322.2,190.4 323.0,190.5 323.7,190.6 324.4,190.6 325.1,190.7 325.8,190.8 326.6,190.8 327.3,190.9 328.0,191.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="155.2" y1="26" x2="155.2" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="155.2" cy="102.9" r="4" fill="#1d4ed8"/>
+<text x="160.2" y="95.9" font-size="10" fill="#1d4ed8" font-weight="700">第一中和点</text>
+<line x1="270.4" y1="26" x2="270.4" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="270.4" cy="162.9" r="4" fill="#1d4ed8"/>
+<text x="275.4" y="155.9" font-size="10" fill="#1d4ed8" font-weight="700">第二中和点</text>
+</svg><figcaption>第一中和点までの体積 V₁ と、第一→第二中和点の体積 V₂ は等しい（V₁＝V₂＝10mL）</figcaption></figure>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>Na₂CO₃ だけのとき、<strong>V₁＝V₂</strong>（第一中和点までと、そこから第二中和点までの HCl の体積が同じ）。</li><li>Na₂CO₃ 1mol を全部中和するのに HCl は <strong>2mol</strong>（2価の塩基としてはたらく）。</li></ul></div>
+<div class="ex-box"><div class="ex-title">【例題1】0.20mol/L 炭酸ナトリウム水溶液 10.0mL に 0.10mol/L 塩酸を滴下すると、2つの中和点 A、B がみられた。(1) 中和点 A、B を確認する指示薬と色の変化は？　(2) A までに加えた塩酸は何 mL か。　(3) B までに加えた塩酸は何 mL か。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="340" height="250" fill="#fff"/>
+<line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="220.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="186.9" x2="328" y2="186.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="190.9" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="157.7" x2="328" y2="157.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="161.7" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="128.6" x2="328" y2="128.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="132.6" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="99.4" x2="328" y2="99.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="103.4" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="70.3" x2="328" y2="70.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="74.3" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="41.1" x2="328" y2="41.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="45.1" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="12.0" x2="328" y2="12.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="16.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="114.0" x2="328" y2="114.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="216" x2="40.0" y2="220" stroke="#334155"/>
+<text x="40.0" y="232" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="155.2" y1="216" x2="155.2" y2="220" stroke="#334155"/>
+<text x="155.2" y="232" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="270.4" y1="216" x2="270.4" y2="220" stroke="#334155"/>
+<text x="270.4" y="232" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="328.0" y1="216" x2="328.0" y2="220" stroke="#334155"/>
+<text x="328.0" y="232" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="12" x2="40" y2="216" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="216" x2="328" y2="216" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="114.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 114.0)">pH</text>
+<text x="184.0" y="244" font-size="12" text-anchor="middle" fill="#334155">加えた塩酸〔mL〕</text>
+<rect x="40" y="73.2" width="288" height="26.2" fill="#db2777" opacity=".18"/>
+<text x="44" y="90.3" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="151.9" width="288" height="18.9" fill="#ea580c" opacity=".18"/>
+<text x="44" y="165.4" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,43.9 40.7,44.6 41.4,45.3 42.2,45.9 42.9,46.5 43.6,47.1 44.3,47.7 45.0,48.3 45.8,48.8 46.5,49.3 47.2,49.8 47.9,50.2 48.6,50.7 49.4,51.1 50.1,51.5 50.8,51.9 51.5,52.3 52.2,52.7 53.0,53.0 53.7,53.4 54.4,53.7 55.1,54.0 55.8,54.3 56.6,54.6 57.3,54.9 58.0,55.2 58.7,55.4 59.4,55.7 60.2,56.0 60.9,56.2 61.6,56.5 62.3,56.7 63.0,57.0 63.8,57.2 64.5,57.4 65.2,57.6 65.9,57.9 66.6,58.1 67.4,58.3 68.1,58.5 68.8,58.7 69.5,58.9 70.2,59.1 71.0,59.3 71.7,59.5 72.4,59.7 73.1,59.9 73.8,60.1 74.6,60.3 75.3,60.4 76.0,60.6 76.7,60.8 77.4,61.0 78.2,61.2 78.9,61.3 79.6,61.5 80.3,61.7 81.0,61.9 81.8,62.0 82.5,62.2 83.2,62.4 83.9,62.5 84.6,62.7 85.4,62.9 86.1,63.0 86.8,63.2 87.5,63.3 88.2,63.5 89.0,63.7 89.7,63.8 90.4,64.0 91.1,64.1 91.8,64.3 92.6,64.5 93.3,64.6 94.0,64.8 94.7,64.9 95.4,65.1 96.2,65.2 96.9,65.4 97.6,65.6 98.3,65.7 99.0,65.9 99.8,66.0 100.5,66.2 101.2,66.3 101.9,66.5 102.6,66.7 103.4,66.8 104.1,67.0 104.8,67.1 105.5,67.3 106.2,67.5 107.0,67.6 107.7,67.8 108.4,67.9 109.1,68.1 109.8,68.3 110.6,68.4 111.3,68.6 112.0,68.8 112.7,68.9 113.4,69.1 114.2,69.3 114.9,69.5 115.6,69.6 116.3,69.8 117.0,70.0 117.8,70.2 118.5,70.3 119.2,70.5 119.9,70.7 120.6,70.9 121.4,71.1 122.1,71.3 122.8,71.5 123.5,71.7 124.2,71.9 125.0,72.1 125.7,72.3 126.4,72.5 127.1,72.7 127.8,72.9 128.6,73.1 129.3,73.4 130.0,73.6 130.7,73.8 131.4,74.0 132.2,74.3 132.9,74.5 133.6,74.8 134.3,75.1 135.0,75.3 135.8,75.6 136.5,75.9 137.2,76.2 137.9,76.5 138.6,76.8 139.4,77.1 140.1,77.5 140.8,77.8 141.5,78.2 142.2,78.6 143.0,79.0 143.7,79.4 144.4,79.8 145.1,80.3 145.8,80.8 146.6,81.3 147.3,81.9 148.0,82.5 148.7,83.2 149.4,83.9 150.2,84.7 150.9,85.6 151.6,86.7 152.3,87.8 153.0,89.2 153.8,90.8 154.5,92.6 155.2,94.5 155.9,96.5 156.6,98.3 157.4,99.8 158.1,101.2 158.8,102.4 159.5,103.4 160.2,104.3 161.0,105.1 161.7,105.9 162.4,106.5 163.1,107.2 163.8,107.7 164.6,108.3 165.3,108.8 166.0,109.2 166.7,109.7 167.4,110.1 168.2,110.5 168.9,110.9 169.6,111.2 170.3,111.6 171.0,111.9 171.8,112.3 172.5,112.6 173.2,112.9 173.9,113.2 174.6,113.5 175.4,113.7 176.1,114.0 176.8,114.3 177.5,114.5 178.2,114.8 179.0,115.0 179.7,115.2 180.4,115.5 181.1,115.7 181.8,115.9 182.6,116.1 183.3,116.4 184.0,116.6 184.7,116.8 185.4,117.0 186.2,117.2 186.9,117.4 187.6,117.6 188.3,117.8 189.0,118.0 189.8,118.2 190.5,118.3 191.2,118.5 191.9,118.7 192.6,118.9 193.4,119.1 194.1,119.3 194.8,119.4 195.5,119.6 196.2,119.8 197.0,119.9 197.7,120.1 198.4,120.3 199.1,120.5 199.8,120.6 200.6,120.8 201.3,121.0 202.0,121.1 202.7,121.3 203.4,121.4 204.2,121.6 204.9,121.8 205.6,121.9 206.3,122.1 207.0,122.3 207.8,122.4 208.5,122.6 209.2,122.7 209.9,122.9 210.6,123.0 211.4,123.2 212.1,123.4 212.8,123.5 213.5,123.7 214.2,123.8 215.0,124.0 215.7,124.2 216.4,124.3 217.1,124.5 217.8,124.6 218.6,124.8 219.3,124.9 220.0,125.1 220.7,125.3 221.4,125.4 222.2,125.6 222.9,125.8 223.6,125.9 224.3,126.1 225.0,126.3 225.8,126.4 226.5,126.6 227.2,126.8 227.9,126.9 228.6,127.1 229.4,127.3 230.1,127.4 230.8,127.6 231.5,127.8 232.2,128.0 233.0,128.1 233.7,128.3 234.4,128.5 235.1,128.7 235.8,128.9 236.6,129.1 237.3,129.3 238.0,129.5 238.7,129.7 239.4,129.9 240.2,130.1 240.9,130.3 241.6,130.5 242.3,130.7 243.0,130.9 243.8,131.1 244.5,131.3 245.2,131.6 245.9,131.8 246.6,132.0 247.4,132.3 248.1,132.5 248.8,132.8 249.5,133.1 250.2,133.3 251.0,133.6 251.7,133.9 252.4,134.2 253.1,134.5 253.8,134.8 254.6,135.1 255.3,135.5 256.0,135.8 256.7,136.2 257.4,136.6 258.2,137.0 258.9,137.4 259.6,137.9 260.3,138.3 261.0,138.9 261.8,139.4 262.5,140.0 263.2,140.6 263.9,141.3 264.6,142.1 265.4,143.0 266.1,144.0 266.8,145.2 267.5,146.6 268.2,148.4 269.0,150.8 269.7,154.3 270.4,159.6 271.1,164.8 271.8,168.3 272.6,170.6 273.3,172.3 274.0,173.7 274.7,174.8 275.4,175.8 276.2,176.6 276.9,177.3 277.6,177.9 278.3,178.5 279.0,179.1 279.8,179.6 280.5,180.0 281.2,180.4 281.9,180.8 282.6,181.2 283.4,181.5 284.1,181.9 284.8,182.2 285.5,182.5 286.2,182.7 287.0,183.0 287.7,183.3 288.4,183.5 289.1,183.7 289.8,184.0 290.6,184.2 291.3,184.4 292.0,184.6 292.7,184.8 293.4,185.0 294.2,185.1 294.9,185.3 295.6,185.5 296.3,185.6 297.0,185.8 297.8,186.0 298.5,186.1 299.2,186.3 299.9,186.4 300.6,186.5 301.4,186.7 302.1,186.8 302.8,186.9 303.5,187.1 304.2,187.2 305.0,187.3 305.7,187.4 306.4,187.5 307.1,187.6 307.8,187.7 308.6,187.9 309.3,188.0 310.0,188.1 310.7,188.2 311.4,188.3 312.2,188.4 312.9,188.4 313.6,188.5 314.3,188.6 315.0,188.7 315.8,188.8 316.5,188.9 317.2,189.0 317.9,189.1 318.6,189.1 319.4,189.2 320.1,189.3 320.8,189.4 321.5,189.5 322.2,189.5 323.0,189.6 323.7,189.7 324.4,189.7 325.1,189.8 325.8,189.9 326.6,190.0 327.3,190.0 328.0,190.1" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="155.2" y1="12" x2="155.2" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="155.2" cy="94.5" r="4" fill="#1d4ed8"/>
+<text x="160.2" y="87.5" font-size="10" fill="#1d4ed8" font-weight="700">第一中和点</text>
+<line x1="270.4" y1="12" x2="270.4" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="270.4" cy="159.6" r="4" fill="#1d4ed8"/>
+<text x="275.4" y="152.6" font-size="10" fill="#1d4ed8" font-weight="700">第二中和点</text>
+</svg></figure></div>
+<div class="ex-ans"><div>(1) A：フェノールフタレインで <strong>赤色 → 無色</strong>。B：メチルオレンジで <strong>黄色 → 赤色</strong></div><div>(2) A は第一段階が終わる点。Na₂CO₃ と HCl が 1：1 で反応する</div>\[0.20\times\frac{10.0}{1000}=0.10\times\frac{v}{1000}\qquad v=20\ \mathrm{mL}\]<div>(3) 第二段階も同じ 20mL 必要なので</div>\[20\times2=40\ \mathrm{mL}\]</div>
+<div class="ex-ans">答え　<span class="ans">(2) 20mL　(3) 40mL</span></div>
+</div>
+
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
+<div class="mb-row"><span class="mb-wrong">✕ 第二中和点の色の変化を「青 → 赤」と書く</span><br><span class="mb-right">○ メチルオレンジは 黄 → 赤（塩基性側が黄色）。青になるのは BTB</span></div>
+<div class="mb-row"><span class="mb-wrong">✕ 第一中和点にメチルオレンジを使う</span><br><span class="mb-right">○ 第一中和点は弱い塩基性（NaHCO₃）なのでフェノールフタレイン</span></div>
+</div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>Na₂CO₃ 水溶液を塩酸で滴定したとき、第一中和点までに起こる反応は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃ ＋ 2HCl → 2NaCl ＋ H₂O ＋ CO₂</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</button>
+<button class="q4-c" data-v="c">ウ：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</button>
+<button class="q4-c" data-v="d">エ：NaOH ＋ HCl → NaCl ＋ H₂O</button></div><div class="q4-exp">正解は<strong>イ：Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong>。<br>第一段階は <strong>Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong>。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>0.100mol/L Na₂CO₃ 10.0mL を第二段階まで全部中和するのに必要な 0.100mol/L 塩酸は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：5.0mL</button>
+<button class="q4-c" data-v="d">エ：40mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>Na₂CO₃ 1mol に HCl 2mol。\(0.100\times10.0\times2=0.100\times x\) → x＝<strong>20mL</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>二段滴定は3つのパターン</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>第一中和点までの体積を <strong>a</strong>、第一中和点から第二中和点までに<strong>さらに</strong>加えた体積を <strong>b</strong> とします。<br><strong>b の部分は、いつも NaHCO₃ → CO₂ の反応だけ</strong>。だから a と b の大小で中身がわかります。<br>⚠ 問題文が「<strong>さらに</strong> ○mL」なのか「<strong>通算で（全体で）</strong> ○mL」なのかを必ず確認！ 通算なら b ＝ 通算 － a。</div>
+<div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>a と b</th><th>第一中和点まで（a）</th><th>さらに（b）</th><th>求め方</th></tr>
+<tr><td>① Na₂CO₃ だけ</td><td>a ＝ b</td><td>Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ a（＝b）</td></tr>
+<tr><td>② NaOH ＋ Na₂CO₃</td><td>a ＞ b</td><td>NaOH の中和 ＋ Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ <strong>b</strong>、NaOH の分 ＝ <strong>a－b</strong></td></tr>
+<tr><td>③ Na₂CO₃ ＋ NaHCO₃</td><td>a ＜ b</td><td>Na₂CO₃ → NaHCO₃</td><td>（Na₂CO₃ からの NaHCO₃ ＋ もとの NaHCO₃）→ CO₂</td><td>Na₂CO₃ の分 ＝ <strong>a</strong>、NaHCO₃ の分 ＝ <strong>b－a</strong></td></tr>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect width="520" height="132" fill="#fff"/>
+<text x="112" y="32" font-size="12" text-anchor="end" fill="#1e293b" font-weight="700">第一中和点まで a</text>
+<rect x="120.0" y="10" width="258.7" height="34" rx="5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="249.3" y="31" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">NaOH の分</text>
+<rect x="378.7" y="10" width="129.3" height="34" rx="5" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+<text x="443.3" y="31" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">Na₂CO₃→NaHCO₃</text>
+<text x="112" y="90" font-size="12" text-anchor="end" fill="#1e293b" font-weight="700">さらに b</text>
+<rect x="120.0" y="68" width="129.3" height="34" rx="5" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+<text x="184.7" y="89" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">NaHCO₃→CO₂</text>
+</svg><figcaption>NaOH＋Na₂CO₃ のとき：Na₂CO₃ の分は a にも b にも同じ長さ（10）ある → NaOH の分＝a－b</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect width="520" height="132" fill="#fff"/>
+<text x="112" y="32" font-size="12" text-anchor="end" fill="#1e293b" font-weight="700">第一中和点まで a</text>
+<rect x="120.0" y="10" width="129.3" height="34" rx="5" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+<text x="184.7" y="31" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">Na₂CO₃→NaHCO₃</text>
+<text x="112" y="90" font-size="12" text-anchor="end" fill="#1e293b" font-weight="700">さらに b</text>
+<rect x="120.0" y="68" width="258.7" height="34" rx="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+<text x="249.3" y="89" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">もとから NaHCO₃</text>
+<rect x="378.7" y="68" width="129.3" height="34" rx="5" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+<text x="443.3" y="89" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">Na₂CO₃ から</text>
+</svg><figcaption>Na₂CO₃＋NaHCO₃ のとき：b のほうが長い → もとからあった NaHCO₃ の分＝b－a</figcaption></figure>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>Na₂CO₃ は「<strong>2回ノックされないとドアを開けない</strong>」お客さんです。1回目のノック（第一中和点まで）と2回目のノック（さらに b）で、<strong>同じ回数（体積）</strong>だけ HCl を使います。<br>NaOH は1回目で全部中和され、もとからの NaHCO₃ は2回目のほうにだけ顔を出します。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を二段滴定したら、a＝30mL、b＝10mL だった。NaOH の中和に使われた HCl は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：30mL</button>
+<button class="q4-c" data-v="d">エ：40mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>Na₂CO₃ の分は a にも b と同じ 10mL ふくまれる。NaOH の分＝a－b＝30－10＝<strong>20mL</strong>。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>二段滴定で a＜b となった。中身は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃ だけ</button>
+<button class="q4-c" data-v="b">イ：NaOH と Na₂CO₃</button>
+<button class="q4-c" data-v="c">ウ：Na₂CO₃ と NaHCO₃</button>
+<button class="q4-c" data-v="d">エ：NaOH だけ</button></div><div class="q4-exp">正解は<strong>ウ：Na₂CO₃ と NaHCO₃</strong>。<br>b のほうが長い → もとから NaHCO₃ があった → <strong>Na₂CO₃ と NaHCO₃</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">4</span>パターン②：NaOH ＋ Na₂CO₃</div>
+<div class="ex-box"><div class="ex-title">【例題2】炭酸ナトリウムと水酸化ナトリウムの混合溶液 20mL にフェノールフタレインを加え、0.10mol/L の塩酸で滴定したところ、終点までに 30mL を要した。次にメチルオレンジを加えて滴定を続けたところ、<strong>さらに</strong> 10mL を要した。Na₂CO₃ と NaOH のモル濃度を求めよ。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="340" height="250" fill="#fff"/>
+<line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="220.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="186.9" x2="328" y2="186.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="190.9" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="157.7" x2="328" y2="157.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="161.7" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="128.6" x2="328" y2="128.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="132.6" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="99.4" x2="328" y2="99.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="103.4" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="70.3" x2="328" y2="70.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="74.3" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="41.1" x2="328" y2="41.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="45.1" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="12.0" x2="328" y2="12.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="16.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="114.0" x2="328" y2="114.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="216" x2="40.0" y2="220" stroke="#334155"/>
+<text x="40.0" y="232" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="212.8" y1="216" x2="212.8" y2="220" stroke="#334155"/>
+<text x="212.8" y="232" font-size="11" text-anchor="middle" fill="#475569">30</text>
+<line x1="270.4" y1="216" x2="270.4" y2="220" stroke="#334155"/>
+<text x="270.4" y="232" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="328.0" y1="216" x2="328.0" y2="220" stroke="#334155"/>
+<text x="328.0" y="232" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="12" x2="40" y2="216" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="216" x2="328" y2="216" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="114.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 114.0)">pH</text>
+<text x="184.0" y="244" font-size="12" text-anchor="middle" fill="#334155">加えた塩酸〔mL〕</text>
+<rect x="40" y="73.2" width="288" height="26.2" fill="#db2777" opacity=".18"/>
+<text x="44" y="90.3" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="151.9" width="288" height="18.9" fill="#ea580c" opacity=".18"/>
+<text x="44" y="165.4" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,26.6 40.7,26.6 41.4,26.7 42.2,26.8 42.9,26.9 43.6,27.0 44.3,27.0 45.0,27.1 45.8,27.2 46.5,27.3 47.2,27.4 47.9,27.4 48.6,27.5 49.4,27.6 50.1,27.7 50.8,27.8 51.5,27.8 52.2,27.9 53.0,28.0 53.7,28.1 54.4,28.2 55.1,28.2 55.8,28.3 56.6,28.4 57.3,28.5 58.0,28.6 58.7,28.6 59.4,28.7 60.2,28.8 60.9,28.9 61.6,29.0 62.3,29.0 63.0,29.1 63.8,29.2 64.5,29.3 65.2,29.4 65.9,29.5 66.6,29.5 67.4,29.6 68.1,29.7 68.8,29.8 69.5,29.9 70.2,30.0 71.0,30.0 71.7,30.1 72.4,30.2 73.1,30.3 73.8,30.4 74.6,30.5 75.3,30.6 76.0,30.6 76.7,30.7 77.4,30.8 78.2,30.9 78.9,31.0 79.6,31.1 80.3,31.2 81.0,31.3 81.8,31.4 82.5,31.4 83.2,31.5 83.9,31.6 84.6,31.7 85.4,31.8 86.1,31.9 86.8,32.0 87.5,32.1 88.2,32.2 89.0,32.3 89.7,32.4 90.4,32.5 91.1,32.6 91.8,32.7 92.6,32.8 93.3,32.9 94.0,33.0 94.7,33.1 95.4,33.2 96.2,33.3 96.9,33.4 97.6,33.5 98.3,33.6 99.0,33.7 99.8,33.8 100.5,33.9 101.2,34.0 101.9,34.1 102.6,34.2 103.4,34.3 104.1,34.5 104.8,34.6 105.5,34.7 106.2,34.8 107.0,34.9 107.7,35.0 108.4,35.2 109.1,35.3 109.8,35.4 110.6,35.5 111.3,35.6 112.0,35.8 112.7,35.9 113.4,36.0 114.2,36.2 114.9,36.3 115.6,36.4 116.3,36.6 117.0,36.7 117.8,36.8 118.5,37.0 119.2,37.1 119.9,37.3 120.6,37.4 121.4,37.6 122.1,37.7 122.8,37.9 123.5,38.0 124.2,38.2 125.0,38.4 125.7,38.5 126.4,38.7 127.1,38.9 127.8,39.1 128.6,39.2 129.3,39.4 130.0,39.6 130.7,39.8 131.4,40.0 132.2,40.2 132.9,40.4 133.6,40.6 134.3,40.8 135.0,41.0 135.8,41.3 136.5,41.5 137.2,41.7 137.9,42.0 138.6,42.2 139.4,42.5 140.1,42.8 140.8,43.0 141.5,43.3 142.2,43.6 143.0,43.9 143.7,44.2 144.4,44.5 145.1,44.9 145.8,45.2 146.6,45.6 147.3,45.9 148.0,46.3 148.7,46.7 149.4,47.1 150.2,47.5 150.9,48.0 151.6,48.4 152.3,48.8 153.0,49.3 153.8,49.8 154.5,50.2 155.2,50.7 155.9,51.2 156.6,51.7 157.4,52.2 158.1,52.6 158.8,53.1 159.5,53.6 160.2,54.1 161.0,54.5 161.7,55.0 162.4,55.4 163.1,55.8 163.8,56.3 164.6,56.7 165.3,57.1 166.0,57.5 166.7,57.9 167.4,58.2 168.2,58.6 168.9,59.0 169.6,59.3 170.3,59.7 171.0,60.0 171.8,60.4 172.5,60.7 173.2,61.1 173.9,61.4 174.6,61.7 175.4,62.0 176.1,62.3 176.8,62.7 177.5,63.0 178.2,63.3 179.0,63.6 179.7,63.9 180.4,64.2 181.1,64.5 181.8,64.8 182.6,65.1 183.3,65.4 184.0,65.7 184.7,66.0 185.4,66.4 186.2,66.7 186.9,67.0 187.6,67.3 188.3,67.6 189.0,67.9 189.8,68.2 190.5,68.6 191.2,68.9 191.9,69.2 192.6,69.6 193.4,69.9 194.1,70.3 194.8,70.6 195.5,71.0 196.2,71.4 197.0,71.8 197.7,72.2 198.4,72.6 199.1,73.0 199.8,73.4 200.6,73.9 201.3,74.4 202.0,74.9 202.7,75.4 203.4,76.0 204.2,76.5 204.9,77.2 205.6,77.9 206.3,78.6 207.0,79.4 207.8,80.3 208.5,81.4 209.2,82.6 209.9,84.0 210.6,85.7 211.4,87.9 212.1,90.8 212.8,94.5 213.5,98.3 214.2,101.2 215.0,103.4 215.7,105.1 216.4,106.5 217.1,107.7 217.8,108.8 218.6,109.7 219.3,110.5 220.0,111.2 220.7,111.9 221.4,112.6 222.2,113.2 222.9,113.7 223.6,114.3 224.3,114.8 225.0,115.2 225.8,115.7 226.5,116.1 227.2,116.6 227.9,117.0 228.6,117.4 229.4,117.8 230.1,118.2 230.8,118.5 231.5,118.9 232.2,119.3 233.0,119.6 233.7,119.9 234.4,120.3 235.1,120.6 235.8,121.0 236.6,121.3 237.3,121.6 238.0,121.9 238.7,122.3 239.4,122.6 240.2,122.9 240.9,123.2 241.6,123.5 242.3,123.8 243.0,124.2 243.8,124.5 244.5,124.8 245.2,125.1 245.9,125.4 246.6,125.8 247.4,126.1 248.1,126.4 248.8,126.8 249.5,127.1 250.2,127.4 251.0,127.8 251.7,128.1 252.4,128.5 253.1,128.9 253.8,129.3 254.6,129.7 255.3,130.1 256.0,130.5 256.7,130.9 257.4,131.3 258.2,131.8 258.9,132.3 259.6,132.8 260.3,133.3 261.0,133.9 261.8,134.5 262.5,135.1 263.2,135.8 263.9,136.6 264.6,137.4 265.4,138.3 266.1,139.4 266.8,140.6 267.5,142.1 268.2,143.9 269.0,146.4 269.7,150.3 270.4,156.8 271.1,163.2 271.8,167.0 272.6,169.4 273.3,171.1 274.0,172.5 274.7,173.6 275.4,174.6 276.2,175.4 276.9,176.2 277.6,176.8 278.3,177.4 279.0,177.9 279.8,178.4 280.5,178.9 281.2,179.3 281.9,179.7 282.6,180.1 283.4,180.4 284.1,180.7 284.8,181.1 285.5,181.4 286.2,181.6 287.0,181.9 287.7,182.2 288.4,182.4 289.1,182.6 289.8,182.9 290.6,183.1 291.3,183.3 292.0,183.5 292.7,183.7 293.4,183.9 294.2,184.1 294.9,184.2 295.6,184.4 296.3,184.6 297.0,184.7 297.8,184.9 298.5,185.0 299.2,185.2 299.9,185.3 300.6,185.5 301.4,185.6 302.1,185.8 302.8,185.9 303.5,186.0 304.2,186.1 305.0,186.3 305.7,186.4 306.4,186.5 307.1,186.6 307.8,186.7 308.6,186.8 309.3,186.9 310.0,187.0 310.7,187.1 311.4,187.2 312.2,187.3 312.9,187.4 313.6,187.5 314.3,187.6 315.0,187.7 315.8,187.8 316.5,187.9 317.2,188.0 317.9,188.1 318.6,188.1 319.4,188.2 320.1,188.3 320.8,188.4 321.5,188.5 322.2,188.5 323.0,188.6 323.7,188.7 324.4,188.8 325.1,188.8 325.8,188.9 326.6,189.0 327.3,189.0 328.0,189.1" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="212.8" y1="12" x2="212.8" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="212.8" cy="94.5" r="4" fill="#1d4ed8"/>
+<text x="217.8" y="87.5" font-size="10" fill="#1d4ed8" font-weight="700">第一中和点</text>
+<line x1="270.4" y1="12" x2="270.4" y2="216" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+<circle cx="270.4" cy="156.8" r="4" fill="#1d4ed8"/>
+<text x="275.4" y="149.8" font-size="10" fill="#1d4ed8" font-weight="700">第二中和点</text>
+</svg></figure></div>
+<div class="ex-ans"><div>第一中和点まで（a＝30mL）：NaOH ＋ HCl → NaCl ＋ H₂O と Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</div><div>さらに（b＝10mL）：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂ だけ。Na₂CO₃ を x〔mol/L〕とすると</div>\[x\times\frac{20}{1000}=0.10\times\frac{10}{1000}\qquad x=0.050\ \mathrm{mol/L}\]<div>NaOH の分は a－b＝30－10＝20mL。NaOH を y〔mol/L〕とすると</div>\[y\times\frac{20}{1000}=0.10\times\frac{20}{1000}\qquad y=0.10\ \mathrm{mol/L}\]</div>
+<div class="ex-ans">答え　<span class="ans">Na₂CO₃ 0.050mol/L、NaOH 0.10mol/L</span></div>
+</div>
+
+<div class="ex-box"><div class="ex-title">【例題3】空気中に放置した NaOH 水溶液 20.0mL を、フェノールフタレインを加えて 0.10mol/L 塩酸で滴定すると 30.0mL を要した。さらにメチルオレンジを加えて続けると、<strong>全体で</strong> 40.0mL で終点になった。NaOH と Na₂CO₃ の物質量比は？</div><div class="ex-q"></div>
+<div class="ex-ans"><div>「全体で」40.0mL なので b＝40.0－30.0＝10.0mL → Na₂CO₃ の分は 10.0mL</div><div>NaOH の分は a－b＝30.0－10.0＝20.0mL</div>\[\mathrm{NaOH:Na_2CO_3}=0.10\times\frac{20.0}{1000}:0.10\times\frac{10.0}{1000}=2:1\]</div>
+<div class="ex-ans">答え　<span class="ans">2：1</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>同じ濃度の塩酸を使っているので、物質量の比は <strong>HCl の体積の比</strong>と同じです。20.0：10.0＝2：1 と、計算せずに出せます。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を 0.10mol/L 塩酸で二段滴定すると、a＝20.0mL、さらに b＝5.0mL だった。Na₂CO₃ の物質量は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0×10⁻⁴ mol</button>
+<button class="q4-c" data-v="b">イ：1.5×10⁻³ mol</button>
+<button class="q4-c" data-v="c">ウ：2.0×10⁻³ mol</button>
+<button class="q4-c" data-v="d">エ：2.5×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>ア：5.0×10⁻⁴ mol</strong>。<br>Na₂CO₃ の分は b＝5.0mL。\(0.10\times\dfrac{5.0}{1000}=\) <strong>5.0×10⁻⁴ mol</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">5</span>パターン③：Na₂CO₃ ＋ NaHCO₃</div>
+<div class="ex-box"><div class="ex-title">【例題4】炭酸ナトリウムと炭酸水素ナトリウムの混合水溶液 20mL を 0.10mol/L の塩酸で滴定したところ、第1中和点までに 10mL、第2中和点までに（通算で）40mL を要した。Na₂CO₃ と NaHCO₃ のモル濃度を求めよ。</div><div class="ex-q"></div>
+<div class="ex-ans"><div>第一中和点まで（a＝10mL）は Na₂CO₃ だけが反応。Na₂CO₃ を x〔mol/L〕とすると</div>\[x\times\frac{20}{1000}=0.10\times\frac{10}{1000}\qquad x=0.050\ \mathrm{mol/L}\]<div>b＝40－10＝30mL では「Na₂CO₃ からできた NaHCO₃（x）」と「もとの NaHCO₃（y）」が反応</div>\[(x+y)\times\frac{20}{1000}=0.10\times\frac{30}{1000}\qquad x+y=0.15\]<div></div>\[y=0.15-0.050=0.10\ \mathrm{mol/L}\]</div>
+<div class="ex-ans">答え　<span class="ans">Na₂CO₃ 0.050mol/L、NaHCO₃ 0.10mol/L</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>パターン表から：NaHCO₃ の分 ＝ b－a ＝ 30－10 ＝ 20mL。\(y\times\dfrac{20}{1000}=0.10\times\dfrac{20}{1000}\) → y＝0.10mol/L。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>Na₂CO₃ と NaHCO₃ の混合液を 0.100mol/L 塩酸で滴定。第一中和点まで 12.0mL、さらに 18.0mL。もとの NaHCO₃ の物質量は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：6.00×10⁻⁴ mol</button>
+<button class="q4-c" data-v="b">イ：1.20×10⁻³ mol</button>
+<button class="q4-c" data-v="c">ウ：1.80×10⁻³ mol</button>
+<button class="q4-c" data-v="d">エ：3.00×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>ア：6.00×10⁻⁴ mol</strong>。<br>NaHCO₃ の分＝b－a＝18.0－12.0＝6.0mL。\(0.100\times\dfrac{6.0}{1000}=\) <strong>6.00×10⁻⁴ mol</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab7_nidan_practice.html">🎯 練習問題（20問）へ</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

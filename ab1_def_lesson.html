@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酸と塩基の定義・価数と電離度 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab1_def_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 1</div>
+  <h1>酸と塩基の定義・価数と電離度</h1>
+  <p class="sub">レモンがすっぱいのも、石けんがぬるぬるするのも、正体は小さなイオンです。まず「<strong>酸＝H⁺</strong>」「<strong>塩基＝OH⁻</strong>」という感覚をつかみ、2つの定義と「強い・弱い」の決まり方を学びます。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit">
+<div class="unit-title"><span class="num">0</span>そもそも「酸」「塩基」って何？</div>
+<div class="read-box"><p>レモンや酢がすっぱいのは「<strong>酸</strong>」の性質です。石けん水が苦くて、手につけるとぬるぬるするのは「<strong>塩基</strong>」の性質です。</p><p>この2つの性質のもとになっているのが、水に溶けたときに出てくる小さなイオン、<span class="red">水素イオン H⁺</span> と <span class="blue">水酸化物イオン OH⁻</span> です。</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th></th><th>酸（さん）</th><th>塩基（えんき）</th></tr>
+<tr><td>もとになるイオン</td><td><span class="red">水素イオン H⁺</span></td><td><span class="blue">水酸化物イオン OH⁻</span></td></tr>
+<tr><td>味（ごく薄い液）</td><td>すっぱい（酸味）</td><td>苦い</td></tr>
+<tr><td>リトマス紙</td><td><span class="blue">青</span> → <span class="red">赤</span></td><td><span class="red">赤</span> → <span class="blue">青</span></td></tr>
+<tr><td>その他</td><td>亜鉛などの金属と反応して H₂ が出る</td><td>手につけるとぬるぬるする</td></tr>
+</table></div>
+<div class="read-box"><p>水の中の H⁺ は、ひとりではいられず水分子とくっついて <strong>オキソニウムイオン H₃O⁺</strong> になっています。式ではふつう、省略して H⁺ と書きます。</p><p>\[\mathrm{H^+ + H_2O \longrightarrow H_3O^+}\]</p></div>
+<div class="read-box"><p>塩基のうち、水に溶けやすいものを特に <strong>アルカリ</strong> といいます（NaOH、KOH、Ca(OH)₂ など）。塩基の性質を <strong>塩基性</strong>（アルカリ性）といいます。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>リトマス紙の色は「<strong>酸（さん）は赤（あか）</strong>」とセットで覚えましょう。<br>青いリトマス紙を赤くするのが酸、赤いリトマス紙を青くするのが塩基です。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>酸の性質のもとになるイオンはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：OH⁻</button>
+<button class="q4-c" data-v="b">イ：H⁺</button>
+<button class="q4-c" data-v="c">ウ：Na⁺</button>
+<button class="q4-c" data-v="d">エ：Cl⁻</button></div><div class="q4-exp">正解は<strong>イ：H⁺</strong>。<br>酸の性質のもとは<strong>水素イオン H⁺</strong>です。水の中では H₃O⁺（オキソニウムイオン）として存在します。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>赤色リトマス紙を青色に変えるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：塩酸</button>
+<button class="q4-c" data-v="b">イ：酢</button>
+<button class="q4-c" data-v="c">ウ：水酸化ナトリウム水溶液</button>
+<button class="q4-c" data-v="d">エ：レモン汁</button></div><div class="q4-exp">正解は<strong>ウ：水酸化ナトリウム水溶液</strong>。<br>赤 → 青 は<strong>塩基</strong>の性質。NaOH 水溶液は塩基（アルカリ）です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>H⁺ が水分子と結合してできるイオンの名前は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：アンモニウムイオン</button>
+<button class="q4-c" data-v="b">イ：水酸化物イオン</button>
+<button class="q4-c" data-v="c">ウ：オキソニウムイオン</button>
+<button class="q4-c" data-v="d">エ：硝酸イオン</button></div><div class="q4-exp">正解は<strong>ウ：オキソニウムイオン</strong>。<br>H⁺ ＋ H₂O → H₃O⁺。H₃O⁺ を<strong>オキソニウムイオン</strong>といいます。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>よく出るイオンの名前</div>
+<div class="read-box"><p>酸や塩基の電離式を書くときに必要なイオンです。【重要】マークの表なので、何度も見て覚えましょう。</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>イオン式</th><th>名前</th><th>イオン式</th><th>名前</th></tr>
+<tr><td>OH⁻</td><td>水酸化物イオン</td><td>NO₃⁻</td><td>硝酸イオン</td></tr>
+<tr><td>Cl⁻</td><td>塩化物イオン</td><td>SO₄²⁻</td><td>硫酸イオン</td></tr>
+<tr><td>F⁻</td><td>フッ化物イオン</td><td>CO₃²⁻</td><td>炭酸イオン</td></tr>
+<tr><td>Br⁻</td><td>臭化物イオン</td><td>PO₄³⁻</td><td>リン酸イオン</td></tr>
+<tr><td>I⁻</td><td>ヨウ化物イオン</td><td>NH₄⁺</td><td>アンモニウムイオン</td></tr>
+<tr><td>CH₃COO⁻</td><td>酢酸イオン</td><td>H₃O⁺</td><td>オキソニウムイオン</td></tr>
+</table></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>原子1個でできた陰イオンは「<strong>〇〇化物イオン</strong>」と呼びます（Cl⁻ 塩化物イオン、S²⁻ 硫化物イオン）。</li><li>原子がいくつか集まったイオン（NO₃⁻、SO₄²⁻ など）は「化物」をつけず「硝酸イオン」「硫酸イオン」と呼びます。</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>SO₄²⁻ の名前は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：硫化物イオン</button>
+<button class="q4-c" data-v="b">イ：硫酸イオン</button>
+<button class="q4-c" data-v="c">ウ：亜硫酸イオン</button>
+<button class="q4-c" data-v="d">エ：硫黄イオン</button></div><div class="q4-exp">正解は<strong>イ：硫酸イオン</strong>。<br>SO₄²⁻ は<strong>硫酸イオン</strong>。S²⁻ が硫化物イオンです。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>「塩化物イオン」のイオン式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Cl⁻</button>
+<button class="q4-c" data-v="b">イ：ClO⁻</button>
+<button class="q4-c" data-v="c">ウ：Cl₂</button>
+<button class="q4-c" data-v="d">エ：Cl⁺</button></div><div class="q4-exp">正解は<strong>ア：Cl⁻</strong>。<br>単原子の陰イオンなので「〇〇化物イオン」。<strong>Cl⁻</strong> です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>酸と塩基の定義① アレニウスの定義</div>
+<div class="rule-box"><div class="rule-box-title">【重要】アレニウスの定義</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＝ 水に溶けて電離し、H⁺ を生じる物質</strong><br><span class="rule-ex">例）HCl → H⁺ ＋ Cl⁻</span></div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>塩基 ＝ 水に溶けて電離し、OH⁻ を生じる物質</strong><br><span class="rule-ex">例）NaOH → Na⁺ ＋ OH⁻</span></div></div>
+</div></div>
+<div class="read-box"><p>スウェーデンの化学者 <strong>アレニウス</strong> が考えた定義です。わかりやすいのですが、<strong>水に溶けたときのこと</strong>しか説明できないという限界があります。</p></div>
+<div class="warn-box"><span class="label">⚠ アレニウスの定義の限界</span><br>アンモニア NH₃ は OH を持っていないのに、水に溶かすと塩基性になります。アレニウスの定義では、これをうまく説明できません。そこで次の「ブレンステッド・ローリーの定義」が生まれました。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>アレニウスの定義で「酸」とはどんな物質か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：H⁺ を受け取る物質</button>
+<button class="q4-c" data-v="b">イ：水に溶けて H⁺ を生じる物質</button>
+<button class="q4-c" data-v="c">ウ：水に溶けて OH⁻ を生じる物質</button>
+<button class="q4-c" data-v="d">エ：電子を受け取る物質</button></div><div class="q4-exp">正解は<strong>イ：水に溶けて H⁺ を生じる物質</strong>。<br>アレニウスの定義では、酸＝<strong>水に溶けて電離し H⁺ を生じる物質</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>酸と塩基の定義② ブレンステッド・ローリーの定義</div>
+<div class="rule-box"><div class="rule-box-title">【重要】ブレンステッド・ローリーの定義</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＝ H⁺ を<span class="red">与える</span>物質</strong></div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>塩基 ＝ H⁺ を<span class="blue">受け取る</span>物質</strong></div></div>
+</div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>H⁺ を「<strong>ボール</strong>」だと思ってください。<br>ボールを<strong>投げる人</strong>が「酸」、ボールを<strong>受け取る人</strong>が「塩基」です。<br>同じ水 H₂O でも、相手によって投げる側にも受け取る側にもなります。</div>
+<div class="induction"><div class="ind-title">💡 アンモニアを水に溶かすと…</div><div class="ind-body">
+<div class="ind-row"><span>NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻</span><span class="ind-arrow">→</span><span>NH₃ は H₂O から H⁺ を<strong>受け取った</strong> → NH₃ は<span class="blue">塩基</span></span></div>
+<div class="ind-row"><span>同じ反応で H₂O を見ると</span><span class="ind-arrow">→</span><span>H₂O は H⁺ を<strong>与えた</strong>（OH⁻ になった） → H₂O は<span class="red">酸</span></span></div>
+<div class="ind-notice">アレニウスの定義では説明できなかった NH₃ も、「H⁺ を受け取ったから塩基」と説明できます。</div>
+</div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong>左辺の物質</strong>が、右辺で何になったかを見ます。<br>・H が<strong>1つ減った</strong>（H₂O → OH⁻、CH₃COOH → CH₃COO⁻） → H⁺ を与えた → <span class="red">酸</span><br>・H が<strong>1つ増えた</strong>（H₂O → H₃O⁺、NH₃ → NH₄⁺） → H⁺ を受け取った → <span class="blue">塩基</span></div>
+<div class="ex-box"><div class="ex-title">【例題】下線の物質は酸・塩基のどちらか</div><div class="ex-q">ア）<u>CH₃COOH</u> ＋ <u>H₂O</u> → CH₃COO⁻ ＋ H₃O⁺<br>イ）<u>NH₃</u> ＋ <u>H₂O</u> → NH₄⁺ ＋ OH⁻<br>ウ）<u>CH₃COO⁻</u> ＋ <u>H₂O</u> → CH₃COOH ＋ OH⁻</div>
+<div class="ex-ans"><div>ア）CH₃COOH → CH₃COO⁻（H が減った）→ <span class="red">酸</span>、H₂O → H₃O⁺（H が増えた）→ <span class="blue">塩基</span></div><div>イ）NH₃ → NH₄⁺（増えた）→ <span class="blue">塩基</span>、H₂O → OH⁻（減った）→ <span class="red">酸</span></div><div>ウ）CH₃COO⁻ → CH₃COOH（増えた）→ <span class="blue">塩基</span>、H₂O → OH⁻（減った）→ <span class="red">酸</span></div></div>
+</div>
+
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>水 H₂O は相手によって<strong>酸にも塩基にもなる</strong>。</li><li>相手が酸（HCl、CH₃COOH など）のとき → 水は塩基（H₃O⁺ になる）</li><li>相手が塩基（NH₃、CO₃²⁻、CH₃COO⁻ など）のとき → 水は酸（OH⁻ になる）</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻ で、H₂O は何としてはたらいているか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：酸でも塩基でもない</button>
+<button class="q4-c" data-v="d">エ：酸と塩基の両方</button></div><div class="q4-exp">正解は<strong>ア：酸</strong>。<br>H₂O → OH⁻ と H が1つ減っています。H⁺ を<strong>与えた</strong>ので<strong>酸</strong>です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>HCl ＋ H₂O → H₃O⁺ ＋ Cl⁻ で、H₂O は何としてはたらいているか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：中性</button>
+<button class="q4-c" data-v="d">エ：触媒</button></div><div class="q4-exp">正解は<strong>イ：塩基</strong>。<br>H₂O → H₃O⁺ と H が増えています。H⁺ を受け取ったので<strong>塩基</strong>です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>CO₃²⁻ ＋ H₂O → HCO₃⁻ ＋ OH⁻ で、CO₃²⁻ は何か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：塩</button>
+<button class="q4-c" data-v="d">エ：酸化物</button></div><div class="q4-exp">正解は<strong>イ：塩基</strong>。<br>CO₃²⁻ → HCO₃⁻ と H が増えた → H⁺ を受け取った → <strong>塩基</strong>。このとき H₂O は酸です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">4</span>価数・電離度と「強い」「弱い」</div>
+<div class="read-box"><p><strong>価数</strong>：酸や塩基1つが出すことのできる H⁺ や OH⁻ の数です。</p><p>\[\mathrm{HCl \longrightarrow H^+ + Cl^-}\quad(1\text{価の酸})\qquad \mathrm{H_2SO_4 \longrightarrow 2H^+ + SO_4^{2-}}\quad(2\text{価の酸})\]</p><p>\[\mathrm{NaOH \longrightarrow Na^+ + OH^-}\quad(1\text{価の塩基})\qquad \mathrm{Ca(OH)_2 \longrightarrow Ca^{2+} + 2OH^-}\quad(2\text{価の塩基})\]</p></div>
+<div class="read-box"><p><strong>電離度 α</strong>：溶かした酸（塩基）のうち、電離したものの割合です。</p><p>\[\alpha=\frac{\text{電離した酸（塩基）の物質量}}{\text{溶かした酸（塩基）の物質量}}\qquad(0<\alpha\leqq 1)\]</p><p>α がほぼ 1（ほとんど全部電離）のものを <strong>強酸・強塩基</strong>、α が 1 よりずっと小さいものを <strong>弱酸・弱塩基</strong> といいます。たとえば 0.1mol/L の酢酸の α は約 0.01 です（100個のうち1個しか電離しない）。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>電離度は「<strong>クラスで手をあげた人の割合</strong>」のようなものです。<br>強酸は「ほぼ全員が手をあげる（H⁺ を出す）」クラス、弱酸は「100人に1人しか手をあげない」クラスです。</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>価数</th><th>強酸</th><th>弱酸</th><th>強塩基</th><th>弱塩基</th></tr>
+<tr><td>1</td><td>HCl 塩酸<br>HNO₃ 硝酸</td><td>CH₃COOH 酢酸</td><td>NaOH<br>KOH</td><td>NH₃ アンモニア</td></tr>
+<tr><td>2</td><td>H₂SO₄ 硫酸</td><td>H₂C₂O₄ シュウ酸<br>H₂CO₃ 炭酸<br>H₂S 硫化水素</td><td>Ca(OH)₂<br>Ba(OH)₂</td><td>Cu(OH)₂<br>Zn(OH)₂</td></tr>
+<tr><td>3</td><td>―</td><td>H₃PO₄ リン酸</td><td>―</td><td>Al(OH)₃<br>Fe(OH)₃</td></tr>
+</table></div>
+<div class="point-box"><span class="label">★ 覚えましょう</span><ul><li>強酸は <strong>HCl・HNO₃・H₂SO₄</strong> の3つを覚えれば、ほかは弱酸と考えてよい。</li><li>強塩基は <strong>アルカリ金属（Na・K）とアルカリ土類金属（Ca・Ba）の水酸化物</strong>。それ以外の金属の水酸化物と NH₃ は弱塩基。</li><li>価数と強さは<strong>関係ない</strong>。リン酸 H₃PO₄ は3価でも弱酸、酢酸は1価で弱酸。</li></ul></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
+<div class="mb-row"><span class="mb-wrong">✕ 2価の酸だから、1価の酸より強い</span><br><span class="mb-right">○ 強さは電離度で決まる。価数は「何個 H⁺ を出せるか」で、強さとは別</span></div>
+<div class="mb-row"><span class="mb-wrong">✕ NH₃ は OH を持たないから塩基ではない</span><br><span class="mb-right">○ NH₃ は H⁺ を受け取る（水から）ので塩基。弱塩基です</span></div>
+</div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>強酸の組み合わせはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl・CH₃COOH</button>
+<button class="q4-c" data-v="b">イ：HNO₃・H₂SO₄</button>
+<button class="q4-c" data-v="c">ウ：H₃PO₄・HCl</button>
+<button class="q4-c" data-v="d">エ：H₂CO₃・HNO₃</button></div><div class="q4-exp">正解は<strong>イ：HNO₃・H₂SO₄</strong>。<br>強酸は HCl・HNO₃・H₂SO₄ の3つ。CH₃COOH・H₃PO₄・H₂CO₃ は弱酸です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>Ca(OH)₂ の価数と強弱は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1価・弱塩基</button>
+<button class="q4-c" data-v="b">イ：2価・強塩基</button>
+<button class="q4-c" data-v="c">ウ：2価・弱塩基</button>
+<button class="q4-c" data-v="d">エ：1価・強塩基</button></div><div class="q4-exp">正解は<strong>イ：2価・強塩基</strong>。<br>Ca(OH)₂ → Ca²⁺ ＋ 2OH⁻ で<strong>2価</strong>。Ca はアルカリ土類金属なので<strong>強塩基</strong>。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>Ba(OH)₂ の電離式として正しいものは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Ba(OH)₂ → Ba⁺ ＋ OH⁻</button>
+<button class="q4-c" data-v="b">イ：Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻</button>
+<button class="q4-c" data-v="c">ウ：Ba(OH)₂ → Ba²⁺ ＋ OH₂²⁻</button>
+<button class="q4-c" data-v="d">エ：Ba(OH)₂ → 2Ba⁺ ＋ 2OH⁻</button></div><div class="q4-exp">正解は<strong>イ：Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻</strong>。<br>Ba はイオンになると Ba²⁺。電荷をそろえるため OH⁻ は2個。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">5</span>酸性酸化物・塩基性酸化物・両性酸化物</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th></th><th>酸性酸化物</th><th>塩基性酸化物</th><th>両性酸化物</th></tr>
+<tr><td>できている元素</td><td><strong>非金属</strong>の酸化物が多い</td><td><strong>金属</strong>の酸化物が多い</td><td>Al・Zn・Sn・Pb の酸化物</td></tr>
+<tr><td>例</td><td>CO₂、SO₂、SO₃、NO₂、SiO₂</td><td>Na₂O、CaO、CuO、Fe₂O₃</td><td>Al₂O₃、ZnO</td></tr>
+<tr><td>水と反応</td><td>酸になる<br>CO₂ ＋ H₂O → H₂CO₃</td><td>塩基になる<br>CaO ＋ H₂O → Ca(OH)₂</td><td>―</td></tr>
+<tr><td>反応する相手</td><td><strong>塩基</strong>と反応<br>CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</td><td><strong>酸</strong>と反応<br>CaO ＋ 2HCl → CaCl₂ ＋ H₂O</td><td>酸とも強塩基とも反応</td></tr>
+</table></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>「<strong>非金属</strong>の酸化物 → 酸性」「<strong>金属</strong>の酸化物 → 塩基性」と元素を見て判断します。<br>反応する相手は「<strong>反対の性質のもの</strong>」（酸性酸化物 ↔ 塩基、塩基性酸化物 ↔ 酸）です。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>アルミ（Al）・亜鉛（Zn）・スズ（Sn）・鉛（Pb）は「<strong>ああすんなり（Al・Zn・Sn・Pb）両方と反応</strong>」と覚えると、両性の元素を思い出せます。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>酸性酸化物はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：CaO</button>
+<button class="q4-c" data-v="b">イ：Na₂O</button>
+<button class="q4-c" data-v="c">ウ：SO₂</button>
+<button class="q4-c" data-v="d">エ：Fe₂O₃</button></div><div class="q4-exp">正解は<strong>ウ：SO₂</strong>。<br>SO₂ は非金属 S の酸化物で<strong>酸性酸化物</strong>。ほかは金属の酸化物で塩基性酸化物です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>CaO と反応するのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH</button>
+<button class="q4-c" data-v="b">イ：HCl</button>
+<button class="q4-c" data-v="c">ウ：CO</button>
+<button class="q4-c" data-v="d">エ：NH₃</button></div><div class="q4-exp">正解は<strong>イ：HCl</strong>。<br>CaO は塩基性酸化物なので<strong>酸</strong>と反応します。CaO ＋ 2HCl → CaCl₂ ＋ H₂O</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab1_def_practice.html">🎯 練習問題（19問）へ</a><a href="ab2_ph_lesson.html" class="sub">➡ 次の単元：水のイオン積と pH</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

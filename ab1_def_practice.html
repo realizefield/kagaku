@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題 酸と塩基の定義・価数と電離度 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab1_def_lesson.html">📖 レッスンへ戻る</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 1 / 練習問題</div>
+  <h1>練習問題：酸と塩基の定義・価数と電離度</h1>
+  <p class="sub">レッスンで学んだパターンと目のつけどころを確認します。<br>わからないときは「ヒント」ボタンで途中式を確認できます。</p>
+  <div class="meta"><span class="badge">📝 全19問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 19 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>酸と塩基の性質・定義<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>アレニウス：酸＝H⁺ を出す、塩基＝OH⁻ を出す。ブレンステッド：酸＝H⁺ を与える、塩基＝H⁺ を受け取る。</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">青色リトマス紙を赤色に変える水溶液の性質は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：どれでもない</button></div><div class="q4-exp">正解は<strong>ア：酸性</strong>。<br>青 → 赤 は<strong>酸性</strong>。「酸は赤」と覚えましょう。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">アレニウスの定義で、塩基とはどんな物質か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：水に溶けて H⁺ を生じる</button>
+<button class="q4-c" data-v="b">イ：水に溶けて OH⁻ を生じる</button>
+<button class="q4-c" data-v="c">ウ：H⁺ を与える</button>
+<button class="q4-c" data-v="d">エ：電子を与える</button></div><div class="q4-exp">正解は<strong>イ：水に溶けて OH⁻ を生じる</strong>。<br>アレニウスの定義では塩基＝<strong>水に溶けて電離し OH⁻ を生じる物質</strong>。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">ブレンステッド・ローリーの定義で、酸とはどんな物質か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：H⁺ を受け取る物質</button>
+<button class="q4-c" data-v="b">イ：OH⁻ を出す物質</button>
+<button class="q4-c" data-v="c">ウ：H⁺ を与える物質</button>
+<button class="q4-c" data-v="d">エ：電子を受け取る物質</button></div><div class="q4-exp">正解は<strong>ウ：H⁺ を与える物質</strong>。<br>ブレンステッド・ローリーの定義では酸＝<strong>H⁺ を与える物質</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">塩基のうち、水に溶けやすいものを特に何というか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：アルカリ</button>
+<button class="q4-c" data-v="b">イ：強塩基</button>
+<button class="q4-c" data-v="c">ウ：塩</button>
+<button class="q4-c" data-v="d">エ：電解質</button></div><div class="q4-exp">正解は<strong>ア：アルカリ</strong>。<br>水に溶けやすい塩基を<strong>アルカリ</strong>といいます。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>ブレンステッドの酸・塩基を見分ける<span class="tag">頻出</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>H が<strong>減った</strong>ら酸、H が<strong>増えた</strong>ら塩基。左辺の物質が右辺で何になったかを見る。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">CH₃COOH ＋ H₂O → CH₃COO⁻ ＋ H₃O⁺ で、H₂O は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">H₂O は右辺で何になった？ H₃O⁺ か OH⁻ か</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：塩</button>
+<button class="q4-c" data-v="d">エ：どちらでもない</button></div><div class="q4-exp">正解は<strong>イ：塩基</strong>。<br>H₂O → H₃O⁺（H が増えた）→ H⁺ を受け取った → <strong>塩基</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">NH₄⁺ ＋ H₂O → NH₃ ＋ H₃O⁺ で、NH₄⁺ は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：塩</button>
+<button class="q4-c" data-v="d">エ：どちらでもない</button></div><div class="q4-exp">正解は<strong>ア：酸</strong>。<br>NH₄⁺ → NH₃（H が減った）→ H⁺ を与えた → <strong>酸</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">CH₃COO⁻ ＋ H₂O → CH₃COOH ＋ OH⁻ で、H₂O は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
+<button class="q4-c" data-v="b">イ：塩基</button>
+<button class="q4-c" data-v="c">ウ：塩</button>
+<button class="q4-c" data-v="d">エ：どちらでもない</button></div><div class="q4-exp">正解は<strong>ア：酸</strong>。<br>H₂O → OH⁻（H が減った）→ H⁺ を与えた → <strong>酸</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">次の反応のうち、水が<strong>酸</strong>としてはたらいているものはどれか。<br>ア HCl＋H₂O→H₃O⁺＋Cl⁻　イ HNO₃＋H₂O→H₃O⁺＋NO₃⁻<br>ウ CH₃COO⁻＋H₂O→CH₃COOH＋OH⁻　エ CH₃COOH＋H₂O→H₃O⁺＋CH₃COO⁻　オ CO₃²⁻＋H₂O→HCO₃⁻＋OH⁻<br>〈センター〉</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">水が OH⁻ になっている式を探そう</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：ア、イ</button>
+<button class="q4-c" data-v="b">イ：ウ、オ</button>
+<button class="q4-c" data-v="c">ウ：エ、オ</button>
+<button class="q4-c" data-v="d">エ：ア、イ、エ</button></div><div class="q4-exp">正解は<strong>イ：ウ、オ</strong>。<br>水が<strong>OH⁻</strong> になっている反応（H⁺ を与えた）を探します。ウとオです。ア・イ・エでは水は H₃O⁺ になっていて塩基です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">次の下線の物質のうち、ブレンステッドの酸はどれか。<br>(a) HSO₄⁻＋H₂O ⇄ <u>SO₄²⁻</u>＋H₃O⁺<br>(b) NH₃＋H₂O ⇄ <u>NH₄⁺</u>＋OH⁻<br>(c) <u>CH₃COO⁻</u>＋H₂O ⇄ CH₃COOH＋OH⁻〈自治医科大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：(a)</button>
+<button class="q4-c" data-v="b">イ：(b)</button>
+<button class="q4-c" data-v="c">ウ：(c)</button>
+<button class="q4-c" data-v="d">エ：(a)と(c)</button></div><div class="q4-exp">正解は<strong>イ：(b)</strong>。<br>逆向きの反応も考えます。(a) SO₄²⁻ → HSO₄⁻（H を受け取る）→ 塩基、(b) NH₄⁺ → NH₃（H を離す）→ <strong>酸</strong>、(c) CH₃COO⁻ → CH₃COOH（受け取る）→ 塩基。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>価数・強弱・電離式<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>強酸は HCl・HNO₃・H₂SO₄。強塩基は Na・K・Ca・Ba の水酸化物。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">硫酸 H₂SO₄ の電離式は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：H₂SO₄ → H⁺ ＋ HSO₄²⁻</button>
+<button class="q4-c" data-v="b">イ：H₂SO₄ → 2H⁺ ＋ SO₄²⁻</button>
+<button class="q4-c" data-v="c">ウ：H₂SO₄ → H₂⁺ ＋ SO₄⁻</button>
+<button class="q4-c" data-v="d">エ：H₂SO₄ → 2H⁺ ＋ SO₄⁻</button></div><div class="q4-exp">正解は<strong>イ：H₂SO₄ → 2H⁺ ＋ SO₄²⁻</strong>。<br>硫酸は2価の酸。<strong>H₂SO₄ → 2H⁺ ＋ SO₄²⁻</strong>（電荷の合計が 0 になることも確かめよう）。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">弱酸はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl</button>
+<button class="q4-c" data-v="b">イ：HNO₃</button>
+<button class="q4-c" data-v="c">ウ：H₂SO₄</button>
+<button class="q4-c" data-v="d">エ：H₃PO₄</button></div><div class="q4-exp">正解は<strong>エ：H₃PO₄</strong>。<br>H₃PO₄（リン酸）は3価ですが<strong>弱酸</strong>です。価数と強さは関係ありません。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">弱塩基はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH</button>
+<button class="q4-c" data-v="b">イ：KOH</button>
+<button class="q4-c" data-v="c">ウ：NH₃</button>
+<button class="q4-c" data-v="d">エ：Ba(OH)₂</button></div><div class="q4-exp">正解は<strong>ウ：NH₃</strong>。<br>NH₃ は<strong>弱塩基</strong>。ほかはアルカリ金属・アルカリ土類金属の水酸化物で強塩基です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">酢酸 0.10mol のうち 0.0010mol が電離した。電離度は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">\(\alpha=\dfrac{\text{電離した量}}{\text{溶かした量}}\)</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.10</button>
+<button class="q4-c" data-v="b">イ：0.010</button>
+<button class="q4-c" data-v="c">ウ：0.0010</button>
+<button class="q4-c" data-v="d">エ：1.0</button></div><div class="q4-exp">正解は<strong>イ：0.010</strong>。<br>\(\alpha=\dfrac{0.0010}{0.10}=0.010\)。100個に1個しか電離していないので弱酸です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">水酸化カルシウムの価数は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1価</button>
+<button class="q4-c" data-v="b">イ：2価</button>
+<button class="q4-c" data-v="c">ウ：3価</button>
+<button class="q4-c" data-v="d">エ：4価</button></div><div class="q4-exp">正解は<strong>イ：2価</strong>。<br>Ca(OH)₂ → Ca²⁺ ＋ 2OH⁻。OH⁻ を2個出すので<strong>2価</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">アンモニア水の電離を正しく表しているのはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：NH₃ → N³⁻ ＋ 3H⁺</button>
+<button class="q4-c" data-v="b">イ：NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻</button>
+<button class="q4-c" data-v="c">ウ：NH₄OH → NH₄ ＋ OH</button>
+<button class="q4-c" data-v="d">エ：NH₃ ＋ H₂O → NH₂⁻ ＋ H₃O⁺</button></div><div class="q4-exp">正解は<strong>イ：NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻</strong>。<br>NH₃ は水から H⁺ を受け取り、<strong>NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻</strong>。弱塩基なので ⇄（一部だけ）。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">4</span>酸化物<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>非金属の酸化物 → 酸性酸化物、金属の酸化物 → 塩基性酸化物。Al・Zn・Sn・Pb は両性。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">16</span><div><div class="q-stem">塩基性酸化物の組み合わせは？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：CO₂・SO₂</button>
+<button class="q4-c" data-v="b">イ：CaO・Na₂O</button>
+<button class="q4-c" data-v="c">ウ：SO₃・NO₂</button>
+<button class="q4-c" data-v="d">エ：SiO₂・CO₂</button></div><div class="q4-exp">正解は<strong>イ：CaO・Na₂O</strong>。<br>CaO・Na₂O は金属の酸化物で<strong>塩基性酸化物</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">17</span><div><div class="q-stem">CO₂ と NaOH の反応式として正しいものは？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：CO₂ ＋ NaOH → NaCO₂ ＋ OH</button>
+<button class="q4-c" data-v="b">イ：CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</button>
+<button class="q4-c" data-v="c">ウ：CO₂ ＋ 2NaOH → Na₂O ＋ H₂CO₃</button>
+<button class="q4-c" data-v="d">エ：CO₂ ＋ NaOH → Na ＋ HCO₃</button></div><div class="q4-exp">正解は<strong>イ：CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</strong>。<br>CO₂ は酸性酸化物（H₂CO₃ のもと）。2価の酸として NaOH 2つと中和します。<strong>CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</strong></div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">18</span><div><div class="q-stem">酸とも強塩基とも反応する酸化物を何というか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性酸化物</button>
+<button class="q4-c" data-v="b">イ：塩基性酸化物</button>
+<button class="q4-c" data-v="c">ウ：両性酸化物</button>
+<button class="q4-c" data-v="d">エ：過酸化物</button></div><div class="q4-exp">正解は<strong>ウ：両性酸化物</strong>。<br>Al₂O₃・ZnO などを<strong>両性酸化物</strong>といいます。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">19</span><div><div class="q-stem">Fe₂O₃ と塩酸の反応で、Fe₂O₃ 1 mol と反応する HCl は何 mol か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：2 mol</button>
+<button class="q4-c" data-v="b">イ：3 mol</button>
+<button class="q4-c" data-v="c">ウ：6 mol</button>
+<button class="q4-c" data-v="d">エ：1 mol</button></div><div class="q4-exp">正解は<strong>ウ：6 mol</strong>。<br><strong>Fe₂O₃ ＋ 6HCl → 2FeCl₃ ＋ 3H₂O</strong>。O が3つ → H₂O が3つ → H は6つ必要。</div></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links">
+    <a href="ab1_def_lesson.html" class="sub">📖 レッスンに戻る</a>
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  </div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=document.querySelectorAll('.q4-c.correct').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct} / ${TOTAL} 正解`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

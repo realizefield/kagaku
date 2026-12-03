@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中和滴定の器具と滴定曲線・指示薬 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab5_titr_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 5</div>
+  <h1>中和滴定の器具と滴定曲線・指示薬</h1>
+  <p class="sub">濃度がわからない酸や塩基の濃度を、中和を利用して求める実験が<strong>中和滴定</strong>です。使う器具の名前と洗い方、そして「どの指示薬を使うか」を滴定曲線から判断できるようになりましょう。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>中和滴定とは</div>
+<div class="read-box"><p><strong>中和滴定</strong>：濃度がわかっている酸（または塩基）の水溶液を使って、濃度がわからない塩基（または酸）の濃度を求める操作です。</p><p>中和の基準にする、濃度が正確にわかっている溶液を <strong>標準溶液</strong> といいます。</p></div>
+<div class="step-calc"><div class="sc-title">📝 中和滴定の流れ（濃度未知の酢酸を、NaOH 水溶液で滴定する例）</div><div class="sc-body">
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">標準溶液をつくる：シュウ酸の結晶を正確にはかり、<strong>メスフラスコ</strong>に入れ、標線まで純水を入れる</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">濃度未知の酢酸を <strong>ホールピペット</strong> で一定量（例 10.0mL）とり、<strong>コニカルビーカー</strong> に入れる。指示薬を加える</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">NaOH 水溶液を <strong>ビュレット</strong> に入れ、少しずつ滴下する</div></div>
+<div class="sc-step"><span class="sc-num">4</span><div style="flex:1">指示薬の色が変わったところ（中和点）で止め、滴下した体積を読む → 中和の式で濃度を計算<span class="sc-eq">\[1\times c\times\frac{10.0}{1000}=1\times C^{\prime}\times\frac{V^{\prime}}{1000}\]</span></div></div>
+</div></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>シュウ酸 (COOH)₂ は結晶で正確に質量をはかることができ、空気中で変化しないので、標準溶液によく使われる。</li><li>NaOH は空気中の水分を吸ったり（潮解）、CO₂ を吸収したりするので、質量を正確にはかれない。そのため NaOH 水溶液の濃度は、シュウ酸の標準溶液で滴定して決める。</li><li>硫酸（吸湿性）・塩酸（HCl が揮発）・NaOH（CO₂ を吸収）は空気にふれると変化しやすいので、ふつうビュレットに入れて滴定する。</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>中和の基準にする、濃度が正確にわかっている溶液を何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：標準溶液</button>
+<button class="q4-c" data-v="b">イ：指示薬</button>
+<button class="q4-c" data-v="c">ウ：飽和溶液</button>
+<button class="q4-c" data-v="d">エ：緩衝液</button></div><div class="q4-exp">正解は<strong>ア：標準溶液</strong>。<br>濃度が正確にわかっていて、中和の基準にする溶液を<strong>標準溶液</strong>といいます。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>標準溶液をつくるのによく使われる物質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：水酸化ナトリウム</button>
+<button class="q4-c" data-v="b">イ：シュウ酸</button>
+<button class="q4-c" data-v="c">ウ：塩化水素</button>
+<button class="q4-c" data-v="d">エ：アンモニア</button></div><div class="q4-exp">正解は<strong>イ：シュウ酸</strong>。<br><strong>シュウ酸</strong>の結晶は正確にはかれて、空気中で変化しません。NaOH は潮解・CO₂ 吸収があるので不向き。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>器具の名前と洗い方</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>器具</th><th>使いみち</th><th>ぬれているとき</th><th>加熱して乾燥</th></tr>
+<tr><td>メスフラスコ</td><td>決まった体積（100mL、1L など）の溶液をつくる</td><td>純水でぬれたまま使ってよい</td><td><span class="red">×</span></td></tr>
+<tr><td>ホールピペット</td><td>決まった体積の溶液を正確にはかり取る</td><td><strong>共洗い</strong>してから使う</td><td><span class="red">×</span></td></tr>
+<tr><td>ビュレット</td><td>滴下した溶液の体積をはかる</td><td><strong>共洗い</strong>してから使う</td><td><span class="red">×</span></td></tr>
+<tr><td>コニカルビーカー</td><td>中和反応をさせる容器</td><td>純水でぬれたまま使ってよい</td><td>○（してもよい）</td></tr>
+</table></div>
+<div class="read-box"><p><strong>共洗い</strong>：器具を、これから中に入れる溶液で数回すすぐことです。</p></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong>【暗記】上から落とすは「共洗い」、下に置くのは「純水」</strong><br>・溶液を<strong>上から落とす</strong>器具（ホールピペット・ビュレット）→ 中に水が残ると溶液がうすまり、濃度が変わってしまう → <span class="red">共洗い</span><br>・溶液を<strong>下で受ける</strong>器具（コニカルビーカー・メスフラスコ）→ 水滴が残っていても、入れた溶質の<strong>物質量は変わらない</strong> → <span class="blue">純水でぬれたままでよい</span>（メスフラスコはどうせ標線まで水を入れる）</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>オレンジジュースの濃さを調べたいのに、<strong>水でぬれたコップでジュースを量る</strong>と、ジュースがうすまってしまいます。だから量るコップ（ホールピペット・ビュレット）は、先に<strong>同じジュースですすぐ</strong>のです。<br>でも、ジュースを注がれる側のお皿（コニカルビーカー）は、水でぬれていても<strong>ジュースの量そのもの</strong>は変わりません。</div>
+<div class="warn-box"><span class="label">⚠ 目盛りのある器具は加熱しない</span><br>メスフラスコ・ホールピペット・ビュレットは、加熱すると<strong>ガラスがのびちぢみして目盛りがくるう</strong>ので、加熱して乾燥させてはいけません。</div>
+<div class="ex-box"><div class="ex-title">【例題】次の文の（ア）〜（キ）に適する語句を入れよ。</div><div class="ex-q">中和滴定などで標準溶液を調製する際に、一定体積まで希釈するのに（ア）を用いる。また、一定量の溶液を測り取るのに（イ）、溶液を徐々に滴下するのに（ウ）を用いる。滴定前に、（エ）、コニカルビーカーは純水で濡れていてもよいが、（オ）、（カ）は中に入れる溶液で数回すすぐ必要がある。これを（キ）という。</div>
+<div class="ex-ans"><div>（ア）メスフラスコ　（イ）ホールピペット　（ウ）ビュレット</div><div>「下に置く」のはメスフラスコとコニカルビーカー → （エ）メスフラスコ</div><div>「上から落とす」のはホールピペットとビュレット → （オ）ホールピペット　（カ）ビュレット　（キ）共洗い</div></div>
+</div>
+
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
+<div class="mb-row"><span class="mb-wrong">✕ コニカルビーカーも、入れる溶液で共洗いする</span><br><span class="mb-right">○ 共洗いすると、ビーカーに残った溶液のぶん溶質が増えてしまう。純水でぬれたままでよい</span></div>
+<div class="mb-row"><span class="mb-wrong">✕ 早く乾かすために、ビュレットを乾燥機で加熱する</span><br><span class="mb-right">○ 目盛りがくるうので加熱しない。共洗いすれば、ぬれていても使える</span></div>
+</div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>一定体積の溶液を正確にはかり取る器具は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メスシリンダー</button>
+<button class="q4-c" data-v="b">イ：ホールピペット</button>
+<button class="q4-c" data-v="c">ウ：こまごめピペット</button>
+<button class="q4-c" data-v="d">エ：ビーカー</button></div><div class="q4-exp">正解は<strong>イ：ホールピペット</strong>。<br>一定体積を<strong>正確に</strong>はかり取るのは<strong>ホールピペット</strong>。メスシリンダーやこまごめピペットはおおよその量しかはかれません。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>純水でぬれたまま使ってよい器具の組み合わせは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：ビュレット・ホールピペット</button>
+<button class="q4-c" data-v="b">イ：メスフラスコ・コニカルビーカー</button>
+<button class="q4-c" data-v="c">ウ：ビュレット・コニカルビーカー</button>
+<button class="q4-c" data-v="d">エ：ホールピペット・メスフラスコ</button></div><div class="q4-exp">正解は<strong>イ：メスフラスコ・コニカルビーカー</strong>。<br>「下に置く」<strong>メスフラスコ・コニカルビーカー</strong>は純水でぬれたままでよい。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>加熱して乾燥させてもよい器具は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メスフラスコ</button>
+<button class="q4-c" data-v="b">イ：ホールピペット</button>
+<button class="q4-c" data-v="c">ウ：ビュレット</button>
+<button class="q4-c" data-v="d">エ：コニカルビーカー</button></div><div class="q4-exp">正解は<strong>エ：コニカルビーカー</strong>。<br>目盛りで体積をはからない<strong>コニカルビーカー</strong>は加熱乾燥してもかまいません。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>指示薬</div>
+<div class="read-box"><p>中和点では見た目の変化がないので、<strong>pH によって色が変わる色素（指示薬）</strong>を少し加えて、中和点を知ります。色が変わる pH の範囲を <strong>変色域</strong> といいます。</p></div>
+<div class="rule-box"><div class="rule-box-title">【重要】2つの指示薬</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>フェノールフタレイン　変色域 pH 8.0〜9.8</strong><br>酸性側 <strong>無色</strong> → 塩基性側 <span class="red">赤色</span>（塩基性側で変色）</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>メチルオレンジ　変色域 pH 3.1〜4.4</strong><br>酸性側 <span class="red">赤色</span> → 塩基性側 <strong style="color:#ca8a04">黄色</strong>（酸性側で変色）</div></div>
+</div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>フェノールフタレインは<strong>塩基性になると赤くなる</strong>ので、「塩基が来たら<strong>顔が赤くなる</strong>」とイメージしましょう。<br>メチルオレンジは名前のとおりオレンジ色のなかまで、<strong>赤 → 黄</strong>（赤とオレンジと黄色）の間で変わります。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>フェノールフタレインの、塩基性での色は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：無色</button>
+<button class="q4-c" data-v="b">イ：赤色</button>
+<button class="q4-c" data-v="c">ウ：黄色</button>
+<button class="q4-c" data-v="d">エ：青色</button></div><div class="q4-exp">正解は<strong>イ：赤色</strong>。<br>フェノールフタレインは酸性〜中性で無色、塩基性（pH 8.0〜9.8 以上）で<strong>赤色</strong>。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>メチルオレンジの変色域は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：pH 3.1〜4.4</button>
+<button class="q4-c" data-v="b">イ：pH 6.0〜7.6</button>
+<button class="q4-c" data-v="c">ウ：pH 8.0〜9.8</button>
+<button class="q4-c" data-v="d">エ：pH 10〜12</button></div><div class="q4-exp">正解は<strong>ア：pH 3.1〜4.4</strong>。<br>メチルオレンジは酸性側の <strong>pH 3.1〜4.4</strong> で 赤 → 黄 に変わります。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">4</span>滴定曲線と指示薬の選び方</div>
+<div class="read-box"><p>滴下した量を横軸、混合液の pH を縦軸にとったグラフを <strong>滴定曲線</strong> といいます。中和点の近くで pH が<strong>急に大きく変わる</strong>（ほぼ垂直になる）ところがあります。</p></div>
+<div class="fig-row"><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="300" height="230" fill="#fff"/>
+<line x1="40" y1="196.0" x2="288" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="200.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="171.7" x2="288" y2="171.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="175.7" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="147.4" x2="288" y2="147.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="151.4" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="123.1" x2="288" y2="123.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="127.1" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="98.9" x2="288" y2="98.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="102.9" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="74.6" x2="288" y2="74.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="78.6" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="50.3" x2="288" y2="50.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="54.3" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="26.0" x2="288" y2="26.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="30.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="111.0" x2="288" y2="111.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="196" x2="40.0" y2="200" stroke="#334155"/>
+<text x="40.0" y="212" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="89.6" y1="196" x2="89.6" y2="200" stroke="#334155"/>
+<text x="89.6" y="212" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="139.2" y1="196" x2="139.2" y2="200" stroke="#334155"/>
+<text x="139.2" y="212" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="164.0" y1="196" x2="164.0" y2="200" stroke="#334155"/>
+<text x="164.0" y="212" font-size="11" text-anchor="middle" fill="#475569">25</text>
+<line x1="188.8" y1="196" x2="188.8" y2="200" stroke="#334155"/>
+<text x="188.8" y="212" font-size="11" text-anchor="middle" fill="#475569">30</text>
+<line x1="238.4" y1="196" x2="238.4" y2="200" stroke="#334155"/>
+<text x="238.4" y="212" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="288.0" y1="196" x2="288.0" y2="200" stroke="#334155"/>
+<text x="288.0" y="212" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="26" x2="40" y2="196" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="196" x2="288" y2="196" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="111.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 111.0)">pH</text>
+<text x="164.0" y="224" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<text x="164.0" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">強酸＋強塩基</text>
+<rect x="40" y="77.0" width="248" height="21.9" fill="#db2777" opacity=".18"/>
+<text x="44" y="91.9" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="142.6" width="248" height="15.8" fill="#ea580c" opacity=".18"/>
+<text x="44" y="154.5" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,183.9 40.6,183.8 41.2,183.8 41.9,183.7 42.5,183.6 43.1,183.6 43.7,183.5 44.3,183.5 45.0,183.4 45.6,183.4 46.2,183.3 46.8,183.3 47.4,183.2 48.1,183.2 48.7,183.1 49.3,183.1 49.9,183.0 50.5,183.0 51.2,182.9 51.8,182.9 52.4,182.8 53.0,182.7 53.6,182.7 54.3,182.6 54.9,182.6 55.5,182.5 56.1,182.5 56.7,182.4 57.4,182.4 58.0,182.3 58.6,182.3 59.2,182.2 59.8,182.2 60.5,182.1 61.1,182.0 61.7,182.0 62.3,181.9 62.9,181.9 63.6,181.8 64.2,181.8 64.8,181.7 65.4,181.7 66.0,181.6 66.7,181.6 67.3,181.5 67.9,181.4 68.5,181.4 69.1,181.3 69.8,181.3 70.4,181.2 71.0,181.2 71.6,181.1 72.2,181.1 72.9,181.0 73.5,180.9 74.1,180.9 74.7,180.8 75.3,180.8 76.0,180.7 76.6,180.7 77.2,180.6 77.8,180.5 78.4,180.5 79.1,180.4 79.7,180.4 80.3,180.3 80.9,180.2 81.5,180.2 82.2,180.1 82.8,180.1 83.4,180.0 84.0,179.9 84.6,179.9 85.3,179.8 85.9,179.8 86.5,179.7 87.1,179.6 87.7,179.6 88.4,179.5 89.0,179.5 89.6,179.4 90.2,179.3 90.8,179.3 91.5,179.2 92.1,179.1 92.7,179.1 93.3,179.0 93.9,178.9 94.6,178.9 95.2,178.8 95.8,178.7 96.4,178.7 97.0,178.6 97.7,178.5 98.3,178.5 98.9,178.4 99.5,178.3 100.1,178.3 100.8,178.2 101.4,178.1 102.0,178.1 102.6,178.0 103.2,177.9 103.9,177.9 104.5,177.8 105.1,177.7 105.7,177.6 106.3,177.6 107.0,177.5 107.6,177.4 108.2,177.3 108.8,177.3 109.4,177.2 110.1,177.1 110.7,177.0 111.3,176.9 111.9,176.9 112.5,176.8 113.2,176.7 113.8,176.6 114.4,176.5 115.0,176.5 115.6,176.4 116.3,176.3 116.9,176.2 117.5,176.1 118.1,176.0 118.7,175.9 119.4,175.9 120.0,175.8 120.6,175.7 121.2,175.6 121.8,175.5 122.5,175.4 123.1,175.3 123.7,175.2 124.3,175.1 124.9,175.0 125.6,174.9 126.2,174.8 126.8,174.7 127.4,174.6 128.0,174.5 128.7,174.4 129.3,174.3 129.9,174.2 130.5,174.1 131.1,173.9 131.8,173.8 132.4,173.7 133.0,173.6 133.6,173.5 134.2,173.3 134.9,173.2 135.5,173.1 136.1,173.0 136.7,172.8 137.3,172.7 138.0,172.6 138.6,172.4 139.2,172.3 139.8,172.1 140.4,172.0 141.1,171.8 141.7,171.7 142.3,171.5 142.9,171.3 143.5,171.2 144.2,171.0 144.8,170.8 145.4,170.6 146.0,170.4 146.6,170.2 147.3,170.0 147.9,169.8 148.5,169.6 149.1,169.3 149.7,169.1 150.4,168.9 151.0,168.6 151.6,168.3 152.2,168.0 152.8,167.7 153.5,167.4 154.1,167.1 154.7,166.7 155.3,166.4 155.9,166.0 156.6,165.5 157.2,165.1 157.8,164.5 158.4,164.0 159.0,163.3 159.7,162.6 160.3,161.8 160.9,160.8 161.5,159.6 162.1,158.1 162.8,155.9 163.4,152.3 164.0,111.0 164.6,69.8 165.2,66.1 165.9,64.0 166.5,62.5 167.1,61.3 167.7,60.4 168.3,59.6 169.0,58.9 169.6,58.3 170.2,57.7 170.8,57.2 171.4,56.8 172.1,56.4 172.7,56.0 173.3,55.7 173.9,55.3 174.5,55.0 175.2,54.7 175.8,54.5 176.4,54.2 177.0,54.0 177.6,53.7 178.3,53.5 178.9,53.3 179.5,53.1 180.1,52.9 180.7,52.7 181.4,52.5 182.0,52.4 182.6,52.2 183.2,52.0 183.8,51.9 184.5,51.7 185.1,51.6 185.7,51.4 186.3,51.3 186.9,51.2 187.6,51.0 188.2,50.9 188.8,50.8 189.4,50.7 190.0,50.6 190.7,50.4 191.3,50.3 191.9,50.2 192.5,50.1 193.1,50.0 193.8,49.9 194.4,49.8 195.0,49.7 195.6,49.6 196.2,49.5 196.9,49.5 197.5,49.4 198.1,49.3 198.7,49.2 199.3,49.1 200.0,49.0 200.6,49.0 201.2,48.9 201.8,48.8 202.4,48.7 203.1,48.7 203.7,48.6 204.3,48.5 204.9,48.5 205.5,48.4 206.2,48.3 206.8,48.2 207.4,48.2 208.0,48.1 208.6,48.1 209.3,48.0 209.9,47.9 210.5,47.9 211.1,47.8 211.7,47.8 212.4,47.7 213.0,47.6 213.6,47.6 214.2,47.5 214.8,47.5 215.5,47.4 216.1,47.4 216.7,47.3 217.3,47.3 217.9,47.2 218.6,47.2 219.2,47.1 219.8,47.1 220.4,47.0 221.0,47.0 221.7,46.9 222.3,46.9 222.9,46.8 223.5,46.8 224.1,46.8 224.8,46.7 225.4,46.7 226.0,46.6 226.6,46.6 227.2,46.5 227.9,46.5 228.5,46.5 229.1,46.4 229.7,46.4 230.3,46.3 231.0,46.3 231.6,46.3 232.2,46.2 232.8,46.2 233.4,46.2 234.1,46.1 234.7,46.1 235.3,46.0 235.9,46.0 236.5,46.0 237.2,45.9 237.8,45.9 238.4,45.9 239.0,45.8 239.6,45.8 240.3,45.8 240.9,45.7 241.5,45.7 242.1,45.7 242.7,45.6 243.4,45.6 244.0,45.6 244.6,45.6 245.2,45.5 245.8,45.5 246.5,45.5 247.1,45.4 247.7,45.4 248.3,45.4 248.9,45.3 249.6,45.3 250.2,45.3 250.8,45.3 251.4,45.2 252.0,45.2 252.7,45.2 253.3,45.2 253.9,45.1 254.5,45.1 255.1,45.1 255.8,45.0 256.4,45.0 257.0,45.0 257.6,45.0 258.2,44.9 258.9,44.9 259.5,44.9 260.1,44.9 260.7,44.8 261.3,44.8 262.0,44.8 262.6,44.8 263.2,44.7 263.8,44.7 264.4,44.7 265.1,44.7 265.7,44.7 266.3,44.6 266.9,44.6 267.5,44.6 268.2,44.6 268.8,44.5 269.4,44.5 270.0,44.5 270.6,44.5 271.3,44.5 271.9,44.4 272.5,44.4 273.1,44.4 273.7,44.4 274.4,44.4 275.0,44.3 275.6,44.3 276.2,44.3 276.8,44.3 277.5,44.3 278.1,44.2 278.7,44.2 279.3,44.2 279.9,44.2 280.6,44.2 281.2,44.1 281.8,44.1 282.4,44.1 283.0,44.1 283.7,44.1 284.3,44.0 284.9,44.0 285.5,44.0 286.1,44.0 286.8,44.0 287.4,44.0 288.0,43.9" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="164.0" cy="111.0" r="4" fill="#1d4ed8"/>
+<text x="170.0" y="105.0" font-size="10" fill="#1d4ed8" font-weight="700">中和点 pH≒7.0</text>
+</svg><figcaption>塩酸を NaOH で滴定</figcaption></figure><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="300" height="230" fill="#fff"/>
+<line x1="40" y1="196.0" x2="288" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="200.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="171.7" x2="288" y2="171.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="175.7" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="147.4" x2="288" y2="147.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="151.4" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="123.1" x2="288" y2="123.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="127.1" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="98.9" x2="288" y2="98.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="102.9" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="74.6" x2="288" y2="74.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="78.6" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="50.3" x2="288" y2="50.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="54.3" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="26.0" x2="288" y2="26.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="30.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="111.0" x2="288" y2="111.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="196" x2="40.0" y2="200" stroke="#334155"/>
+<text x="40.0" y="212" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="89.6" y1="196" x2="89.6" y2="200" stroke="#334155"/>
+<text x="89.6" y="212" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="139.2" y1="196" x2="139.2" y2="200" stroke="#334155"/>
+<text x="139.2" y="212" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="164.0" y1="196" x2="164.0" y2="200" stroke="#334155"/>
+<text x="164.0" y="212" font-size="11" text-anchor="middle" fill="#475569">25</text>
+<line x1="188.8" y1="196" x2="188.8" y2="200" stroke="#334155"/>
+<text x="188.8" y="212" font-size="11" text-anchor="middle" fill="#475569">30</text>
+<line x1="238.4" y1="196" x2="238.4" y2="200" stroke="#334155"/>
+<text x="238.4" y="212" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="288.0" y1="196" x2="288.0" y2="200" stroke="#334155"/>
+<text x="288.0" y="212" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="26" x2="40" y2="196" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="196" x2="288" y2="196" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="111.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 111.0)">pH</text>
+<text x="164.0" y="224" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<text x="164.0" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">弱酸＋強塩基</text>
+<rect x="40" y="77.0" width="248" height="21.9" fill="#db2777" opacity=".18"/>
+<text x="44" y="91.9" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="142.6" width="248" height="15.8" fill="#ea580c" opacity=".18"/>
+<text x="44" y="154.5" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,161.1 40.6,160.1 41.2,159.1 41.9,158.2 42.5,157.4 43.1,156.6 43.7,155.9 44.3,155.2 45.0,154.6 45.6,154.1 46.2,153.6 46.8,153.1 47.4,152.6 48.1,152.2 48.7,151.8 49.3,151.5 49.9,151.1 50.5,150.8 51.2,150.5 51.8,150.2 52.4,149.9 53.0,149.6 53.6,149.3 54.3,149.1 54.9,148.8 55.5,148.6 56.1,148.3 56.7,148.1 57.4,147.9 58.0,147.7 58.6,147.5 59.2,147.3 59.8,147.1 60.5,146.9 61.1,146.7 61.7,146.5 62.3,146.3 62.9,146.2 63.6,146.0 64.2,145.8 64.8,145.7 65.4,145.5 66.0,145.3 66.7,145.2 67.3,145.0 67.9,144.9 68.5,144.7 69.1,144.6 69.8,144.4 70.4,144.3 71.0,144.2 71.6,144.0 72.2,143.9 72.9,143.7 73.5,143.6 74.1,143.5 74.7,143.4 75.3,143.2 76.0,143.1 76.6,143.0 77.2,142.8 77.8,142.7 78.4,142.6 79.1,142.5 79.7,142.3 80.3,142.2 80.9,142.1 81.5,142.0 82.2,141.9 82.8,141.8 83.4,141.6 84.0,141.5 84.6,141.4 85.3,141.3 85.9,141.2 86.5,141.1 87.1,141.0 87.7,140.8 88.4,140.7 89.0,140.6 89.6,140.5 90.2,140.4 90.8,140.3 91.5,140.2 92.1,140.1 92.7,140.0 93.3,139.9 93.9,139.8 94.6,139.7 95.2,139.5 95.8,139.4 96.4,139.3 97.0,139.2 97.7,139.1 98.3,139.0 98.9,138.9 99.5,138.8 100.1,138.7 100.8,138.6 101.4,138.5 102.0,138.4 102.6,138.3 103.2,138.2 103.9,138.1 104.5,138.0 105.1,137.9 105.7,137.7 106.3,137.6 107.0,137.5 107.6,137.4 108.2,137.3 108.8,137.2 109.4,137.1 110.1,137.0 110.7,136.9 111.3,136.8 111.9,136.7 112.5,136.6 113.2,136.5 113.8,136.4 114.4,136.2 115.0,136.1 115.6,136.0 116.3,135.9 116.9,135.8 117.5,135.7 118.1,135.6 118.7,135.5 119.4,135.3 120.0,135.2 120.6,135.1 121.2,135.0 121.8,134.9 122.5,134.8 123.1,134.6 123.7,134.5 124.3,134.4 124.9,134.3 125.6,134.2 126.2,134.0 126.8,133.9 127.4,133.8 128.0,133.7 128.7,133.5 129.3,133.4 129.9,133.3 130.5,133.1 131.1,133.0 131.8,132.9 132.4,132.7 133.0,132.6 133.6,132.4 134.2,132.3 134.9,132.2 135.5,132.0 136.1,131.9 136.7,131.7 137.3,131.6 138.0,131.4 138.6,131.2 139.2,131.1 139.8,130.9 140.4,130.7 141.1,130.6 141.7,130.4 142.3,130.2 142.9,130.0 143.5,129.8 144.2,129.6 144.8,129.4 145.4,129.2 146.0,129.0 146.6,128.8 147.3,128.6 147.9,128.4 148.5,128.1 149.1,127.9 149.7,127.6 150.4,127.4 151.0,127.1 151.6,126.8 152.2,126.5 152.8,126.2 153.5,125.9 154.1,125.5 154.7,125.1 155.3,124.7 155.9,124.3 156.6,123.9 157.2,123.4 157.8,122.9 158.4,122.3 159.0,121.6 159.7,120.9 160.3,120.1 160.9,119.1 161.5,117.9 162.1,116.3 162.8,114.2 163.4,110.5 164.0,90.1 164.6,69.8 165.2,66.1 165.9,64.0 166.5,62.5 167.1,61.3 167.7,60.4 168.3,59.6 169.0,58.9 169.6,58.3 170.2,57.7 170.8,57.2 171.4,56.8 172.1,56.4 172.7,56.0 173.3,55.7 173.9,55.3 174.5,55.0 175.2,54.7 175.8,54.5 176.4,54.2 177.0,54.0 177.6,53.7 178.3,53.5 178.9,53.3 179.5,53.1 180.1,52.9 180.7,52.7 181.4,52.5 182.0,52.4 182.6,52.2 183.2,52.0 183.8,51.9 184.5,51.7 185.1,51.6 185.7,51.4 186.3,51.3 186.9,51.2 187.6,51.0 188.2,50.9 188.8,50.8 189.4,50.7 190.0,50.6 190.7,50.4 191.3,50.3 191.9,50.2 192.5,50.1 193.1,50.0 193.8,49.9 194.4,49.8 195.0,49.7 195.6,49.6 196.2,49.5 196.9,49.5 197.5,49.4 198.1,49.3 198.7,49.2 199.3,49.1 200.0,49.0 200.6,49.0 201.2,48.9 201.8,48.8 202.4,48.7 203.1,48.7 203.7,48.6 204.3,48.5 204.9,48.5 205.5,48.4 206.2,48.3 206.8,48.2 207.4,48.2 208.0,48.1 208.6,48.1 209.3,48.0 209.9,47.9 210.5,47.9 211.1,47.8 211.7,47.8 212.4,47.7 213.0,47.6 213.6,47.6 214.2,47.5 214.8,47.5 215.5,47.4 216.1,47.4 216.7,47.3 217.3,47.3 217.9,47.2 218.6,47.2 219.2,47.1 219.8,47.1 220.4,47.0 221.0,47.0 221.7,46.9 222.3,46.9 222.9,46.8 223.5,46.8 224.1,46.8 224.8,46.7 225.4,46.7 226.0,46.6 226.6,46.6 227.2,46.5 227.9,46.5 228.5,46.5 229.1,46.4 229.7,46.4 230.3,46.3 231.0,46.3 231.6,46.3 232.2,46.2 232.8,46.2 233.4,46.2 234.1,46.1 234.7,46.1 235.3,46.0 235.9,46.0 236.5,46.0 237.2,45.9 237.8,45.9 238.4,45.9 239.0,45.8 239.6,45.8 240.3,45.8 240.9,45.7 241.5,45.7 242.1,45.7 242.7,45.6 243.4,45.6 244.0,45.6 244.6,45.6 245.2,45.5 245.8,45.5 246.5,45.5 247.1,45.4 247.7,45.4 248.3,45.4 248.9,45.3 249.6,45.3 250.2,45.3 250.8,45.3 251.4,45.2 252.0,45.2 252.7,45.2 253.3,45.2 253.9,45.1 254.5,45.1 255.1,45.1 255.8,45.0 256.4,45.0 257.0,45.0 257.6,45.0 258.2,44.9 258.9,44.9 259.5,44.9 260.1,44.9 260.7,44.8 261.3,44.8 262.0,44.8 262.6,44.8 263.2,44.7 263.8,44.7 264.4,44.7 265.1,44.7 265.7,44.7 266.3,44.6 266.9,44.6 267.5,44.6 268.2,44.6 268.8,44.5 269.4,44.5 270.0,44.5 270.6,44.5 271.3,44.5 271.9,44.4 272.5,44.4 273.1,44.4 273.7,44.4 274.4,44.4 275.0,44.3 275.6,44.3 276.2,44.3 276.8,44.3 277.5,44.3 278.1,44.2 278.7,44.2 279.3,44.2 279.9,44.2 280.6,44.2 281.2,44.1 281.8,44.1 282.4,44.1 283.0,44.1 283.7,44.1 284.3,44.0 284.9,44.0 285.5,44.0 286.1,44.0 286.8,44.0 287.4,44.0 288.0,43.9" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="164.0" cy="90.1" r="4" fill="#1d4ed8"/>
+<text x="170.0" y="84.1" font-size="10" fill="#1d4ed8" font-weight="700">中和点 pH≒8.7</text>
+</svg><figcaption>酢酸を NaOH で滴定</figcaption></figure><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="300" height="230" fill="#fff"/>
+<line x1="40" y1="196.0" x2="288" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="200.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="171.7" x2="288" y2="171.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="175.7" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="147.4" x2="288" y2="147.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="151.4" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="123.1" x2="288" y2="123.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="127.1" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="98.9" x2="288" y2="98.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="102.9" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="74.6" x2="288" y2="74.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="78.6" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="50.3" x2="288" y2="50.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="54.3" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="26.0" x2="288" y2="26.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="30.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="111.0" x2="288" y2="111.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="196" x2="40.0" y2="200" stroke="#334155"/>
+<text x="40.0" y="212" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="89.6" y1="196" x2="89.6" y2="200" stroke="#334155"/>
+<text x="89.6" y="212" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="139.2" y1="196" x2="139.2" y2="200" stroke="#334155"/>
+<text x="139.2" y="212" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="164.0" y1="196" x2="164.0" y2="200" stroke="#334155"/>
+<text x="164.0" y="212" font-size="11" text-anchor="middle" fill="#475569">25</text>
+<line x1="188.8" y1="196" x2="188.8" y2="200" stroke="#334155"/>
+<text x="188.8" y="212" font-size="11" text-anchor="middle" fill="#475569">30</text>
+<line x1="238.4" y1="196" x2="238.4" y2="200" stroke="#334155"/>
+<text x="238.4" y="212" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="288.0" y1="196" x2="288.0" y2="200" stroke="#334155"/>
+<text x="288.0" y="212" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="26" x2="40" y2="196" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="196" x2="288" y2="196" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="111.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 111.0)">pH</text>
+<text x="164.0" y="224" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<text x="164.0" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">強酸＋弱塩基</text>
+<rect x="40" y="77.0" width="248" height="21.9" fill="#db2777" opacity=".18"/>
+<text x="44" y="91.9" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="142.6" width="248" height="15.8" fill="#ea580c" opacity=".18"/>
+<text x="44" y="154.5" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,183.9 40.6,183.8 41.2,183.8 41.9,183.7 42.5,183.6 43.1,183.6 43.7,183.5 44.3,183.5 45.0,183.4 45.6,183.4 46.2,183.3 46.8,183.3 47.4,183.2 48.1,183.2 48.7,183.1 49.3,183.1 49.9,183.0 50.5,183.0 51.2,182.9 51.8,182.9 52.4,182.8 53.0,182.7 53.6,182.7 54.3,182.6 54.9,182.6 55.5,182.5 56.1,182.5 56.7,182.4 57.4,182.4 58.0,182.3 58.6,182.3 59.2,182.2 59.8,182.2 60.5,182.1 61.1,182.0 61.7,182.0 62.3,181.9 62.9,181.9 63.6,181.8 64.2,181.8 64.8,181.7 65.4,181.7 66.0,181.6 66.7,181.6 67.3,181.5 67.9,181.4 68.5,181.4 69.1,181.3 69.8,181.3 70.4,181.2 71.0,181.2 71.6,181.1 72.2,181.1 72.9,181.0 73.5,180.9 74.1,180.9 74.7,180.8 75.3,180.8 76.0,180.7 76.6,180.7 77.2,180.6 77.8,180.5 78.4,180.5 79.1,180.4 79.7,180.4 80.3,180.3 80.9,180.2 81.5,180.2 82.2,180.1 82.8,180.1 83.4,180.0 84.0,179.9 84.6,179.9 85.3,179.8 85.9,179.8 86.5,179.7 87.1,179.6 87.7,179.6 88.4,179.5 89.0,179.5 89.6,179.4 90.2,179.3 90.8,179.3 91.5,179.2 92.1,179.1 92.7,179.1 93.3,179.0 93.9,178.9 94.6,178.9 95.2,178.8 95.8,178.7 96.4,178.7 97.0,178.6 97.7,178.5 98.3,178.5 98.9,178.4 99.5,178.3 100.1,178.3 100.8,178.2 101.4,178.1 102.0,178.1 102.6,178.0 103.2,177.9 103.9,177.9 104.5,177.8 105.1,177.7 105.7,177.6 106.3,177.6 107.0,177.5 107.6,177.4 108.2,177.3 108.8,177.3 109.4,177.2 110.1,177.1 110.7,177.0 111.3,176.9 111.9,176.9 112.5,176.8 113.2,176.7 113.8,176.6 114.4,176.5 115.0,176.5 115.6,176.4 116.3,176.3 116.9,176.2 117.5,176.1 118.1,176.0 118.7,175.9 119.4,175.9 120.0,175.8 120.6,175.7 121.2,175.6 121.8,175.5 122.5,175.4 123.1,175.3 123.7,175.2 124.3,175.1 124.9,175.0 125.6,174.9 126.2,174.8 126.8,174.7 127.4,174.6 128.0,174.5 128.7,174.4 129.3,174.3 129.9,174.2 130.5,174.1 131.1,173.9 131.8,173.8 132.4,173.7 133.0,173.6 133.6,173.5 134.2,173.3 134.9,173.2 135.5,173.1 136.1,173.0 136.7,172.8 137.3,172.7 138.0,172.6 138.6,172.4 139.2,172.3 139.8,172.1 140.4,172.0 141.1,171.8 141.7,171.7 142.3,171.5 142.9,171.3 143.5,171.2 144.2,171.0 144.8,170.8 145.4,170.6 146.0,170.4 146.6,170.2 147.3,170.0 147.9,169.8 148.5,169.6 149.1,169.3 149.7,169.1 150.4,168.9 151.0,168.6 151.6,168.3 152.2,168.0 152.8,167.7 153.5,167.4 154.1,167.1 154.7,166.7 155.3,166.4 155.9,166.0 156.6,165.5 157.2,165.1 157.8,164.5 158.4,164.0 159.0,163.3 159.7,162.6 160.3,161.8 160.9,160.8 161.5,159.6 162.1,158.1 162.8,155.9 163.4,152.3 164.0,131.9 164.6,111.6 165.2,107.9 165.9,105.8 166.5,104.2 167.1,103.1 167.7,102.1 168.3,101.3 169.0,100.6 169.6,100.0 170.2,99.4 170.8,98.9 171.4,98.5 172.1,98.0 172.7,97.6 173.3,97.3 173.9,96.9 174.5,96.6 175.2,96.3 175.8,96.0 176.4,95.8 177.0,95.5 177.6,95.3 178.3,95.0 178.9,94.8 179.5,94.6 180.1,94.4 180.7,94.2 181.4,94.0 182.0,93.8 182.6,93.6 183.2,93.4 183.8,93.3 184.5,93.1 185.1,93.0 185.7,92.8 186.3,92.7 186.9,92.5 187.6,92.4 188.2,92.2 188.8,92.1 189.4,92.0 190.0,91.8 190.7,91.7 191.3,91.6 191.9,91.5 192.5,91.4 193.1,91.3 193.8,91.1 194.4,91.0 195.0,90.9 195.6,90.8 196.2,90.7 196.9,90.6 197.5,90.5 198.1,90.4 198.7,90.3 199.3,90.2 200.0,90.1 200.6,90.1 201.2,90.0 201.8,89.9 202.4,89.8 203.1,89.7 203.7,89.6 204.3,89.5 204.9,89.5 205.5,89.4 206.2,89.3 206.8,89.2 207.4,89.2 208.0,89.1 208.6,89.0 209.3,88.9 209.9,88.9 210.5,88.8 211.1,88.7 211.7,88.7 212.4,88.6 213.0,88.5 213.6,88.4 214.2,88.4 214.8,88.3 215.5,88.3 216.1,88.2 216.7,88.1 217.3,88.1 217.9,88.0 218.6,87.9 219.2,87.9 219.8,87.8 220.4,87.8 221.0,87.7 221.7,87.7 222.3,87.6 222.9,87.5 223.5,87.5 224.1,87.4 224.8,87.4 225.4,87.3 226.0,87.3 226.6,87.2 227.2,87.2 227.9,87.1 228.5,87.1 229.1,87.0 229.7,87.0 230.3,86.9 231.0,86.9 231.6,86.8 232.2,86.8 232.8,86.7 233.4,86.7 234.1,86.6 234.7,86.6 235.3,86.5 235.9,86.5 236.5,86.4 237.2,86.4 237.8,86.4 238.4,86.3 239.0,86.3 239.6,86.2 240.3,86.2 240.9,86.1 241.5,86.1 242.1,86.1 242.7,86.0 243.4,86.0 244.0,85.9 244.6,85.9 245.2,85.9 245.8,85.8 246.5,85.8 247.1,85.7 247.7,85.7 248.3,85.7 248.9,85.6 249.6,85.6 250.2,85.5 250.8,85.5 251.4,85.5 252.0,85.4 252.7,85.4 253.3,85.4 253.9,85.3 254.5,85.3 255.1,85.2 255.8,85.2 256.4,85.2 257.0,85.1 257.6,85.1 258.2,85.1 258.9,85.0 259.5,85.0 260.1,85.0 260.7,84.9 261.3,84.9 262.0,84.9 262.6,84.8 263.2,84.8 263.8,84.8 264.4,84.7 265.1,84.7 265.7,84.7 266.3,84.6 266.9,84.6 267.5,84.6 268.2,84.5 268.8,84.5 269.4,84.5 270.0,84.4 270.6,84.4 271.3,84.4 271.9,84.4 272.5,84.3 273.1,84.3 273.7,84.3 274.4,84.2 275.0,84.2 275.6,84.2 276.2,84.1 276.8,84.1 277.5,84.1 278.1,84.1 278.7,84.0 279.3,84.0 279.9,84.0 280.6,83.9 281.2,83.9 281.8,83.9 282.4,83.9 283.0,83.8 283.7,83.8 284.3,83.8 284.9,83.8 285.5,83.7 286.1,83.7 286.8,83.7 287.4,83.6 288.0,83.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="164.0" cy="131.9" r="4" fill="#1d4ed8"/>
+<text x="170.0" y="125.9" font-size="10" fill="#1d4ed8" font-weight="700">中和点 pH≒5.3</text>
+</svg><figcaption>塩酸をアンモニア水で滴定</figcaption></figure><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="300" height="230" fill="#fff"/>
+<line x1="40" y1="196.0" x2="288" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="200.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="40" y1="171.7" x2="288" y2="171.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="175.7" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="40" y1="147.4" x2="288" y2="147.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="151.4" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="40" y1="123.1" x2="288" y2="123.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="127.1" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="40" y1="98.9" x2="288" y2="98.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="102.9" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="40" y1="74.6" x2="288" y2="74.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="78.6" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="40" y1="50.3" x2="288" y2="50.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="54.3" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="40" y1="26.0" x2="288" y2="26.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="30.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="40" y1="111.0" x2="288" y2="111.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="196" x2="40.0" y2="200" stroke="#334155"/>
+<text x="40.0" y="212" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="89.6" y1="196" x2="89.6" y2="200" stroke="#334155"/>
+<text x="89.6" y="212" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="139.2" y1="196" x2="139.2" y2="200" stroke="#334155"/>
+<text x="139.2" y="212" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="164.0" y1="196" x2="164.0" y2="200" stroke="#334155"/>
+<text x="164.0" y="212" font-size="11" text-anchor="middle" fill="#475569">25</text>
+<line x1="188.8" y1="196" x2="188.8" y2="200" stroke="#334155"/>
+<text x="188.8" y="212" font-size="11" text-anchor="middle" fill="#475569">30</text>
+<line x1="238.4" y1="196" x2="238.4" y2="200" stroke="#334155"/>
+<text x="238.4" y="212" font-size="11" text-anchor="middle" fill="#475569">40</text>
+<line x1="288.0" y1="196" x2="288.0" y2="200" stroke="#334155"/>
+<text x="288.0" y="212" font-size="11" text-anchor="middle" fill="#475569">50</text>
+<line x1="40" y1="26" x2="40" y2="196" stroke="#334155" stroke-width="1.5"/>
+<line x1="40" y1="196" x2="288" y2="196" stroke="#334155" stroke-width="1.5"/>
+<text x="12" y="111.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 12 111.0)">pH</text>
+<text x="164.0" y="224" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<text x="164.0" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">弱酸＋弱塩基</text>
+<rect x="40" y="77.0" width="248" height="21.9" fill="#db2777" opacity=".18"/>
+<text x="44" y="91.9" font-size="10" text-anchor="start" fill="#db2777" font-weight="700">フェノールフタレイン</text>
+<rect x="40" y="142.6" width="248" height="15.8" fill="#ea580c" opacity=".18"/>
+<text x="44" y="154.5" font-size="10" text-anchor="start" fill="#ea580c" font-weight="700">メチルオレンジ</text>
+<polyline points="40.0,161.1 40.6,160.1 41.2,159.1 41.9,158.2 42.5,157.4 43.1,156.6 43.7,155.9 44.3,155.2 45.0,154.6 45.6,154.1 46.2,153.6 46.8,153.1 47.4,152.6 48.1,152.2 48.7,151.8 49.3,151.5 49.9,151.1 50.5,150.8 51.2,150.5 51.8,150.2 52.4,149.9 53.0,149.6 53.6,149.3 54.3,149.1 54.9,148.8 55.5,148.6 56.1,148.3 56.7,148.1 57.4,147.9 58.0,147.7 58.6,147.5 59.2,147.3 59.8,147.1 60.5,146.9 61.1,146.7 61.7,146.5 62.3,146.3 62.9,146.2 63.6,146.0 64.2,145.8 64.8,145.7 65.4,145.5 66.0,145.3 66.7,145.2 67.3,145.0 67.9,144.9 68.5,144.7 69.1,144.6 69.8,144.4 70.4,144.3 71.0,144.2 71.6,144.0 72.2,143.9 72.9,143.7 73.5,143.6 74.1,143.5 74.7,143.4 75.3,143.2 76.0,143.1 76.6,143.0 77.2,142.8 77.8,142.7 78.4,142.6 79.1,142.5 79.7,142.3 80.3,142.2 80.9,142.1 81.5,142.0 82.2,141.9 82.8,141.8 83.4,141.6 84.0,141.5 84.6,141.4 85.3,141.3 85.9,141.2 86.5,141.1 87.1,141.0 87.7,140.8 88.4,140.7 89.0,140.6 89.6,140.5 90.2,140.4 90.8,140.3 91.5,140.2 92.1,140.1 92.7,140.0 93.3,139.9 93.9,139.8 94.6,139.7 95.2,139.5 95.8,139.4 96.4,139.3 97.0,139.2 97.7,139.1 98.3,139.0 98.9,138.9 99.5,138.8 100.1,138.7 100.8,138.6 101.4,138.5 102.0,138.4 102.6,138.3 103.2,138.2 103.9,138.1 104.5,138.0 105.1,137.9 105.7,137.7 106.3,137.6 107.0,137.5 107.6,137.4 108.2,137.3 108.8,137.2 109.4,137.1 110.1,137.0 110.7,136.9 111.3,136.8 111.9,136.7 112.5,136.6 113.2,136.5 113.8,136.4 114.4,136.2 115.0,136.1 115.6,136.0 116.3,135.9 116.9,135.8 117.5,135.7 118.1,135.6 118.7,135.5 119.4,135.3 120.0,135.2 120.6,135.1 121.2,135.0 121.8,134.9 122.5,134.8 123.1,134.6 123.7,134.5 124.3,134.4 124.9,134.3 125.6,134.2 126.2,134.0 126.8,133.9 127.4,133.8 128.0,133.7 128.7,133.5 129.3,133.4 129.9,133.3 130.5,133.1 131.1,133.0 131.8,132.9 132.4,132.7 133.0,132.6 133.6,132.4 134.2,132.3 134.9,132.2 135.5,132.0 136.1,131.9 136.7,131.7 137.3,131.6 138.0,131.4 138.6,131.2 139.2,131.1 139.8,130.9 140.4,130.7 141.1,130.6 141.7,130.4 142.3,130.2 142.9,130.0 143.5,129.8 144.2,129.6 144.8,129.4 145.4,129.2 146.0,129.0 146.6,128.8 147.3,128.6 147.9,128.4 148.5,128.1 149.1,127.9 149.7,127.6 150.4,127.4 151.0,127.1 151.6,126.8 152.2,126.5 152.8,126.2 153.5,125.9 154.1,125.5 154.7,125.2 155.3,124.8 155.9,124.4 156.6,123.9 157.2,123.4 157.8,122.9 158.4,122.3 159.0,121.7 159.7,121.0 160.3,120.2 160.9,119.3 161.5,118.2 162.1,116.9 162.8,115.3 163.4,113.3 164.0,111.0 164.6,108.7 165.2,106.7 165.9,105.1 166.5,103.9 167.1,102.8 167.7,101.9 168.3,101.2 169.0,100.5 169.6,99.9 170.2,99.3 170.8,98.9 171.4,98.4 172.1,98.0 172.7,97.6 173.3,97.2 173.9,96.9 174.5,96.6 175.2,96.3 175.8,96.0 176.4,95.7 177.0,95.5 177.6,95.2 178.3,95.0 178.9,94.8 179.5,94.6 180.1,94.4 180.7,94.2 181.4,94.0 182.0,93.8 182.6,93.6 183.2,93.4 183.8,93.3 184.5,93.1 185.1,93.0 185.7,92.8 186.3,92.7 186.9,92.5 187.6,92.4 188.2,92.2 188.8,92.1 189.4,92.0 190.0,91.8 190.7,91.7 191.3,91.6 191.9,91.5 192.5,91.4 193.1,91.3 193.8,91.1 194.4,91.0 195.0,90.9 195.6,90.8 196.2,90.7 196.9,90.6 197.5,90.5 198.1,90.4 198.7,90.3 199.3,90.2 200.0,90.1 200.6,90.1 201.2,90.0 201.8,89.9 202.4,89.8 203.1,89.7 203.7,89.6 204.3,89.5 204.9,89.5 205.5,89.4 206.2,89.3 206.8,89.2 207.4,89.2 208.0,89.1 208.6,89.0 209.3,88.9 209.9,88.9 210.5,88.8 211.1,88.7 211.7,88.6 212.4,88.6 213.0,88.5 213.6,88.4 214.2,88.4 214.8,88.3 215.5,88.3 216.1,88.2 216.7,88.1 217.3,88.1 217.9,88.0 218.6,87.9 219.2,87.9 219.8,87.8 220.4,87.8 221.0,87.7 221.7,87.7 222.3,87.6 222.9,87.5 223.5,87.5 224.1,87.4 224.8,87.4 225.4,87.3 226.0,87.3 226.6,87.2 227.2,87.2 227.9,87.1 228.5,87.1 229.1,87.0 229.7,87.0 230.3,86.9 231.0,86.9 231.6,86.8 232.2,86.8 232.8,86.7 233.4,86.7 234.1,86.6 234.7,86.6 235.3,86.5 235.9,86.5 236.5,86.4 237.2,86.4 237.8,86.4 238.4,86.3 239.0,86.3 239.6,86.2 240.3,86.2 240.9,86.1 241.5,86.1 242.1,86.1 242.7,86.0 243.4,86.0 244.0,85.9 244.6,85.9 245.2,85.8 245.8,85.8 246.5,85.8 247.1,85.7 247.7,85.7 248.3,85.7 248.9,85.6 249.6,85.6 250.2,85.5 250.8,85.5 251.4,85.5 252.0,85.4 252.7,85.4 253.3,85.4 253.9,85.3 254.5,85.3 255.1,85.2 255.8,85.2 256.4,85.2 257.0,85.1 257.6,85.1 258.2,85.1 258.9,85.0 259.5,85.0 260.1,85.0 260.7,84.9 261.3,84.9 262.0,84.9 262.6,84.8 263.2,84.8 263.8,84.8 264.4,84.7 265.1,84.7 265.7,84.7 266.3,84.6 266.9,84.6 267.5,84.6 268.2,84.5 268.8,84.5 269.4,84.5 270.0,84.4 270.6,84.4 271.3,84.4 271.9,84.4 272.5,84.3 273.1,84.3 273.7,84.3 274.4,84.2 275.0,84.2 275.6,84.2 276.2,84.1 276.8,84.1 277.5,84.1 278.1,84.1 278.7,84.0 279.3,84.0 279.9,84.0 280.6,83.9 281.2,83.9 281.8,83.9 282.4,83.9 283.0,83.8 283.7,83.8 284.3,83.8 284.9,83.8 285.5,83.7 286.1,83.7 286.8,83.7 287.4,83.6 288.0,83.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="164.0" cy="111.0" r="4" fill="#1d4ed8"/>
+<text x="170.0" y="105.0" font-size="10" fill="#1d4ed8" font-weight="700">中和点 pH≒7.0</text>
+</svg><figcaption>酢酸をアンモニア水で滴定</figcaption></figure></div>
+<div class="read-box"><p>どの図も、0.1mol/L の酸 25mL に 0.1mol/L の塩基を加えたときの曲線です（色の帯は指示薬の変色域）。</p></div>
+<div class="tbl-wrap"><table class="pat-table"><tr><th>組み合わせ</th><th>中和点の液性</th><th>pH が急に変わる範囲</th><th>使える指示薬</th></tr>
+<tr><td>強酸＋強塩基</td><td>中性（pH 7）</td><td>酸性側〜塩基性側まで広い</td><td>フェノールフタレイン・メチルオレンジ<strong>どちらも可</strong></td></tr>
+<tr><td>弱酸＋強塩基</td><td><span class="blue">塩基性</span></td><td>塩基性側</td><td><strong>フェノールフタレイン</strong></td></tr>
+<tr><td>強酸＋弱塩基</td><td><span class="red">酸性</span></td><td>酸性側</td><td><strong>メチルオレンジ</strong></td></tr>
+<tr><td>弱酸＋弱塩基</td><td>ほぼ中性</td><td>急な変化がない</td><td>どちらも<strong>使えない</strong>（測定不能）</td></tr>
+</table></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>中和点の液性は、<strong>できる塩の液性</strong>と同じです（単元3）。<br>・酢酸＋NaOH → CH₃COONa（弱酸＋強塩基の塩）→ 塩基性 → 塩基性側で変色する<strong>フェノールフタレイン</strong><br>・塩酸＋NH₃ → NH₄Cl（強酸＋弱塩基の塩）→ 酸性 → 酸性側で変色する<strong>メチルオレンジ</strong><br>指示薬は「<strong>強いほうの名前に合わせる</strong>」と覚えてもよい（強塩基 → フェノールフタレイン、強酸 → メチルオレンジ）。</div>
+<div class="point-box"><span class="label">👀 グラフの読み方</span><ul><li>グラフの<strong>スタートの pH</strong> を見る：低い（酸性）→ 酸に塩基を加えている。高い（塩基性）→ 塩基に酸を加えている。</li><li>スタートが pH 1 付近なら強酸、pH 3 付近なら弱酸。スタートが pH 13 付近なら強塩基、pH 11 付近なら弱塩基。</li><li><strong>中和点の体積</strong>は中和の式で計算する（2価の酸なら半分ですむ）。</li></ul></div>
+<div class="ex-box"><div class="ex-title">【例題】0.10mol/L のアンモニア水 10mL に 0.10mol/L の硫酸を滴下していった。このときの pH 変化を表すグラフとして最も適当なものを①〜④から選べ。</div><div class="ex-q"><div class="fig-row"><figure class="fig small"><svg viewBox="0 0 210 160" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="210" height="160" fill="#fff"/>
+<line x1="34" y1="128.0" x2="200" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="132.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="34" y1="111.1" x2="200" y2="111.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="115.1" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="34" y1="94.3" x2="200" y2="94.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="98.3" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="34" y1="77.4" x2="200" y2="77.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="81.4" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="34" y1="60.6" x2="200" y2="60.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="64.6" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="34" y1="43.7" x2="200" y2="43.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="47.7" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="34" y1="26.9" x2="200" y2="26.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="30.9" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="34" y1="10.0" x2="200" y2="10.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="14.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="34" y1="69.0" x2="200" y2="69.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="34.0" y1="128" x2="34.0" y2="132" stroke="#334155"/>
+<text x="34.0" y="144" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="75.5" y1="128" x2="75.5" y2="132" stroke="#334155"/>
+<text x="75.5" y="144" font-size="11" text-anchor="middle" fill="#475569">5</text>
+<line x1="117.0" y1="128" x2="117.0" y2="132" stroke="#334155"/>
+<text x="117.0" y="144" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="158.5" y1="128" x2="158.5" y2="132" stroke="#334155"/>
+<text x="158.5" y="144" font-size="11" text-anchor="middle" fill="#475569">15</text>
+<line x1="200.0" y1="128" x2="200.0" y2="132" stroke="#334155"/>
+<text x="200.0" y="144" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="34" y1="10" x2="34" y2="128" stroke="#334155" stroke-width="1.5"/>
+<line x1="34" y1="128" x2="200" y2="128" stroke="#334155" stroke-width="1.5"/>
+<text x="6" y="69.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 6 69.0)">pH</text>
+<text x="117.0" y="154" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<polyline points="34.0,34.2 34.4,34.9 34.8,35.6 35.2,36.2 35.7,36.8 36.1,37.4 36.5,37.9 36.9,38.3 37.3,38.7 37.7,39.1 38.1,39.5 38.6,39.8 39.0,40.1 39.4,40.4 39.8,40.7 40.2,40.9 40.6,41.2 41.1,41.4 41.5,41.6 41.9,41.8 42.3,42.0 42.7,42.2 43.1,42.4 43.5,42.6 44.0,42.7 44.4,42.9 44.8,43.1 45.2,43.2 45.6,43.4 46.0,43.5 46.5,43.7 46.9,43.8 47.3,44.0 47.7,44.1 48.1,44.2 48.5,44.3 48.9,44.5 49.4,44.6 49.8,44.7 50.2,44.8 50.6,44.9 51.0,45.0 51.4,45.2 51.8,45.3 52.3,45.4 52.7,45.5 53.1,45.6 53.5,45.7 53.9,45.8 54.3,45.9 54.8,46.0 55.2,46.1 55.6,46.2 56.0,46.3 56.4,46.4 56.8,46.5 57.2,46.5 57.7,46.6 58.1,46.7 58.5,46.8 58.9,46.9 59.3,47.0 59.7,47.1 60.1,47.2 60.6,47.2 61.0,47.3 61.4,47.4 61.8,47.5 62.2,47.6 62.6,47.7 63.0,47.7 63.5,47.8 63.9,47.9 64.3,48.0 64.7,48.0 65.1,48.1 65.5,48.2 66.0,48.3 66.4,48.4 66.8,48.4 67.2,48.5 67.6,48.6 68.0,48.7 68.4,48.7 68.9,48.8 69.3,48.9 69.7,49.0 70.1,49.0 70.5,49.1 70.9,49.2 71.3,49.3 71.8,49.3 72.2,49.4 72.6,49.5 73.0,49.6 73.4,49.6 73.8,49.7 74.3,49.8 74.7,49.8 75.1,49.9 75.5,50.0 75.9,50.1 76.3,50.1 76.7,50.2 77.2,50.3 77.6,50.4 78.0,50.4 78.4,50.5 78.8,50.6 79.2,50.7 79.7,50.7 80.1,50.8 80.5,50.9 80.9,51.0 81.3,51.0 81.7,51.1 82.1,51.2 82.6,51.3 83.0,51.3 83.4,51.4 83.8,51.5 84.2,51.6 84.6,51.6 85.0,51.7 85.5,51.8 85.9,51.9 86.3,51.9 86.7,52.0 87.1,52.1 87.5,52.2 88.0,52.3 88.4,52.3 88.8,52.4 89.2,52.5 89.6,52.6 90.0,52.7 90.4,52.8 90.9,52.8 91.3,52.9 91.7,53.0 92.1,53.1 92.5,53.2 92.9,53.3 93.3,53.4 93.8,53.5 94.2,53.5 94.6,53.6 95.0,53.7 95.4,53.8 95.8,53.9 96.2,54.0 96.7,54.1 97.1,54.2 97.5,54.3 97.9,54.4 98.3,54.5 98.7,54.6 99.2,54.7 99.6,54.8 100.0,55.0 100.4,55.1 100.8,55.2 101.2,55.3 101.6,55.4 102.1,55.5 102.5,55.7 102.9,55.8 103.3,55.9 103.7,56.1 104.1,56.2 104.5,56.3 105.0,56.5 105.4,56.6 105.8,56.8 106.2,57.0 106.6,57.1 107.0,57.3 107.5,57.5 107.9,57.6 108.3,57.8 108.7,58.0 109.1,58.2 109.5,58.5 109.9,58.7 110.4,58.9 110.8,59.2 111.2,59.5 111.6,59.8 112.0,60.1 112.4,60.4 112.8,60.8 113.3,61.2 113.7,61.6 114.1,62.1 114.5,62.7 114.9,63.4 115.3,64.2 115.8,65.3 116.2,66.8 116.6,69.4 117.0,83.5 117.4,97.6 117.8,100.2 118.2,101.6 118.7,102.7 119.1,103.5 119.5,104.1 119.9,104.7 120.3,105.2 120.7,105.6 121.2,106.0 121.6,106.3 122.0,106.6 122.4,106.9 122.8,107.2 123.2,107.4 123.6,107.6 124.1,107.9 124.5,108.1 124.9,108.2 125.3,108.4 125.7,108.6 126.1,108.8 126.5,108.9 127.0,109.1 127.4,109.2 127.8,109.3 128.2,109.5 128.6,109.6 129.0,109.7 129.4,109.8 129.9,109.9 130.3,110.0 130.7,110.1 131.1,110.2 131.5,110.3 131.9,110.4 132.4,110.5 132.8,110.6 133.2,110.7 133.6,110.8 134.0,110.9 134.4,111.0 134.8,111.0 135.3,111.1 135.7,111.2 136.1,111.3 136.5,111.3 136.9,111.4 137.3,111.5 137.8,111.5 138.2,111.6 138.6,111.7 139.0,111.7 139.4,111.8 139.8,111.8 140.2,111.9 140.7,112.0 141.1,112.0 141.5,112.1 141.9,112.1 142.3,112.2 142.7,112.2 143.1,112.3 143.6,112.3 144.0,112.4 144.4,112.4 144.8,112.5 145.2,112.5 145.6,112.6 146.1,112.6 146.5,112.6 146.9,112.7 147.3,112.7 147.7,112.8 148.1,112.8 148.5,112.9 149.0,112.9 149.4,112.9 149.8,113.0 150.2,113.0 150.6,113.1 151.0,113.1 151.4,113.1 151.9,113.2 152.3,113.2 152.7,113.2 153.1,113.3 153.5,113.3 153.9,113.3 154.3,113.4 154.8,113.4 155.2,113.4 155.6,113.5 156.0,113.5 156.4,113.5 156.8,113.6 157.3,113.6 157.7,113.6 158.1,113.7 158.5,113.7 158.9,113.7 159.3,113.7 159.7,113.8 160.2,113.8 160.6,113.8 161.0,113.8 161.4,113.9 161.8,113.9 162.2,113.9 162.7,114.0 163.1,114.0 163.5,114.0 163.9,114.0 164.3,114.1 164.7,114.1 165.1,114.1 165.6,114.1 166.0,114.2 166.4,114.2 166.8,114.2 167.2,114.2 167.6,114.3 168.0,114.3 168.5,114.3 168.9,114.3 169.3,114.3 169.7,114.4 170.1,114.4 170.5,114.4 170.9,114.4 171.4,114.4 171.8,114.5 172.2,114.5 172.6,114.5 173.0,114.5 173.4,114.6 173.9,114.6 174.3,114.6 174.7,114.6 175.1,114.6 175.5,114.6 175.9,114.7 176.3,114.7 176.8,114.7 177.2,114.7 177.6,114.7 178.0,114.8 178.4,114.8 178.8,114.8 179.2,114.8 179.7,114.8 180.1,114.9 180.5,114.9 180.9,114.9 181.3,114.9 181.7,114.9 182.2,114.9 182.6,115.0 183.0,115.0 183.4,115.0 183.8,115.0 184.2,115.0 184.6,115.0 185.1,115.1 185.5,115.1 185.9,115.1 186.3,115.1 186.7,115.1 187.1,115.1 187.6,115.1 188.0,115.2 188.4,115.2 188.8,115.2 189.2,115.2 189.6,115.2 190.0,115.2 190.5,115.2 190.9,115.3 191.3,115.3 191.7,115.3 192.1,115.3 192.5,115.3 192.9,115.3 193.4,115.3 193.8,115.4 194.2,115.4 194.6,115.4 195.0,115.4 195.4,115.4 195.8,115.4 196.3,115.4 196.7,115.4 197.1,115.5 197.5,115.5 197.9,115.5 198.3,115.5 198.8,115.5 199.2,115.5 199.6,115.5 200.0,115.5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="117.0" y1="10" x2="117.0" y2="128" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+</svg><figcaption>①</figcaption></figure><figure class="fig small"><svg viewBox="0 0 210 160" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="210" height="160" fill="#fff"/>
+<line x1="34" y1="128.0" x2="200" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="132.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="34" y1="111.1" x2="200" y2="111.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="115.1" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="34" y1="94.3" x2="200" y2="94.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="98.3" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="34" y1="77.4" x2="200" y2="77.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="81.4" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="34" y1="60.6" x2="200" y2="60.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="64.6" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="34" y1="43.7" x2="200" y2="43.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="47.7" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="34" y1="26.9" x2="200" y2="26.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="30.9" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="34" y1="10.0" x2="200" y2="10.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="14.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="34" y1="69.0" x2="200" y2="69.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="34.0" y1="128" x2="34.0" y2="132" stroke="#334155"/>
+<text x="34.0" y="144" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="75.5" y1="128" x2="75.5" y2="132" stroke="#334155"/>
+<text x="75.5" y="144" font-size="11" text-anchor="middle" fill="#475569">5</text>
+<line x1="117.0" y1="128" x2="117.0" y2="132" stroke="#334155"/>
+<text x="117.0" y="144" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="158.5" y1="128" x2="158.5" y2="132" stroke="#334155"/>
+<text x="158.5" y="144" font-size="11" text-anchor="middle" fill="#475569">15</text>
+<line x1="200.0" y1="128" x2="200.0" y2="132" stroke="#334155"/>
+<text x="200.0" y="144" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="34" y1="10" x2="34" y2="128" stroke="#334155" stroke-width="1.5"/>
+<line x1="34" y1="128" x2="200" y2="128" stroke="#334155" stroke-width="1.5"/>
+<text x="6" y="69.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 6 69.0)">pH</text>
+<text x="117.0" y="154" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<polyline points="34.0,18.4 34.4,18.5 34.8,18.5 35.2,18.6 35.7,18.7 36.1,18.7 36.5,18.8 36.9,18.8 37.3,18.9 37.7,18.9 38.1,19.0 38.6,19.1 39.0,19.1 39.4,19.2 39.8,19.2 40.2,19.3 40.6,19.3 41.1,19.4 41.5,19.5 41.9,19.5 42.3,19.6 42.7,19.7 43.1,19.7 43.5,19.8 44.0,19.8 44.4,19.9 44.8,20.0 45.2,20.0 45.6,20.1 46.0,20.2 46.5,20.2 46.9,20.3 47.3,20.4 47.7,20.5 48.1,20.5 48.5,20.6 48.9,20.7 49.4,20.7 49.8,20.8 50.2,20.9 50.6,21.0 51.0,21.0 51.4,21.1 51.8,21.2 52.3,21.3 52.7,21.4 53.1,21.4 53.5,21.5 53.9,21.6 54.3,21.7 54.8,21.8 55.2,21.9 55.6,22.0 56.0,22.1 56.4,22.1 56.8,22.2 57.2,22.3 57.7,22.4 58.1,22.5 58.5,22.6 58.9,22.7 59.3,22.8 59.7,23.0 60.1,23.1 60.6,23.2 61.0,23.3 61.4,23.4 61.8,23.5 62.2,23.7 62.6,23.8 63.0,23.9 63.5,24.1 63.9,24.2 64.3,24.4 64.7,24.5 65.1,24.7 65.5,24.8 66.0,25.0 66.4,25.2 66.8,25.4 67.2,25.6 67.6,25.8 68.0,26.0 68.4,26.2 68.9,26.4 69.3,26.7 69.7,26.9 70.1,27.2 70.5,27.5 70.9,27.9 71.3,28.2 71.8,28.6 72.2,29.1 72.6,29.6 73.0,30.1 73.4,30.8 73.8,31.6 74.3,32.7 74.7,34.2 75.1,36.8 75.5,69.0 75.9,101.2 76.3,103.7 76.7,105.2 77.2,106.3 77.6,107.1 78.0,107.7 78.4,108.3 78.8,108.7 79.2,109.2 79.7,109.5 80.1,109.9 80.5,110.2 80.9,110.5 81.3,110.7 81.7,111.0 82.1,111.2 82.6,111.4 83.0,111.6 83.4,111.8 83.8,112.0 84.2,112.1 84.6,112.3 85.0,112.4 85.5,112.6 85.9,112.7 86.3,112.9 86.7,113.0 87.1,113.1 87.5,113.2 88.0,113.3 88.4,113.4 88.8,113.5 89.2,113.6 89.6,113.7 90.0,113.8 90.4,113.9 90.9,114.0 91.3,114.1 91.7,114.2 92.1,114.3 92.5,114.4 92.9,114.4 93.3,114.5 93.8,114.6 94.2,114.7 94.6,114.7 95.0,114.8 95.4,114.9 95.8,114.9 96.2,115.0 96.7,115.0 97.1,115.1 97.5,115.2 97.9,115.2 98.3,115.3 98.7,115.3 99.2,115.4 99.6,115.4 100.0,115.5 100.4,115.5 100.8,115.6 101.2,115.6 101.6,115.7 102.1,115.7 102.5,115.8 102.9,115.8 103.3,115.9 103.7,115.9 104.1,116.0 104.5,116.0 105.0,116.1 105.4,116.1 105.8,116.1 106.2,116.2 106.6,116.2 107.0,116.3 107.5,116.3 107.9,116.3 108.3,116.4 108.7,116.4 109.1,116.4 109.5,116.5 109.9,116.5 110.4,116.5 110.8,116.6 111.2,116.6 111.6,116.6 112.0,116.7 112.4,116.7 112.8,116.7 113.3,116.8 113.7,116.8 114.1,116.8 114.5,116.9 114.9,116.9 115.3,116.9 115.8,117.0 116.2,117.0 116.6,117.0 117.0,117.0 117.4,117.1 117.8,117.1 118.2,117.1 118.7,117.1 119.1,117.2 119.5,117.2 119.9,117.2 120.3,117.2 120.7,117.3 121.2,117.3 121.6,117.3 122.0,117.3 122.4,117.4 122.8,117.4 123.2,117.4 123.6,117.4 124.1,117.5 124.5,117.5 124.9,117.5 125.3,117.5 125.7,117.5 126.1,117.6 126.5,117.6 127.0,117.6 127.4,117.6 127.8,117.6 128.2,117.7 128.6,117.7 129.0,117.7 129.4,117.7 129.9,117.7 130.3,117.8 130.7,117.8 131.1,117.8 131.5,117.8 131.9,117.8 132.4,117.9 132.8,117.9 133.2,117.9 133.6,117.9 134.0,117.9 134.4,118.0 134.8,118.0 135.3,118.0 135.7,118.0 136.1,118.0 136.5,118.0 136.9,118.1 137.3,118.1 137.8,118.1 138.2,118.1 138.6,118.1 139.0,118.1 139.4,118.2 139.8,118.2 140.2,118.2 140.7,118.2 141.1,118.2 141.5,118.2 141.9,118.2 142.3,118.3 142.7,118.3 143.1,118.3 143.6,118.3 144.0,118.3 144.4,118.3 144.8,118.3 145.2,118.4 145.6,118.4 146.1,118.4 146.5,118.4 146.9,118.4 147.3,118.4 147.7,118.4 148.1,118.5 148.5,118.5 149.0,118.5 149.4,118.5 149.8,118.5 150.2,118.5 150.6,118.5 151.0,118.5 151.4,118.6 151.9,118.6 152.3,118.6 152.7,118.6 153.1,118.6 153.5,118.6 153.9,118.6 154.3,118.6 154.8,118.7 155.2,118.7 155.6,118.7 156.0,118.7 156.4,118.7 156.8,118.7 157.3,118.7 157.7,118.7 158.1,118.7 158.5,118.8 158.9,118.8 159.3,118.8 159.7,118.8 160.2,118.8 160.6,118.8 161.0,118.8 161.4,118.8 161.8,118.8 162.2,118.9 162.7,118.9 163.1,118.9 163.5,118.9 163.9,118.9 164.3,118.9 164.7,118.9 165.1,118.9 165.6,118.9 166.0,118.9 166.4,119.0 166.8,119.0 167.2,119.0 167.6,119.0 168.0,119.0 168.5,119.0 168.9,119.0 169.3,119.0 169.7,119.0 170.1,119.0 170.5,119.0 170.9,119.1 171.4,119.1 171.8,119.1 172.2,119.1 172.6,119.1 173.0,119.1 173.4,119.1 173.9,119.1 174.3,119.1 174.7,119.1 175.1,119.1 175.5,119.1 175.9,119.2 176.3,119.2 176.8,119.2 177.2,119.2 177.6,119.2 178.0,119.2 178.4,119.2 178.8,119.2 179.2,119.2 179.7,119.2 180.1,119.2 180.5,119.2 180.9,119.3 181.3,119.3 181.7,119.3 182.2,119.3 182.6,119.3 183.0,119.3 183.4,119.3 183.8,119.3 184.2,119.3 184.6,119.3 185.1,119.3 185.5,119.3 185.9,119.3 186.3,119.4 186.7,119.4 187.1,119.4 187.6,119.4 188.0,119.4 188.4,119.4 188.8,119.4 189.2,119.4 189.6,119.4 190.0,119.4 190.5,119.4 190.9,119.4 191.3,119.4 191.7,119.4 192.1,119.4 192.5,119.5 192.9,119.5 193.4,119.5 193.8,119.5 194.2,119.5 194.6,119.5 195.0,119.5 195.4,119.5 195.8,119.5 196.3,119.5 196.7,119.5 197.1,119.5 197.5,119.5 197.9,119.5 198.3,119.5 198.8,119.6 199.2,119.6 199.6,119.6 200.0,119.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="75.5" y1="10" x2="75.5" y2="128" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+</svg><figcaption>②</figcaption></figure><figure class="fig small"><svg viewBox="0 0 210 160" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="210" height="160" fill="#fff"/>
+<line x1="34" y1="128.0" x2="200" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="132.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="34" y1="111.1" x2="200" y2="111.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="115.1" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="34" y1="94.3" x2="200" y2="94.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="98.3" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="34" y1="77.4" x2="200" y2="77.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="81.4" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="34" y1="60.6" x2="200" y2="60.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="64.6" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="34" y1="43.7" x2="200" y2="43.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="47.7" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="34" y1="26.9" x2="200" y2="26.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="30.9" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="34" y1="10.0" x2="200" y2="10.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="14.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="34" y1="69.0" x2="200" y2="69.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="34.0" y1="128" x2="34.0" y2="132" stroke="#334155"/>
+<text x="34.0" y="144" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="75.5" y1="128" x2="75.5" y2="132" stroke="#334155"/>
+<text x="75.5" y="144" font-size="11" text-anchor="middle" fill="#475569">5</text>
+<line x1="117.0" y1="128" x2="117.0" y2="132" stroke="#334155"/>
+<text x="117.0" y="144" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="158.5" y1="128" x2="158.5" y2="132" stroke="#334155"/>
+<text x="158.5" y="144" font-size="11" text-anchor="middle" fill="#475569">15</text>
+<line x1="200.0" y1="128" x2="200.0" y2="132" stroke="#334155"/>
+<text x="200.0" y="144" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="34" y1="10" x2="34" y2="128" stroke="#334155" stroke-width="1.5"/>
+<line x1="34" y1="128" x2="200" y2="128" stroke="#334155" stroke-width="1.5"/>
+<text x="6" y="69.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 6 69.0)">pH</text>
+<text x="117.0" y="154" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<polyline points="34.0,34.2 34.4,35.6 34.8,36.8 35.2,37.9 35.7,38.7 36.1,39.5 36.5,40.1 36.9,40.7 37.3,41.2 37.7,41.6 38.1,42.0 38.6,42.4 39.0,42.7 39.4,43.1 39.8,43.4 40.2,43.7 40.6,43.9 41.1,44.2 41.5,44.5 41.9,44.7 42.3,44.9 42.7,45.2 43.1,45.4 43.5,45.6 44.0,45.8 44.4,46.0 44.8,46.2 45.2,46.4 45.6,46.5 46.0,46.7 46.5,46.9 46.9,47.1 47.3,47.2 47.7,47.4 48.1,47.6 48.5,47.7 48.9,47.9 49.4,48.0 49.8,48.2 50.2,48.4 50.6,48.5 51.0,48.7 51.4,48.8 51.8,49.0 52.3,49.1 52.7,49.3 53.1,49.4 53.5,49.6 53.9,49.7 54.3,49.8 54.8,50.0 55.2,50.1 55.6,50.3 56.0,50.4 56.4,50.6 56.8,50.7 57.2,50.9 57.7,51.0 58.1,51.2 58.5,51.3 58.9,51.5 59.3,51.6 59.7,51.8 60.1,51.9 60.6,52.1 61.0,52.3 61.4,52.4 61.8,52.6 62.2,52.8 62.6,52.9 63.0,53.1 63.5,53.3 63.9,53.5 64.3,53.6 64.7,53.8 65.1,54.0 65.5,54.2 66.0,54.4 66.4,54.6 66.8,54.8 67.2,55.1 67.6,55.3 68.0,55.5 68.4,55.8 68.9,56.1 69.3,56.3 69.7,56.6 70.1,57.0 70.5,57.3 70.9,57.6 71.3,58.0 71.8,58.5 72.2,58.9 72.6,59.5 73.0,60.1 73.4,60.8 73.8,61.6 74.3,62.7 74.7,64.2 75.1,66.8 75.5,84.0 75.9,101.2 76.3,103.7 76.7,105.2 77.2,106.3 77.6,107.1 78.0,107.7 78.4,108.3 78.8,108.7 79.2,109.2 79.7,109.5 80.1,109.9 80.5,110.2 80.9,110.5 81.3,110.7 81.7,111.0 82.1,111.2 82.6,111.4 83.0,111.6 83.4,111.8 83.8,112.0 84.2,112.1 84.6,112.3 85.0,112.4 85.5,112.6 85.9,112.7 86.3,112.9 86.7,113.0 87.1,113.1 87.5,113.2 88.0,113.3 88.4,113.4 88.8,113.5 89.2,113.6 89.6,113.7 90.0,113.8 90.4,113.9 90.9,114.0 91.3,114.1 91.7,114.2 92.1,114.3 92.5,114.4 92.9,114.4 93.3,114.5 93.8,114.6 94.2,114.7 94.6,114.7 95.0,114.8 95.4,114.9 95.8,114.9 96.2,115.0 96.7,115.0 97.1,115.1 97.5,115.2 97.9,115.2 98.3,115.3 98.7,115.3 99.2,115.4 99.6,115.4 100.0,115.5 100.4,115.5 100.8,115.6 101.2,115.6 101.6,115.7 102.1,115.7 102.5,115.8 102.9,115.8 103.3,115.9 103.7,115.9 104.1,116.0 104.5,116.0 105.0,116.1 105.4,116.1 105.8,116.1 106.2,116.2 106.6,116.2 107.0,116.3 107.5,116.3 107.9,116.3 108.3,116.4 108.7,116.4 109.1,116.4 109.5,116.5 109.9,116.5 110.4,116.5 110.8,116.6 111.2,116.6 111.6,116.6 112.0,116.7 112.4,116.7 112.8,116.7 113.3,116.8 113.7,116.8 114.1,116.8 114.5,116.9 114.9,116.9 115.3,116.9 115.8,117.0 116.2,117.0 116.6,117.0 117.0,117.0 117.4,117.1 117.8,117.1 118.2,117.1 118.7,117.1 119.1,117.2 119.5,117.2 119.9,117.2 120.3,117.2 120.7,117.3 121.2,117.3 121.6,117.3 122.0,117.3 122.4,117.4 122.8,117.4 123.2,117.4 123.6,117.4 124.1,117.5 124.5,117.5 124.9,117.5 125.3,117.5 125.7,117.5 126.1,117.6 126.5,117.6 127.0,117.6 127.4,117.6 127.8,117.6 128.2,117.7 128.6,117.7 129.0,117.7 129.4,117.7 129.9,117.7 130.3,117.8 130.7,117.8 131.1,117.8 131.5,117.8 131.9,117.8 132.4,117.9 132.8,117.9 133.2,117.9 133.6,117.9 134.0,117.9 134.4,118.0 134.8,118.0 135.3,118.0 135.7,118.0 136.1,118.0 136.5,118.0 136.9,118.1 137.3,118.1 137.8,118.1 138.2,118.1 138.6,118.1 139.0,118.1 139.4,118.2 139.8,118.2 140.2,118.2 140.7,118.2 141.1,118.2 141.5,118.2 141.9,118.2 142.3,118.3 142.7,118.3 143.1,118.3 143.6,118.3 144.0,118.3 144.4,118.3 144.8,118.3 145.2,118.4 145.6,118.4 146.1,118.4 146.5,118.4 146.9,118.4 147.3,118.4 147.7,118.4 148.1,118.5 148.5,118.5 149.0,118.5 149.4,118.5 149.8,118.5 150.2,118.5 150.6,118.5 151.0,118.5 151.4,118.6 151.9,118.6 152.3,118.6 152.7,118.6 153.1,118.6 153.5,118.6 153.9,118.6 154.3,118.6 154.8,118.7 155.2,118.7 155.6,118.7 156.0,118.7 156.4,118.7 156.8,118.7 157.3,118.7 157.7,118.7 158.1,118.7 158.5,118.8 158.9,118.8 159.3,118.8 159.7,118.8 160.2,118.8 160.6,118.8 161.0,118.8 161.4,118.8 161.8,118.8 162.2,118.9 162.7,118.9 163.1,118.9 163.5,118.9 163.9,118.9 164.3,118.9 164.7,118.9 165.1,118.9 165.6,118.9 166.0,118.9 166.4,119.0 166.8,119.0 167.2,119.0 167.6,119.0 168.0,119.0 168.5,119.0 168.9,119.0 169.3,119.0 169.7,119.0 170.1,119.0 170.5,119.0 170.9,119.1 171.4,119.1 171.8,119.1 172.2,119.1 172.6,119.1 173.0,119.1 173.4,119.1 173.9,119.1 174.3,119.1 174.7,119.1 175.1,119.1 175.5,119.1 175.9,119.2 176.3,119.2 176.8,119.2 177.2,119.2 177.6,119.2 178.0,119.2 178.4,119.2 178.8,119.2 179.2,119.2 179.7,119.2 180.1,119.2 180.5,119.2 180.9,119.3 181.3,119.3 181.7,119.3 182.2,119.3 182.6,119.3 183.0,119.3 183.4,119.3 183.8,119.3 184.2,119.3 184.6,119.3 185.1,119.3 185.5,119.3 185.9,119.3 186.3,119.4 186.7,119.4 187.1,119.4 187.6,119.4 188.0,119.4 188.4,119.4 188.8,119.4 189.2,119.4 189.6,119.4 190.0,119.4 190.5,119.4 190.9,119.4 191.3,119.4 191.7,119.4 192.1,119.4 192.5,119.5 192.9,119.5 193.4,119.5 193.8,119.5 194.2,119.5 194.6,119.5 195.0,119.5 195.4,119.5 195.8,119.5 196.3,119.5 196.7,119.5 197.1,119.5 197.5,119.5 197.9,119.5 198.3,119.5 198.8,119.6 199.2,119.6 199.6,119.6 200.0,119.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="75.5" y1="10" x2="75.5" y2="128" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+</svg><figcaption>③</figcaption></figure><figure class="fig small"><svg viewBox="0 0 210 160" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect x="0" y="0" width="210" height="160" fill="#fff"/>
+<line x1="34" y1="128.0" x2="200" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="132.0" font-size="11" text-anchor="end" fill="#475569">0</text>
+<line x1="34" y1="111.1" x2="200" y2="111.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="115.1" font-size="11" text-anchor="end" fill="#475569">2</text>
+<line x1="34" y1="94.3" x2="200" y2="94.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="98.3" font-size="11" text-anchor="end" fill="#475569">4</text>
+<line x1="34" y1="77.4" x2="200" y2="77.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="81.4" font-size="11" text-anchor="end" fill="#475569">6</text>
+<line x1="34" y1="60.6" x2="200" y2="60.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="64.6" font-size="11" text-anchor="end" fill="#475569">8</text>
+<line x1="34" y1="43.7" x2="200" y2="43.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="47.7" font-size="11" text-anchor="end" fill="#475569">10</text>
+<line x1="34" y1="26.9" x2="200" y2="26.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="30.9" font-size="11" text-anchor="end" fill="#475569">12</text>
+<line x1="34" y1="10.0" x2="200" y2="10.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28" y="14.0" font-size="11" text-anchor="end" fill="#475569">14</text>
+<line x1="34" y1="69.0" x2="200" y2="69.0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<line x1="34.0" y1="128" x2="34.0" y2="132" stroke="#334155"/>
+<text x="34.0" y="144" font-size="11" text-anchor="middle" fill="#475569">0</text>
+<line x1="75.5" y1="128" x2="75.5" y2="132" stroke="#334155"/>
+<text x="75.5" y="144" font-size="11" text-anchor="middle" fill="#475569">5</text>
+<line x1="117.0" y1="128" x2="117.0" y2="132" stroke="#334155"/>
+<text x="117.0" y="144" font-size="11" text-anchor="middle" fill="#475569">10</text>
+<line x1="158.5" y1="128" x2="158.5" y2="132" stroke="#334155"/>
+<text x="158.5" y="144" font-size="11" text-anchor="middle" fill="#475569">15</text>
+<line x1="200.0" y1="128" x2="200.0" y2="132" stroke="#334155"/>
+<text x="200.0" y="144" font-size="11" text-anchor="middle" fill="#475569">20</text>
+<line x1="34" y1="10" x2="34" y2="128" stroke="#334155" stroke-width="1.5"/>
+<line x1="34" y1="128" x2="200" y2="128" stroke="#334155" stroke-width="1.5"/>
+<text x="6" y="69.0" font-size="12" text-anchor="middle" fill="#334155" transform="rotate(-90 6 69.0)">pH</text>
+<text x="117.0" y="154" font-size="12" text-anchor="middle" fill="#334155">加えた体積〔mL〕</text>
+<polyline points="34.0,119.6 34.4,119.5 34.8,119.5 35.2,119.4 35.7,119.3 36.1,119.3 36.5,119.2 36.9,119.2 37.3,119.1 37.7,119.1 38.1,119.0 38.6,118.9 39.0,118.9 39.4,118.8 39.8,118.8 40.2,118.7 40.6,118.7 41.1,118.6 41.5,118.5 41.9,118.5 42.3,118.4 42.7,118.3 43.1,118.3 43.5,118.2 44.0,118.2 44.4,118.1 44.8,118.0 45.2,118.0 45.6,117.9 46.0,117.8 46.5,117.8 46.9,117.7 47.3,117.6 47.7,117.5 48.1,117.5 48.5,117.4 48.9,117.3 49.4,117.3 49.8,117.2 50.2,117.1 50.6,117.0 51.0,117.0 51.4,116.9 51.8,116.8 52.3,116.7 52.7,116.6 53.1,116.6 53.5,116.5 53.9,116.4 54.3,116.3 54.8,116.2 55.2,116.1 55.6,116.0 56.0,115.9 56.4,115.9 56.8,115.8 57.2,115.7 57.7,115.6 58.1,115.5 58.5,115.4 58.9,115.3 59.3,115.2 59.7,115.0 60.1,114.9 60.6,114.8 61.0,114.7 61.4,114.6 61.8,114.5 62.2,114.3 62.6,114.2 63.0,114.1 63.5,113.9 63.9,113.8 64.3,113.6 64.7,113.5 65.1,113.3 65.5,113.2 66.0,113.0 66.4,112.8 66.8,112.6 67.2,112.4 67.6,112.2 68.0,112.0 68.4,111.8 68.9,111.6 69.3,111.3 69.7,111.1 70.1,110.8 70.5,110.5 70.9,110.1 71.3,109.8 71.8,109.4 72.2,108.9 72.6,108.4 73.0,107.9 73.4,107.2 73.8,106.4 74.3,105.3 74.7,103.8 75.1,101.2 75.5,69.0 75.9,36.8 76.3,34.3 76.7,32.8 77.2,31.7 77.6,30.9 78.0,30.3 78.4,29.7 78.8,29.3 79.2,28.8 79.7,28.5 80.1,28.1 80.5,27.8 80.9,27.5 81.3,27.3 81.7,27.0 82.1,26.8 82.6,26.6 83.0,26.4 83.4,26.2 83.8,26.0 84.2,25.9 84.6,25.7 85.0,25.6 85.5,25.4 85.9,25.3 86.3,25.1 86.7,25.0 87.1,24.9 87.5,24.8 88.0,24.7 88.4,24.6 88.8,24.5 89.2,24.4 89.6,24.3 90.0,24.2 90.4,24.1 90.9,24.0 91.3,23.9 91.7,23.8 92.1,23.7 92.5,23.6 92.9,23.6 93.3,23.5 93.8,23.4 94.2,23.3 94.6,23.3 95.0,23.2 95.4,23.1 95.8,23.1 96.2,23.0 96.7,23.0 97.1,22.9 97.5,22.8 97.9,22.8 98.3,22.7 98.7,22.7 99.2,22.6 99.6,22.6 100.0,22.5 100.4,22.5 100.8,22.4 101.2,22.4 101.6,22.3 102.1,22.3 102.5,22.2 102.9,22.2 103.3,22.1 103.7,22.1 104.1,22.0 104.5,22.0 105.0,21.9 105.4,21.9 105.8,21.9 106.2,21.8 106.6,21.8 107.0,21.7 107.5,21.7 107.9,21.7 108.3,21.6 108.7,21.6 109.1,21.6 109.5,21.5 109.9,21.5 110.4,21.5 110.8,21.4 111.2,21.4 111.6,21.4 112.0,21.3 112.4,21.3 112.8,21.3 113.3,21.2 113.7,21.2 114.1,21.2 114.5,21.1 114.9,21.1 115.3,21.1 115.8,21.0 116.2,21.0 116.6,21.0 117.0,21.0 117.4,20.9 117.8,20.9 118.2,20.9 118.7,20.9 119.1,20.8 119.5,20.8 119.9,20.8 120.3,20.8 120.7,20.7 121.2,20.7 121.6,20.7 122.0,20.7 122.4,20.6 122.8,20.6 123.2,20.6 123.6,20.6 124.1,20.5 124.5,20.5 124.9,20.5 125.3,20.5 125.7,20.5 126.1,20.4 126.5,20.4 127.0,20.4 127.4,20.4 127.8,20.4 128.2,20.3 128.6,20.3 129.0,20.3 129.4,20.3 129.9,20.3 130.3,20.2 130.7,20.2 131.1,20.2 131.5,20.2 131.9,20.2 132.4,20.1 132.8,20.1 133.2,20.1 133.6,20.1 134.0,20.1 134.4,20.0 134.8,20.0 135.3,20.0 135.7,20.0 136.1,20.0 136.5,20.0 136.9,19.9 137.3,19.9 137.8,19.9 138.2,19.9 138.6,19.9 139.0,19.9 139.4,19.8 139.8,19.8 140.2,19.8 140.7,19.8 141.1,19.8 141.5,19.8 141.9,19.8 142.3,19.7 142.7,19.7 143.1,19.7 143.6,19.7 144.0,19.7 144.4,19.7 144.8,19.7 145.2,19.6 145.6,19.6 146.1,19.6 146.5,19.6 146.9,19.6 147.3,19.6 147.7,19.6 148.1,19.5 148.5,19.5 149.0,19.5 149.4,19.5 149.8,19.5 150.2,19.5 150.6,19.5 151.0,19.5 151.4,19.4 151.9,19.4 152.3,19.4 152.7,19.4 153.1,19.4 153.5,19.4 153.9,19.4 154.3,19.4 154.8,19.3 155.2,19.3 155.6,19.3 156.0,19.3 156.4,19.3 156.8,19.3 157.3,19.3 157.7,19.3 158.1,19.3 158.5,19.2 158.9,19.2 159.3,19.2 159.7,19.2 160.2,19.2 160.6,19.2 161.0,19.2 161.4,19.2 161.8,19.2 162.2,19.1 162.7,19.1 163.1,19.1 163.5,19.1 163.9,19.1 164.3,19.1 164.7,19.1 165.1,19.1 165.6,19.1 166.0,19.1 166.4,19.0 166.8,19.0 167.2,19.0 167.6,19.0 168.0,19.0 168.5,19.0 168.9,19.0 169.3,19.0 169.7,19.0 170.1,19.0 170.5,19.0 170.9,18.9 171.4,18.9 171.8,18.9 172.2,18.9 172.6,18.9 173.0,18.9 173.4,18.9 173.9,18.9 174.3,18.9 174.7,18.9 175.1,18.9 175.5,18.9 175.9,18.8 176.3,18.8 176.8,18.8 177.2,18.8 177.6,18.8 178.0,18.8 178.4,18.8 178.8,18.8 179.2,18.8 179.7,18.8 180.1,18.8 180.5,18.8 180.9,18.7 181.3,18.7 181.7,18.7 182.2,18.7 182.6,18.7 183.0,18.7 183.4,18.7 183.8,18.7 184.2,18.7 184.6,18.7 185.1,18.7 185.5,18.7 185.9,18.7 186.3,18.6 186.7,18.6 187.1,18.6 187.6,18.6 188.0,18.6 188.4,18.6 188.8,18.6 189.2,18.6 189.6,18.6 190.0,18.6 190.5,18.6 190.9,18.6 191.3,18.6 191.7,18.6 192.1,18.6 192.5,18.5 192.9,18.5 193.4,18.5 193.8,18.5 194.2,18.5 194.6,18.5 195.0,18.5 195.4,18.5 195.8,18.5 196.3,18.5 196.7,18.5 197.1,18.5 197.5,18.5 197.9,18.5 198.3,18.5 198.8,18.4 199.2,18.4 199.6,18.4 200.0,18.4" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="75.5" y1="10" x2="75.5" y2="128" stroke="#1d4ed8" stroke-dasharray="3 3"/>
+</svg><figcaption>④</figcaption></figure></div></div>
+<div class="ex-ans"><div>アンモニア水（弱塩基）から始まる → スタートは pH 11 くらい（強塩基の pH 13 ではない）</div><div>硫酸は強酸 → できる (NH₄)₂SO₄ は強酸＋弱塩基の塩 → 中和点は<strong>酸性側</strong></div><div>中和点の体積：硫酸は <strong>2価</strong></div>\[1\times0.10\times\frac{10}{1000}=2\times0.10\times\frac{V}{1000}\qquad V=5\ \mathrm{mL}\]</div>
+<div class="ex-ans">答え　<span class="ans">③</span></div>
+</div>
+
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>酢酸を水酸化ナトリウム水溶液で滴定するときの指示薬は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メチルオレンジ</button>
+<button class="q4-c" data-v="b">イ：フェノールフタレイン</button>
+<button class="q4-c" data-v="c">ウ：どちらでもよい</button>
+<button class="q4-c" data-v="d">エ：どちらも使えない</button></div><div class="q4-exp">正解は<strong>イ：フェノールフタレイン</strong>。<br>弱酸＋強塩基 → 中和点は塩基性 → <strong>フェノールフタレイン</strong>。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>アンモニア水を塩酸で滴定するときの指示薬は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メチルオレンジ</button>
+<button class="q4-c" data-v="b">イ：フェノールフタレイン</button>
+<button class="q4-c" data-v="c">ウ：どちらでもよい</button>
+<button class="q4-c" data-v="d">エ：どちらも使えない</button></div><div class="q4-exp">正解は<strong>ア：メチルオレンジ</strong>。<br>強酸＋弱塩基 → 中和点は酸性 → <strong>メチルオレンジ</strong>。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>塩酸を NaOH 水溶液で滴定するときの指示薬は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メチルオレンジだけ</button>
+<button class="q4-c" data-v="b">イ：フェノールフタレインだけ</button>
+<button class="q4-c" data-v="c">ウ：どちらでもよい</button>
+<button class="q4-c" data-v="d">エ：どちらも使えない</button></div><div class="q4-exp">正解は<strong>ウ：どちらでもよい</strong>。<br>強酸＋強塩基は pH が大きく変わる範囲が広いので、<strong>どちらでもよい</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab5_titr_practice.html">🎯 練習問題（16問）へ</a><a href="ab6_jikken_lesson.html" class="sub">➡ 次の単元：滴定の実験と逆滴定</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>
