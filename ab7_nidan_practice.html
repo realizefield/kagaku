@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題 二段滴定（炭酸ナトリウムの中和） | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab7_nidan_lesson.html">📖 レッスンへ戻る</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 7 / 練習問題</div>
+  <h1>練習問題：二段滴定（炭酸ナトリウムの中和）</h1>
+  <p class="sub">レッスンで学んだパターンと目のつけどころを確認します。<br>わからないときは「ヒント」ボタンで途中式を確認できます。</p>
+  <div class="meta"><span class="badge">📝 全22問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 22 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>潮解・風解と二段階中和<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>第一段階 Na₂CO₃＋HCl→NaCl＋NaHCO₃（フェノールフタレイン 赤→無）、第二段階 NaHCO₃＋HCl→NaCl＋H₂O＋CO₂（メチルオレンジ 黄→赤）。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">水和物の結晶が水和水を失ってくずれる現象は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：潮解</button>
+<button class="q4-c" data-v="b">イ：風解</button>
+<button class="q4-c" data-v="c">ウ：昇華</button>
+<button class="q4-c" data-v="d">エ：融解</button></div><div class="q4-exp">正解は<strong>イ：風解</strong>。<br><strong>風解</strong>。例：Na₂CO₃・10H₂O → Na₂CO₃・H₂O</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">NaOH が空気中の CO₂ を吸収する反応式は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH ＋ CO₂ → NaHCO₃</button>
+<button class="q4-c" data-v="b">イ：2NaOH ＋ CO₂ → Na₂CO₃ ＋ H₂O</button>
+<button class="q4-c" data-v="c">ウ：NaOH ＋ CO₂ → Na ＋ H₂CO₃</button>
+<button class="q4-c" data-v="d">エ：2NaOH ＋ CO₂ → Na₂O ＋ H₂CO₃</button></div><div class="q4-exp">正解は<strong>イ：2NaOH ＋ CO₂ → Na₂CO₃ ＋ H₂O</strong>。<br><strong>2NaOH ＋ CO₂ → Na₂CO₃ ＋ H₂O</strong>（CO₂ は酸性酸化物なので塩基と反応）。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">Na₂CO₃ の二段滴定で、第二中和点までに起こる反応は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</button>
+<button class="q4-c" data-v="b">イ：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</button>
+<button class="q4-c" data-v="c">ウ：NaOH ＋ HCl → NaCl ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：Na₂CO₃ ＋ H₂O → 2NaOH ＋ CO₂</button></div><div class="q4-exp">正解は<strong>イ：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong>。<br>第二段階は <strong>NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">第二中和点をメチルオレンジで確認するときの色の変化は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：赤色 → 無色</button>
+<button class="q4-c" data-v="b">イ：黄色 → 赤色</button>
+<button class="q4-c" data-v="c">ウ：青色 → 赤色</button>
+<button class="q4-c" data-v="d">エ：無色 → 赤色</button></div><div class="q4-exp">正解は<strong>イ：黄色 → 赤色</strong>。<br>メチルオレンジは塩基性側が黄色、酸性側が赤色。酸を加えていくので <strong>黄色 → 赤色</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">第一中和点をフェノールフタレインで確認するときの色の変化は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：赤色 → 無色</button>
+<button class="q4-c" data-v="b">イ：無色 → 赤色</button>
+<button class="q4-c" data-v="c">ウ：黄色 → 赤色</button>
+<button class="q4-c" data-v="d">エ：赤色 → 黄色</button></div><div class="q4-exp">正解は<strong>ア：赤色 → 無色</strong>。<br>塩基性（赤）から弱い塩基性の NaHCO₃ になって <strong>赤色 → 無色</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>パターン①：Na₂CO₃ だけ<span class="tag">頻出</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>Na₂CO₃ だけなら a＝b。全部の中和には HCl が Na₂CO₃ の2倍の物質量必要。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">0.20mol/L Na₂CO₃ 水溶液 10.0mL を 0.10mol/L 塩酸で滴定した。第一中和点までの塩酸は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：40mL</button>
+<button class="q4-c" data-v="d">エ：5.0mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>\(0.20\times\dfrac{10.0}{1000}=0.10\times\dfrac{v}{1000}\) → v＝<strong>20mL</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">濃度 x の Na₂CO₃ 水溶液 25mL を 0.10mol/L 塩酸で二段滴定すると、第一中和点が y〔mL〕、第二中和点が通算 30mL だった。y は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">通算 30mL ＝ a ＋ b</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：15mL</button>
+<button class="q4-c" data-v="c">ウ：20mL</button>
+<button class="q4-c" data-v="d">エ：30mL</button></div><div class="q4-exp">正解は<strong>イ：15mL</strong>。<br>a＝b なので 2y＝30 → y＝<strong>15mL</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">上の問題で、Na₂CO₃ の濃度 x は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.030mol/L</button>
+<button class="q4-c" data-v="b">イ：0.060mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.12mol/L</button>
+<button class="q4-c" data-v="d">エ：0.15mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.060mol/L</strong>。<br>\(x\times\dfrac{25}{1000}=0.10\times\dfrac{15}{1000}\) → x＝<strong>0.060mol/L</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">0.100mol/L Na₂CO₃ 水溶液 10.0mL を 0.100mol/L 塩酸で第二段階まで全部中和するのに必要な塩酸は？〈首都大学東京〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：30mL</button>
+<button class="q4-c" data-v="d">エ：5.0mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>\(0.100\times\dfrac{10.0}{1000}\times2=0.100\times\dfrac{x}{1000}\) → x＝<strong>20mL</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>パターン②：NaOH ＋ Na₂CO₃<span class="tag">応用</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>a＞b。Na₂CO₃ の分＝b、NaOH の分＝a－b。「さらに」か「通算」かを確認。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">NaOH と Na₂CO₃ を含む水溶液を 0.10mol/L 塩酸で滴定すると、フェノールフタレインが 20.0mL で変色し、続けてメチルオレンジがさらに 5.0mL で変色した。NaOH の物質量は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">Na₂CO₃ の分は a にも b と同じだけふくまれる</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0×10⁻⁴ mol</button>
+<button class="q4-c" data-v="b">イ：1.5×10⁻³ mol</button>
+<button class="q4-c" data-v="c">ウ：2.0×10⁻³ mol</button>
+<button class="q4-c" data-v="d">エ：2.5×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>イ：1.5×10⁻³ mol</strong>。<br>NaOH の分＝a－b＝20.0－5.0＝15.0mL。\(0.10\times\dfrac{15.0}{1000}=\) <strong>1.5×10⁻³ mol</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">NaOH と Na₂CO₃ の混合液 25.0mL を 0.100mol/L 塩酸で滴定。フェノールフタレインで 13.5mL、メチルオレンジでさらに 11.5mL。Na₂CO₃ の濃度は？〈岡山理科大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：4.60×10⁻² mol/L</button>
+<button class="q4-c" data-v="b">イ：5.40×10⁻² mol/L</button>
+<button class="q4-c" data-v="c">ウ：8.0×10⁻³ mol/L</button>
+<button class="q4-c" data-v="d">エ：1.00×10⁻¹ mol/L</button></div><div class="q4-exp">正解は<strong>ア：4.60×10⁻² mol/L</strong>。<br>Na₂CO₃ の分は b＝11.5mL。\(x\times25.0=0.100\times11.5\) → x＝<strong>4.60×10⁻² mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">上の問題で、NaOH の濃度は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：8.0×10⁻³ mol/L</button>
+<button class="q4-c" data-v="b">イ：4.6×10⁻² mol/L</button>
+<button class="q4-c" data-v="c">ウ：5.4×10⁻² mol/L</button>
+<button class="q4-c" data-v="d">エ：2.0×10⁻³ mol/L</button></div><div class="q4-exp">正解は<strong>ア：8.0×10⁻³ mol/L</strong>。<br>NaOH の分＝13.5－11.5＝2.0mL。\(y\times25.0=0.100\times2.0\) → y＝<strong>8.0×10⁻³ mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">Na₂CO₃ と NaOH の混合物を水に溶かして 1.0L とし、20.0mL を 0.10mol/L 塩酸で滴定。フェノールフタレインで 15.0mL、メチルオレンジでさらに 2.5mL。1.0L 中の Na₂CO₃ は何 g か。（Na₂CO₃＝106）〈中央大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.3g</button>
+<button class="q4-c" data-v="b">イ：2.5g</button>
+<button class="q4-c" data-v="c">ウ：0.27g</button>
+<button class="q4-c" data-v="d">エ：2.7g</button></div><div class="q4-exp">正解は<strong>ア：1.3g</strong>。<br>\(x\times\dfrac{20.0}{1000}=0.10\times\dfrac{2.5}{1000}\) → x＝0.0125mol/L。106×0.0125×1.0＝1.325≒<strong>1.3g</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">上の問題で、1.0L 中の NaOH は何 g か。（NaOH＝40）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.3g</button>
+<button class="q4-c" data-v="b">イ：2.5g</button>
+<button class="q4-c" data-v="c">ウ：3.0g</button>
+<button class="q4-c" data-v="d">エ：0.50g</button></div><div class="q4-exp">正解は<strong>イ：2.5g</strong>。<br>NaOH の分＝15.0－2.5＝12.5mL。\(y=\dfrac{0.10\times12.5}{20.0}=0.0625\) mol/L。40×0.0625×1.0＝<strong>2.5g</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">上の問題で、混合物中の Na₂CO₃ の含有率は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：35%</button>
+<button class="q4-c" data-v="b">イ：53%</button>
+<button class="q4-c" data-v="c">ウ：65%</button>
+<button class="q4-c" data-v="d">エ：25%</button></div><div class="q4-exp">正解は<strong>ア：35%</strong>。<br>\(\dfrac{1.325}{1.325+2.5}\times100=34.6\cdots\fallingdotseq\) <strong>35%</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">16</span><div><div class="q-stem">空気中に放置した NaOH 水溶液 20.0mL を 0.10mol/L 塩酸で滴定。フェノールフタレインで 30.0mL、メチルオレンジで<strong>全体で</strong> 40.0mL。NaOH：Na₂CO₃ の物質量比は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：3：1</button>
+<button class="q4-c" data-v="b">イ：2：1</button>
+<button class="q4-c" data-v="c">ウ：1：1</button>
+<button class="q4-c" data-v="d">エ：3：4</button></div><div class="q4-exp">正解は<strong>イ：2：1</strong>。<br>b＝40.0－30.0＝10.0mL（Na₂CO₃）、NaOH の分＝30.0－10.0＝20.0mL。比は <strong>2：1</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">17</span><div><div class="q-stem">不純物（水と Na₂CO₃）をふくむ NaOH 10.24g を水に溶かして 1L にし、10.0mL を 0.200mol/L 塩酸で滴定。フェノールフタレインで 12.20mL、メチルオレンジで<strong>全滴下量</strong> 12.47mL。Na₂CO₃ は何 g か。（Na₂CO₃＝106）〈奈良県立医大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.29g</button>
+<button class="q4-c" data-v="b">イ：0.57g</button>
+<button class="q4-c" data-v="c">ウ：1.1g</button>
+<button class="q4-c" data-v="d">エ：5.7g</button></div><div class="q4-exp">正解は<strong>イ：0.57g</strong>。<br>b＝12.47－12.20＝0.27mL。\(x\times10.0=0.200\times0.27\) → x＝5.40×10⁻³ mol/L。106×5.40×10⁻³×1＝0.572≒<strong>0.57g</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">18</span><div><div class="q-stem">上の問題で、ふくまれていた水は何 g か。（NaOH＝40）</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">NaOH の質量を先に出し、全体から引く</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.12g</button>
+<button class="q4-c" data-v="b">イ：0.15g</button>
+<button class="q4-c" data-v="c">ウ：0.57g</button>
+<button class="q4-c" data-v="d">エ：9.54g</button></div><div class="q4-exp">正解は<strong>ア：0.12g</strong>。<br>NaOH の分＝12.20－0.27＝11.93mL。\(y=\dfrac{0.200\times11.93}{10.0}=0.2386\) mol/L → 40×0.2386＝9.54g。<br>水＝10.24－0.572－9.54＝<strong>0.12g</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">19</span><div><div class="q-stem">Na₂CO₃ を不純物としてふくむ NaOH 10.0g を水に溶かして 1000mL にし、10.0mL を 0.100mol/L 塩酸で滴定。フェノールフタレインで 21.70mL、メチルオレンジでさらに 2.00mL。10.0g 中の Na₂CO₃ は何 g か。（Na₂CO₃＝106.0）</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">1000mL のうち 10.0mL だけ滴定 → 100倍にもどす</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.06g</button>
+<button class="q4-c" data-v="b">イ：2.12g</button>
+<button class="q4-c" data-v="c">ウ：4.24g</button>
+<button class="q4-c" data-v="d">エ：0.212g</button></div><div class="q4-exp">正解は<strong>イ：2.12g</strong>。<br>Na₂CO₃ の分は b＝2.00mL → 10.0mL 中 \(0.100\times\dfrac{2.00}{1000}=2.00\times10^{-4}\) mol。1000mL では 100倍 → 0.0200mol × 106.0＝<strong>2.12g</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">20</span><div><div class="q-stem">上の問題で、NaOH の純度は？（NaOH＝40.0）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：78.8%</button>
+<button class="q4-c" data-v="b">イ：88.0%</button>
+<button class="q4-c" data-v="c">ウ：21.2%</button>
+<button class="q4-c" data-v="d">エ：97.0%</button></div><div class="q4-exp">正解は<strong>ア：78.8%</strong>。<br>NaOH の分＝21.70－2.00＝19.70mL → 10.0mL 中 \(1.97\times10^{-3}\) mol、全体で 0.197mol × 40.0＝7.88g。\(\dfrac{7.88}{10.0}\times100=\) <strong>78.8%</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">4</span>パターン③：Na₂CO₃ ＋ NaHCO₃<span class="tag">応用</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>a＜b。Na₂CO₃ の分＝a、もとの NaHCO₃ の分＝b－a。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">21</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合水溶液 20mL を 0.10mol/L 塩酸で滴定。第1中和点まで 10mL、第2中和点まで通算 40mL。NaHCO₃ の濃度は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.050mol/L</button>
+<button class="q4-c" data-v="b">イ：0.10mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.15mol/L</button>
+<button class="q4-c" data-v="d">エ：0.20mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.10mol/L</strong>。<br>b＝40－10＝30mL、NaHCO₃ の分＝b－a＝20mL。\(y\times20=0.10\times20\) → y＝<strong>0.10mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">22</span><div><div class="q-stem">Na₂CO₃ と NaHCO₃ の混合物の溶液 A 4.00g を 0.100mol/L 塩酸で滴定。フェノールフタレインで 12.0mL、メチルオレンジでさらに 18.0mL。溶液 A 中の NaHCO₃ の質量パーセント濃度は？（NaHCO₃＝84）〈横浜国立大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.26%</button>
+<button class="q4-c" data-v="b">イ：2.52%</button>
+<button class="q4-c" data-v="c">ウ：3.18%</button>
+<button class="q4-c" data-v="d">エ：12.6%</button></div><div class="q4-exp">正解は<strong>ア：1.26%</strong>。<br>NaHCO₃ の分＝18.0－12.0＝6.0mL → \(0.100\times\dfrac{6.0}{1000}=6.00\times10^{-4}\) mol。<br>\(\dfrac{6.00\times10^{-4}\times84}{4.00}\times100=\) <strong>1.26%</strong>。</div></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links">
+    <a href="ab7_nidan_lesson.html" class="sub">📖 レッスンに戻る</a>
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  </div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=document.querySelectorAll('.q4-c.correct').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct} / ${TOTAL} 正解`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

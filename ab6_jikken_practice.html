@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題 中和滴定の実験と計算・逆滴定 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab6_jikken_lesson.html">📖 レッスンへ戻る</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 6 / 練習問題</div>
+  <h1>練習問題：中和滴定の実験と計算・逆滴定</h1>
+  <p class="sub">レッスンで学んだパターンと目のつけどころを確認します。<br>わからないときは「ヒント」ボタンで途中式を確認できます。</p>
+  <div class="meta"><span class="badge">📝 全18問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 18 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>中和滴定の実験<span class="tag">頻出</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>標準溶液（シュウ酸）→ NaOH の濃度 → 未知の酸の濃度。シュウ酸は2価、二水和物は 126。</div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">シュウ酸標準溶液をつくるとき、容量 100mL の（　）に入れて標線まで蒸留水を加える。（　）は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：ビュレット</button>
+<button class="q4-c" data-v="b">イ：メスフラスコ</button>
+<button class="q4-c" data-v="c">ウ：ホールピペット</button>
+<button class="q4-c" data-v="d">エ：コニカルビーカー</button></div><div class="q4-exp">正解は<strong>イ：メスフラスコ</strong>。<br>一定体積の溶液をつくるのは<strong>メスフラスコ</strong>。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">NaOH 水溶液を入れるビュレットの使い方として正しいものは？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：水にぬれていてもよい</button>
+<button class="q4-c" data-v="b">イ：加熱乾燥したものがよい</button>
+<button class="q4-c" data-v="c">ウ：NaOH 水溶液で2、3回洗ったものを用いる</button>
+<button class="q4-c" data-v="d">エ：シュウ酸標準溶液で洗ったものを用いる</button></div><div class="q4-exp">正解は<strong>ウ：NaOH 水溶液で2、3回洗ったものを用いる</strong>。<br>ビュレットは上から落とす器具 → 中に入れる <strong>NaOH 水溶液で共洗い</strong>します。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">シュウ酸を NaOH で滴定するとき、フェノールフタレインを使う理由は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：やや酸性側で変色する</button>
+<button class="q4-c" data-v="b">イ：やや塩基性側で変色する</button>
+<button class="q4-c" data-v="c">ウ：ちょうど中性で変色する</button>
+<button class="q4-c" data-v="d">エ：酸性でも塩基性でも色がつく</button></div><div class="q4-exp">正解は<strong>イ：やや塩基性側で変色する</strong>。<br>弱酸＋強塩基 → 中和点は塩基性。フェノールフタレインは<strong>やや塩基性側</strong>（pH 8.0〜9.8）で変色します。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">シュウ酸の結晶（H₂C₂O₄・2H₂O＝126）0.630g を水に溶かして 100mL にした。濃度は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.00500mol/L</button>
+<button class="q4-c" data-v="b">イ：0.0500mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.500mol/L</button>
+<button class="q4-c" data-v="d">エ：0.0630mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.0500mol/L</strong>。<br>\(\dfrac{0.630}{126}=5.00\times10^{-3}\) mol、\(\dfrac{5.00\times10^{-3}}{0.100}=\) <strong>0.0500mol/L</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">0.0500mol/L シュウ酸 20.0mL の中和に NaOH 水溶液が平均 18.6mL 必要だった。NaOH の濃度は？（有効数字3桁）</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">シュウ酸は2価</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.0538mol/L</button>
+<button class="q4-c" data-v="b">イ：0.108mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.215mol/L</button>
+<button class="q4-c" data-v="d">エ：0.0930mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.108mol/L</strong>。<br>\(2\times0.0500\times20.0=1\times x\times18.6\) → x＝0.1075…≒<strong>0.108mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">0.108mol/L の NaOH で酢酸 10.0mL を滴定したら 6.5mL を要した。酢酸の濃度は？（有効数字2桁）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.070mol/L</button>
+<button class="q4-c" data-v="b">イ：0.17mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.035mol/L</button>
+<button class="q4-c" data-v="d">エ：0.0070mol/L</button></div><div class="q4-exp">正解は<strong>ア：0.070mol/L</strong>。<br>\(1\times y\times10.0=1\times0.108\times6.5\) → y＝0.0702≒<strong>0.070mol/L</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>食酢の濃度<span class="tag">頻出</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>うすめたら、もとの濃度は「うすめた倍数」をかけてもどす。質量パーセント濃度は溶液 1L で考える。</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">0.050mol/L のシュウ酸標準溶液を 500mL つくるには、シュウ酸二水和物（126）が何 g 必要か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：3.2g</button>
+<button class="q4-c" data-v="b">イ：6.3g</button>
+<button class="q4-c" data-v="c">ウ：2.3g</button>
+<button class="q4-c" data-v="d">エ：0.32g</button></div><div class="q4-exp">正解は<strong>ア：3.2g</strong>。<br>\(0.050\times\dfrac{500}{1000}\times126=3.15\fallingdotseq\) <strong>3.2g</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">0.050mol/L シュウ酸 10.0mL に NaOH 水溶液を 12.5mL 加えたところで中和した。NaOH の濃度は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.040mol/L</button>
+<button class="q4-c" data-v="b">イ：0.080mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.16mol/L</button>
+<button class="q4-c" data-v="d">エ：0.020mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.080mol/L</strong>。<br>\(2\times0.050\times10.0=1\times x\times12.5\) → x＝<strong>0.080mol/L</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">食酢を 10倍にうすめた液 10.0mL を 0.080mol/L NaOH で滴定すると 7.5mL 要した。もとの食酢の酢酸の濃度は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">うすめた倍数をかけてもどす</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.060mol/L</button>
+<button class="q4-c" data-v="b">イ：0.60mol/L</button>
+<button class="q4-c" data-v="c">ウ：6.0mol/L</button>
+<button class="q4-c" data-v="d">エ：0.0060mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.60mol/L</strong>。<br>うすめた液は \(\dfrac{0.080\times7.5}{10.0}=0.060\) mol/L。10倍にもどして <strong>0.60mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">0.60mol/L の食酢（密度 1.02g/cm³）の質量パーセント濃度は？（CH₃COOH＝60）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：3.5%</button>
+<button class="q4-c" data-v="b">イ：6.0%</button>
+<button class="q4-c" data-v="c">ウ：0.60%</button>
+<button class="q4-c" data-v="d">エ：36%</button></div><div class="q4-exp">正解は<strong>ア：3.5%</strong>。<br>食酢 1L で考える。酢酸 0.60×60＝36g、食酢 1.02×1000＝1020g。\(\dfrac{36}{1020}\times100\fallingdotseq\) <strong>3.5%</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>逆滴定<span class="tag">応用</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>（全部の酸）＝（気体の分）＋（滴定した分）。一部だけ滴定したら、全体にもどす。</div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">0.30mol/L の硫酸 40mL にアンモニアを吸収させ、残った硫酸を 0.20mol/L NaOH 水溶液で滴定したら 20mL を要した。吸収したアンモニアは？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">硫酸は2価。H⁺ 全部 ＝ NH₃ ＋ NaOH</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.0080mol</button>
+<button class="q4-c" data-v="b">イ：0.012mol</button>
+<button class="q4-c" data-v="c">ウ：0.020mol</button>
+<button class="q4-c" data-v="d">エ：0.024mol</button></div><div class="q4-exp">正解は<strong>ウ：0.020mol</strong>。<br>\(2\times0.30\times\dfrac{40}{1000}=x+0.20\times\dfrac{20}{1000}\) → 0.024＝x＋0.0040 → x＝<strong>0.020mol</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">アンモニア水 100mL に 0.50mol/L 硫酸 100mL を加え、過剰の硫酸を 1.0mol/L NaOH で中和すると 50mL 必要だった。アンモニア水の濃度は？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.25mol/L</button>
+<button class="q4-c" data-v="b">イ：0.50mol/L</button>
+<button class="q4-c" data-v="c">ウ：1.0mol/L</button>
+<button class="q4-c" data-v="d">エ：0.75mol/L</button></div><div class="q4-exp">正解は<strong>イ：0.50mol/L</strong>。<br>\(2\times0.50\times100=x\times100+1.0\times50\) → 100＝100x＋50 → x＝<strong>0.50mol/L</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">ある Ba(OH)₂ 水溶液 25.0mL を中和するのに 0.20mol/L 塩酸 23.8mL を要した。Ba(OH)₂ の濃度は？（有効数字2桁）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：9.5×10⁻² mol/L</button>
+<button class="q4-c" data-v="b">イ：1.9×10⁻¹ mol/L</button>
+<button class="q4-c" data-v="c">ウ：4.8×10⁻² mol/L</button>
+<button class="q4-c" data-v="d">エ：2.4×10⁻¹ mol/L</button></div><div class="q4-exp">正解は<strong>ア：9.5×10⁻² mol/L</strong>。<br>\(1\times0.20\times23.8=2\times x\times25.0\) → x＝0.0952≒<strong>9.5×10⁻² mol/L</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">上の Ba(OH)₂ 水溶液 50.0mL に呼気 1.0L を吹きこんで CO₂ を吸収させた。上澄み 25.0mL の中和に 0.20mol/L 塩酸 15.7mL を要した。呼気 1.0L 中の CO₂ は標準状態で何 mL か。〈医科歯科大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：18mL</button>
+<button class="q4-c" data-v="b">イ：36mL</button>
+<button class="q4-c" data-v="c">ウ：3.6mL</button>
+<button class="q4-c" data-v="d">エ：72mL</button></div><div class="q4-exp">正解は<strong>イ：36mL</strong>。<br>残った Ba(OH)₂ を \(9.52\times10^{-2}\times\dfrac{50}{1000}-y\) とすると、半分（25.0/50.0）を滴定したので<br>\(2\times\left(4.76\times10^{-3}-y\right)\times\dfrac{25.0}{50.0}=0.20\times\dfrac{15.7}{1000}\) → \(y=1.62\times10^{-3}\) mol。<br>22400×1.62×10⁻³＝36.3≒<strong>3.6×10 mL</strong>。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">食品 21.0mg から出たアンモニアを 0.0250mol/L 希硫酸 15.0mL に吸収させ、0.0500mol/L NaOH で滴定すると 12.0mL 要した。アンモニアは何 mg か。（NH₃＝17）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：255mg</button>
+<button class="q4-c" data-v="b">イ：25.5mg</button>
+<button class="q4-c" data-v="c">ウ：2.55mg</button>
+<button class="q4-c" data-v="d">エ：0.255mg</button></div><div class="q4-exp">正解は<strong>ウ：2.55mg</strong>。<br>\(2\times0.0250\times\dfrac{15.0}{1000}=x+0.0500\times\dfrac{12.0}{1000}\) → \(x=1.50\times10^{-4}\) mol。17×1.50×10⁻⁴＝2.55×10⁻³ g＝<strong>2.55mg</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">16</span><div><div class="q-stem">上の問題で、食品 21.0mg 中の窒素は何%か。（N＝14）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0%</button>
+<button class="q4-c" data-v="b">イ：10.0%</button>
+<button class="q4-c" data-v="c">ウ：12.1%</button>
+<button class="q4-c" data-v="d">エ：2.55%</button></div><div class="q4-exp">正解は<strong>イ：10.0%</strong>。<br>N も 1.50×10⁻⁴ mol。\(\dfrac{1.50\times10^{-4}\times14}{21.0\times10^{-3}}\times100=\) <strong>10.0%</strong>。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">17</span><div><div class="q-stem">5.0×10⁻³ mol/L Ba(OH)₂ 水溶液 100mL に空気 10L を通じて CO₂ を吸収させた。上澄み 10mL の中和に 1.0×10⁻² mol/L 塩酸 7.4mL を要した。CO₂ は標準状態で何 mL か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1.5mL</button>
+<button class="q4-c" data-v="b">イ：2.9mL</button>
+<button class="q4-c" data-v="c">ウ：5.8mL</button>
+<button class="q4-c" data-v="d">エ：0.29mL</button></div><div class="q4-exp">正解は<strong>イ：2.9mL</strong>。<br>\(2\times\left(5.0\times10^{-3}\times\dfrac{100}{1000}-x\right)\times\dfrac{10}{100}=1.0\times10^{-2}\times\dfrac{7.4}{1000}\) → \(x=1.3\times10^{-4}\) mol。22400×1.3×10⁻⁴≒<strong>2.9mL</strong>。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">18</span><div><div class="q-stem">SO₂ を含む混合気体 10L（標準状態）を過酸化水素水に通じて SO₂ を全部 H₂SO₄ にした（SO₂＋H₂O₂→H₂SO₄）。純水で 200mL にし、20.0mL を 1.00×10⁻² mol/L NaOH で滴定すると 16.0mL 要した。SO₂ の体積百分率は？〈畿央大〉</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：0.18%</button>
+<button class="q4-c" data-v="b">イ：0.36%</button>
+<button class="q4-c" data-v="c">ウ：1.8%</button>
+<button class="q4-c" data-v="d">エ：3.6%</button></div><div class="q4-exp">正解は<strong>ア：0.18%</strong>。<br>SO₂ と H₂SO₄ は同じ mol（x）。\(2\times x\times\dfrac{20}{200}=1.00\times10^{-2}\times\dfrac{16.0}{1000}\) → \(x=8.00\times10^{-4}\) mol。<br>22.4×8.00×10⁻⁴＝1.79×10⁻² L → \(\dfrac{1.79\times10^{-2}}{10}\times100\fallingdotseq\) <strong>0.18%</strong>。</div></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links">
+    <a href="ab6_jikken_lesson.html" class="sub">📖 レッスンに戻る</a>
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  </div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=document.querySelectorAll('.q4-c.correct').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct} / ${TOTAL} 正解`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

@@ -37,6 +37,7 @@ body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meir
 .unit-hd.ch-oxred{background:linear-gradient(90deg,#0f766e,#14b8a6)}
 .unit-hd.ch-oxred2{background:linear-gradient(90deg,#6d28d9,#7c3aed)}
 .unit-hd.ch-oxred-old{background:linear-gradient(90deg,#78716c,#a8a29e)}
+.unit-hd.ch-acid{background:linear-gradient(90deg,#be123c,#f43f5e)}
 .unit-hd.ch-hatten{background:linear-gradient(90deg,#7c3aed,#a855f7)}
 .unit-num{background:rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
 .unit-title{font-size:1rem;font-weight:800;flex:1}
@@ -109,13 +110,13 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
 <canvas id="cnf"></canvas>
 <div class="top-header">
   <h1>🌱 GAMBA 化学 単元表</h1>
-  <p>高校化学基礎 — 物質の構成・原子の構造・酸化還元 ほか</p>
+  <p>高校化学基礎 — 物質の構成・原子の構造・酸化還元・酸と塩基 ほか</p>
   <div class="school-tag">江原予備校</div>
   <div class="summary-bar">
     <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
     <div class="sum-item"><span class="sum-dot sum-dot-b"></span>B 良好 <span class="sum-count" id="cnt-b">0</span></div>
     <div class="sum-item"><span class="sum-dot sum-dot-c"></span>C 要復習 <span class="sum-count" id="cnt-c">0</span></div>
-    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">22</span></div>
+    <div class="sum-item"><span class="sum-dot sum-dot-n"></span>未学習 <span class="sum-count" id="cnt-n">29</span></div>
   </div>
 </div>
 <div class="tab-nav">
@@ -136,7 +137,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
   <div class="progress-wrap">
     <div class="progress-lbl">📊 全体の習熟度</div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
-    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 22</span> 単元</div>
+    <div class="progress-pct" id="progPct">0%　A評価 <span id="progNote">0 / 29</span> 単元</div>
   </div>
 
   <!-- 章1:物質の構成 -->
@@ -567,6 +568,19 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
     </div>
   </div>
 
+  <!-- 章:酸と塩基・中和 -->
+  <div class="unit">
+    <div class="unit-hd ch-acid"><span class="unit-num">第5章</span><span class="unit-title">酸と塩基・中和</span><span class="unit-badge">基礎〜応用</span></div>
+    <div class="unit-body">
+      <div class="group-label">🍋 酸と塩基・pH</div>
+      <div class="sec-grid" id="grid-acid-1"></div>
+      <div class="group-label">🧂 中和と塩・中和の計算</div>
+      <div class="sec-grid" id="grid-acid-2"></div>
+      <div class="group-label">🧪 中和滴定</div>
+      <div class="sec-grid" id="grid-acid-3"></div>
+    </div>
+  </div>
+
   <!-- 章5:発展学習 -->
   <div class="unit">
     <div class="unit-hd ch-hatten"><span class="unit-num">発展</span><span class="unit-title">もっと深く理解したい人へ</span><span class="unit-badge">発展</span></div>
@@ -689,6 +703,22 @@ const UNITS=[
   {id:'ox14',num:'⑭',title:'旧:半反応式マスター(旧版)',sub:['フラッシュカード+クイズ','半反応式ステッパー(12種)','二面性マスター・語群穴埋め'],group:'oxred-old-2',chapter:'第4章 酸化還元応用',
     btns:[{label:'⚗️ 半反応式',href:'chem_oxred_halfreaction.html',cls:'sc-btn-half'}]},
 
+  // === 第5章 酸と塩基・中和 ===
+  {id:'ab01',num:'①',title:'酸と塩基の定義・価数と電離度',sub:['アレニウス・ブレンステッドの定義', 'H が減ったら酸・増えたら塩基', '強酸・弱酸と酸化物'],group:'acid-1',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab1_def_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab1_def_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab02',num:'②',title:'水のイオン積と pH の計算',sub:['[H⁺]・[OH⁻] と Kw', 'pH 計算の4パターン', 'pOH を使う別解・希釈'],group:'acid-1',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab2_ph_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab2_ph_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab03',num:'③',title:'中和反応と塩・塩の水溶液の性質',sub:['中和反応式のつくり方', '酸性塩・正塩・塩基性塩', '液性は「強いほうが勝つ」・弱酸の遊離'],group:'acid-2',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab3_salt_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab3_salt_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab04',num:'④',title:'中和の量的関係（中和の計算）',sub:['H⁺ の mol ＝ OH⁻ の mol', '溶液・固体・気体・一部をとる', '弱酸も全部中和する'],group:'acid-2',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab4_calc_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab4_calc_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab05',num:'⑤',title:'中和滴定の器具と滴定曲線・指示薬',sub:['器具の名前と共洗い', 'フェノールフタレイン・メチルオレンジ', '滴定曲線から指示薬を選ぶ'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab5_titr_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab5_titr_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab06',num:'⑥',title:'中和滴定の実験と計算・逆滴定',sub:['シュウ酸標準溶液→NaOH→酢酸', '食酢の濃度', '逆滴定（NH₃・CO₂・窒素の定量）'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab6_jikken_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab6_jikken_practice.html',cls:'sc-btn-drill'}]},
+  {id:'ab07',num:'⑦',title:'二段滴定（炭酸ナトリウムの中和）',sub:['潮解と風解', 'Na₂CO₃ の二段階中和', 'NaOH・NaHCO₃ との混合物の3パターン'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+    btns:[{label:'📖 レッスン',href:'ab7_nidan_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab7_nidan_practice.html',cls:'sc-btn-drill'}]},
+
   // === 発展学習 ===
   {id:'ht01',num:'🌱',title:'周期表の傾向を「なぜ?」から理解する',sub:['原子半径・イオン化エネルギー','電子親和力・電気陰性度','有効核電荷 Z_eff で全部説明'],group:'hatten',chapter:'発展',
     btns:[{label:'🌱 発展を読む',href:'chem_periodic_advanced.html',cls:'sc-btn-hatten'}]},
@@ -717,6 +747,8 @@ function setGrade(id,g){
 // カード生成
 // ============================================================
 function buildCards(){
+  // 保存されたページに残っている古いカードを消してから作り直す（カードの重複を防ぐ）
+  document.querySelectorAll('.sec-grid').forEach(g=>{g.innerHTML='';});
   UNITS.forEach(u=>{
     const grid=document.getElementById('grid-'+u.group);
     if(!grid){console.warn('grid not found:',u.group);return;}

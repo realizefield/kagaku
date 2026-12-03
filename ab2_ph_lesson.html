@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水のイオン積と pH の計算 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab2_ph_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 2</div>
+  <h1>水のイオン積と pH の計算</h1>
+  <p class="sub">pH は「水素イオンの濃さ」を 0〜14 の数で表したものです。計算は <strong>4つのパターン</strong> に分けると迷いません。途中式をひとつずつ確かめながら進みましょう。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit">
+<div class="unit-title"><span class="num">0</span>水のイオン積 Kw</div>
+<div class="read-box"><p>純粋な水も、ほんのわずかだけ電離しています。</p><p>\[\mathrm{H_2O \rightleftarrows H^+ + OH^-}\]</p><p>水溶液の中の <strong>[H⁺] と [OH⁻] をかけた値は、温度が同じならいつも一定</strong>です。これを <strong>水のイオン積 Kw</strong> といいます。</p></div>
+<div class="rule-box"><div class="rule-box-title">【重要】水のイオン積（25℃）</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\(K_\mathrm{w}=[\mathrm{H^+}][\mathrm{OH^-}]=1.0\times10^{-14}\ (\mathrm{mol/L})^2\)</strong><br>酸性・中性・塩基性のどの水溶液でも、温度が変わらなければ一定。</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>中性：[H⁺]＝[OH⁻]＝1.0×10⁻⁷ mol/L</strong></div></div>
+<div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>酸性：[H⁺] ＞ 1.0×10⁻⁷ ＞ [OH⁻]　　塩基性：[H⁺] ＜ 1.0×10⁻⁷ ＜ [OH⁻]</strong></div></div>
+</div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>[H⁺] と [OH⁻] は<strong>シーソー</strong>のようなものです。かけ算の答えがいつも 10⁻¹⁴ なので、片方が10倍に上がると、もう片方は 1/10 に下がります。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>25℃で [H⁺]＝1.0×10⁻³ mol/L のとき、[OH⁻] は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10⁻³</button>
+<button class="q4-c" data-v="b">イ：1.0×10⁻⁷</button>
+<button class="q4-c" data-v="c">ウ：1.0×10⁻¹¹</button>
+<button class="q4-c" data-v="d">エ：1.0×10⁻¹⁴</button></div><div class="q4-exp">正解は<strong>ウ：1.0×10⁻¹¹</strong>。<br>\([\mathrm{OH^-}]=\dfrac{1.0\times10^{-14}}{1.0\times10^{-3}}=1.0\times10^{-11}\) mol/L</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>水のイオン積についての説明で正しいものは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性の水溶液では大きくなる</button>
+<button class="q4-c" data-v="b">イ：温度が変わらなければ一定</button>
+<button class="q4-c" data-v="c">ウ：いつも 1.0×10⁻⁷</button>
+<button class="q4-c" data-v="d">エ：塩基性では 0 になる</button></div><div class="q4-exp">正解は<strong>イ：温度が変わらなければ一定</strong>。<br>Kw は<strong>温度だけで決まる</strong>値です。酸性でも塩基性でも同じ温度なら一定です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>pH（水素イオン指数）</div>
+<div class="read-box"><p>[H⁺] は 10⁻³ や 10⁻¹¹ のように小さな数になるので、<strong>指数の数字</strong>だけを取り出して表します。これが pH です。</p></div>
+<div class="rule-box"><div class="rule-box-title">【重要】pH の定義</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\([\mathrm{H^+}]=10^{-n}\ \mathrm{mol/L}\ のとき\ \ \mathrm{pH}=n\)</strong><br>\(\mathrm{pH}=-\log_{10}[\mathrm{H^+}]\)</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>pH ＜ 7 → 酸性、pH ＝ 7 → 中性、pH ＞ 7 → 塩基性</strong><br>【暗記法】pH（ペーハー）さん（酸）は 7 より小さい</div></div>
+</div></div>
+<figure class="fig"><svg viewBox="0 0 560 96" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<rect width="560" height="96" fill="#fff"/>
+<rect x="20.0" y="30" width="34.7" height="26" fill="#dc2626"/>
+<text x="37.3" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">0</text>
+<rect x="54.7" y="30" width="34.7" height="26" fill="#e8492a"/>
+<text x="72.0" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+<rect x="89.3" y="30" width="34.7" height="26" fill="#f0702a"/>
+<text x="106.7" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+<rect x="124.0" y="30" width="34.7" height="26" fill="#f59e0b"/>
+<text x="141.3" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<rect x="158.7" y="30" width="34.7" height="26" fill="#eab308"/>
+<text x="176.0" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">4</text>
+<rect x="193.3" y="30" width="34.7" height="26" fill="#a3b818"/>
+<text x="210.7" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">5</text>
+<rect x="228.0" y="30" width="34.7" height="26" fill="#65a30d"/>
+<text x="245.3" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">6</text>
+<rect x="262.7" y="30" width="34.7" height="26" fill="#16a34a"/>
+<text x="280.0" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">7</text>
+<rect x="297.3" y="30" width="34.7" height="26" fill="#0d9488"/>
+<text x="314.7" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">8</text>
+<rect x="332.0" y="30" width="34.7" height="26" fill="#0891b2"/>
+<text x="349.3" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">9</text>
+<rect x="366.7" y="30" width="34.7" height="26" fill="#0284c7"/>
+<text x="384.0" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">10</text>
+<rect x="401.3" y="30" width="34.7" height="26" fill="#2563eb"/>
+<text x="418.7" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">11</text>
+<rect x="436.0" y="30" width="34.7" height="26" fill="#4f46e5"/>
+<text x="453.3" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">12</text>
+<rect x="470.7" y="30" width="34.7" height="26" fill="#6d28d9"/>
+<text x="488.0" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">13</text>
+<rect x="505.3" y="30" width="34.7" height="26" fill="#7c3aed"/>
+<text x="522.7" y="48" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">14</text>
+<text x="20" y="20" font-size="13" fill="#dc2626" font-weight="700">← 酸性が強い</text>
+<text x="280.0" y="20" font-size="13" fill="#16a34a" font-weight="700" text-anchor="middle">中性 7</text>
+<text x="540" y="20" font-size="13" fill="#6d28d9" font-weight="700" text-anchor="end">塩基性が強い →</text>
+<text x="20" y="76" font-size="11" fill="#475569">[H⁺]＝10⁰＝1</text>
+<text x="280.0" y="76" font-size="11" fill="#475569" text-anchor="middle">[H⁺]＝10⁻⁷</text>
+<text x="540" y="76" font-size="11" fill="#475569" text-anchor="end">[H⁺]＝10⁻¹⁴</text>
+<text x="280.0" y="92" font-size="11" fill="#64748b" text-anchor="middle">pH が 1 小さくなると [H⁺] は 10 倍</text>
+</svg><figcaption>pH のものさし（25℃）</figcaption></figure>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>pH は「<strong>小数点の後ろにゼロがいくつ並ぶか</strong>」を数えているようなものです。<br>[H⁺]＝0.001＝10⁻³ なら pH 3。pH が 1 小さくなると、H⁺ は <strong>10倍</strong> 濃くなります。</div>
+<div class="ex-box"><div class="ex-title">【例題】pH2 の水溶液の [H⁺] は、pH5 の水溶液の [H⁺] の何倍か。</div><div class="ex-q"></div>
+<div class="ex-ans"><div>pH2 → [H⁺]＝10⁻² mol/L、pH5 → [H⁺]＝10⁻⁵ mol/L</div>\[\frac{10^{-2}}{10^{-5}}=10^{-2-(-5)}=10^{3}\]</div>
+<div class="ex-ans">答え　<span class="ans">10³ 倍（1000倍）</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pH の差を見ると 5－2＝3。pH が 1 ちがうと 10 倍なので、3 ちがうと 10×10×10＝<strong>10³ 倍</strong>。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>[H⁺]＝1.0×10⁻⁴ mol/L の水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4</button>
+<button class="q4-c" data-v="b">イ：10</button>
+<button class="q4-c" data-v="c">ウ：－4</button>
+<button class="q4-c" data-v="d">エ：0.4</button></div><div class="q4-exp">正解は<strong>ア：4</strong>。<br>[H⁺]＝10⁻⁴ → pH＝<strong>4</strong>（指数の数字）。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>pH1 の水溶液の [H⁺] は、pH6 の水溶液の何倍か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5倍</button>
+<button class="q4-c" data-v="b">イ：10⁵倍</button>
+<button class="q4-c" data-v="c">ウ：10⁶倍</button>
+<button class="q4-c" data-v="d">エ：1/10⁵倍</button></div><div class="q4-exp">正解は<strong>イ：10⁵倍</strong>。<br>\(\dfrac{10^{-1}}{10^{-6}}=10^{5}\) 倍。pH の差 5 → 10⁵ 倍。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>pH の計算は4つのパターン</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>問題を見たら、まず次の3つをチェックします。<br>① <strong>酸か塩基か</strong>（塩基なら [OH⁻] から考える）<br>② <strong>価数</strong>（H₂SO₄、Ca(OH)₂、Ba(OH)₂ は2価）<br>③ <strong>電離度</strong>（強酸・強塩基は α＝1、弱酸・弱塩基は α が問題文にある）</div>
+<div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>こんなとき</th><th>解き方</th></tr>
+<tr><td>① [H⁺] がわかる</td><td>[H⁺]＝10⁻ⁿ が問題にある</td><td>pH＝n</td></tr>
+<tr><td>② 酸の濃度がわかる</td><td>塩酸・硫酸・酢酸などの濃度 c</td><td>\([\mathrm{H^+}]=\text{価数}\times c\times\alpha\) → pH</td></tr>
+<tr><td>③ 塩基の濃度がわかる</td><td>NaOH・Ba(OH)₂・NH₃ など</td><td>\([\mathrm{OH^-}]=\text{価数}\times c\times\alpha\) → \([\mathrm{H^+}]=\dfrac{K_\mathrm{w}}{[\mathrm{OH^-}]}\) → pH</td></tr>
+<tr><td>④ うすめる</td><td>水を加えて ○倍にうすめる</td><td>H⁺ の物質量は変わらない。濃度が 1/○ に</td></tr>
+</table></div>
+<div class="rule-box"><div class="rule-box-title">【重要】[H⁺] と [OH⁻] の求め方</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\([\mathrm{H^+}]=\text{価数}\times c\times\alpha\)</strong><br>酸の濃度 c〔mol/L〕、電離度 α（強酸は 1）</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>\([\mathrm{OH^-}]=\text{価数}\times c\times\alpha\)</strong><br>塩基の濃度 c〔mol/L〕、電離度 α（強塩基は 1）</div></div>
+</div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>0.010 mol/L の水酸化ナトリウム水溶液の pH を求めるとき、最初に求めるものは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：[H⁺]</button>
+<button class="q4-c" data-v="b">イ：[OH⁻]</button>
+<button class="q4-c" data-v="c">ウ：Kw</button>
+<button class="q4-c" data-v="d">エ：pH</button></div><div class="q4-exp">正解は<strong>イ：[OH⁻]</strong>。<br>塩基なので、まず<strong>[OH⁻]</strong> を求めてから [H⁺] に直します（パターン③）。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>パターン②：酸の pH</div>
+<div class="ex-box"><div class="ex-title">【例題1】0.0050 mol/L の硫酸 H₂SO₄ 水溶液の pH を求めよ。（強酸、α＝1）</div><div class="ex-q"></div>
+<div class="ex-ans"><div>硫酸は <strong>2価</strong> の強酸。H₂SO₄ → 2H⁺ ＋ SO₄²⁻</div>\[[\mathrm{H^+}]=2\times0.0050\times1=0.010=1.0\times10^{-2}\ \mathrm{mol/L}\]<div>[H⁺]＝10⁻² なので</div>\[\mathrm{pH}=-\log_{10}10^{-2}=2\]</div>
+<div class="ex-ans">答え　<span class="ans">pH＝2</span></div>
+</div>
+
+<div class="ex-box"><div class="ex-title">【例題2】0.10 mol/L の酢酸水溶液の電離度を 0.010 とする。pH を求めよ。</div><div class="ex-q"></div>
+<div class="ex-ans"><div>酢酸は1価の弱酸。α＝0.010 をかける</div>\[[\mathrm{H^+}]=1\times0.10\times0.010=1.0\times10^{-3}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=3\]</div>
+<div class="ex-ans">答え　<span class="ans">pH＝3</span></div>
+</div>
+
+<div class="ex-box"><div class="ex-title">【例題3】0.060 mol/L の酢酸の pH は 3.0 である。この酢酸の電離度を求めよ。〈山形大〉</div><div class="ex-q"></div>
+<div class="ex-ans"><div>pH＝3.0 より [H⁺]＝1.0×10⁻³＝0.0010 mol/L。電離度を α とすると</div>\[1\times0.060\times\alpha=0.0010\]<div></div>\[\alpha=\frac{0.0010}{0.060}=0.0166\cdots\fallingdotseq0.017\]</div>
+<div class="ex-ans">答え　<span class="ans">0.017</span></div>
+</div>
+
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
+<div class="mb-row"><span class="mb-wrong">✕ 硫酸 0.0050 mol/L → [H⁺]＝0.0050 → pH＝2.3</span><br><span class="mb-right">○ 硫酸は2価。[H⁺]＝2×0.0050＝0.010 → pH＝2</span></div>
+<div class="mb-row"><span class="mb-wrong">✕ 酢酸 0.10 mol/L → pH＝1</span><br><span class="mb-right">○ 酢酸は弱酸。電離度 α をかけ忘れない（[H⁺]＝0.10×0.010）</span></div>
+</div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>1.0×10⁻² mol/L の塩酸の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1</button>
+<button class="q4-c" data-v="b">イ：2</button>
+<button class="q4-c" data-v="c">ウ：12</button>
+<button class="q4-c" data-v="d">エ：0.01</button></div><div class="q4-exp">正解は<strong>イ：2</strong>。<br>塩酸は1価の強酸。[H⁺]＝1×1.0×10⁻²×1＝10⁻² → pH＝<strong>2</strong>。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>0.040 mol/L の酢酸（電離度 0.025）の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2</button>
+<button class="q4-c" data-v="b">イ：3</button>
+<button class="q4-c" data-v="c">ウ：4</button>
+<button class="q4-c" data-v="d">エ：1.6</button></div><div class="q4-exp">正解は<strong>イ：3</strong>。<br>\([\mathrm{H^+}]=1\times0.040\times0.025=1.0\times10^{-3}\) → pH＝<strong>3</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">4</span>パターン③：塩基の pH</div>
+<div class="ex-box"><div class="ex-title">【例題4】5.0×10⁻² mol/L の水酸化バリウム Ba(OH)₂ 水溶液の pH を求めよ。〈工学院大〉</div><div class="ex-q"></div>
+<div class="ex-ans"><div>Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻ なので <strong>2価</strong> の強塩基</div>\[[\mathrm{OH^-}]=2\times5.0\times10^{-2}\times1=1.0\times10^{-1}\ \mathrm{mol/L}\]<div>水のイオン積から [H⁺] を求める</div>\[[\mathrm{H^+}]=\frac{K_\mathrm{w}}{[\mathrm{OH^-}]}=\frac{1.0\times10^{-14}}{1.0\times10^{-1}}=1.0\times10^{-13}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=13\]</div>
+<div class="ex-ans">答え　<span class="ans">pH＝13</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br><strong>pOH を使う方法</strong>：[OH⁻]＝10⁻ᵐ のとき pOH＝m、そして <strong>pH＋pOH＝14</strong>（25℃）。<br>[OH⁻]＝10⁻¹ → pOH＝1 → pH＝14－1＝<strong>13</strong>。かけ算・わり算が苦手な人はこちらが速いです。</div>
+<div class="ex-box"><div class="ex-title">【例題5】0.010 mol/L のアンモニア水（電離度 0.040）の pH を求めよ。log₁₀2＝0.30〈神戸学院大〉</div><div class="ex-q"></div>
+<div class="ex-ans"><div>NH₃ は1価の弱塩基。α をかける</div>\[[\mathrm{OH^-}]=1\times0.010\times0.040=4.0\times10^{-4}\ \mathrm{mol/L}\]<div>[H⁺] を求める（4＝2² と書いておく）</div>\[[\mathrm{H^+}]=\frac{1.0\times10^{-14}}{4.0\times10^{-4}}=\frac{10^{-10}}{2^{2}}\ \mathrm{mol/L}\]<div>log の計算</div>\[\mathrm{pH}=-\log_{10}\frac{10^{-10}}{2^{2}}=-(\log_{10}10^{-10}-\log_{10}2^{2})=10+2\log_{10}2\]<div></div>\[=10+2\times0.30=10.6\]</div>
+<div class="ex-ans">答え　<span class="ans">pH＝10.6</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pOH で考えると、\(\mathrm{pOH}=-\log_{10}(4.0\times10^{-4})=4-2\log_{10}2=4-0.60=3.4\)。<br>pH＝14－3.4＝<strong>10.6</strong>。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>1.0×10⁻³ mol/L の KOH 水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
+<button class="q4-c" data-v="b">イ：11</button>
+<button class="q4-c" data-v="c">ウ：13</button>
+<button class="q4-c" data-v="d">エ：7</button></div><div class="q4-exp">正解は<strong>イ：11</strong>。<br>\([\mathrm{OH^-}]=10^{-3}\) → \([\mathrm{H^+}]=\dfrac{10^{-14}}{10^{-3}}=10^{-11}\) → pH＝<strong>11</strong>。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>0.050 mol/L のアンモニア水（電離度 0.020）の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：11</button>
+<button class="q4-c" data-v="b">イ：12</button>
+<button class="q4-c" data-v="c">ウ：3</button>
+<button class="q4-c" data-v="d">エ：9</button></div><div class="q4-exp">正解は<strong>ア：11</strong>。<br>\([\mathrm{OH^-}]=0.050\times0.020=1.0\times10^{-3}\) → pOH＝3 → pH＝<strong>11</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">5</span>パターン④：うすめる（希釈）</div>
+<div class="read-box"><p>水を加えても、溶けている酸（H⁺）の<strong>物質量は変わりません</strong>。体積が10倍になれば濃度は 1/10 になり、強酸なら pH は 1 大きくなります。</p></div>
+<div class="ex-box"><div class="ex-title">【例題6】pH1.0 の塩酸 10 mL に水を加えて pH3.0 にした。水溶液の体積は何 mL か。〈センター〉</div><div class="ex-q"></div>
+<div class="ex-ans"><div>pH1.0 → [H⁺]＝1.0×10⁻¹、pH3.0 → [H⁺]＝1.0×10⁻³。H⁺ の物質量は変わらないので、体積を V〔mL〕とすると</div>\[1.0\times10^{-1}\times\frac{10}{1000}=1.0\times10^{-3}\times\frac{V}{1000}\]<div></div>\[V=\frac{1.0\times10^{-1}\times10}{1.0\times10^{-3}}=1000\ \mathrm{mL}\]</div>
+<div class="ex-ans">答え　<span class="ans">1000 mL</span></div>
+</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pH が 1.0 → 3.0 と <strong>2</strong> 大きくなった ＝ 濃度が 1/10² ＝ 1/100。だから体積は 100 倍。10 mL × 100 ＝ <strong>1000 mL</strong>。</div>
+<div class="ex-box"><div class="ex-title">【例題7】0.020 mol/L の塩酸 5.0 mL を純水でうすめて 100 mL にした。pH は？〈センター〉</div><div class="ex-q"></div>
+<div class="ex-ans"><div>うすめる前の HCl の物質量 ÷ うすめた後の体積</div>\[c=\frac{0.020\times\dfrac{5.0}{1000}}{\dfrac{100}{1000}}=0.0010=1.0\times10^{-3}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=3\]</div>
+<div class="ex-ans">答え　<span class="ans">pH＝3</span></div>
+</div>
+
+<div class="warn-box"><span class="label">⚠ 酸をうすめても pH は 7 をこえない</span><br>1.0×10⁻³ mol/L の塩酸を 10⁵ 倍にうすめると、計算では [H⁺]＝1.0×10⁻⁸（pH 8）になりますが、<strong>酸をいくらうすめても塩基性にはなりません</strong>。水そのものの H⁺（10⁻⁷）が無視できなくなり、pH は 7 に近づくだけです。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>pH2 の塩酸を水で100倍にうすめた。pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
+<button class="q4-c" data-v="b">イ：4</button>
+<button class="q4-c" data-v="c">ウ：102</button>
+<button class="q4-c" data-v="d">エ：2.01</button></div><div class="q4-exp">正解は<strong>イ：4</strong>。<br>100倍 ＝ 10² 倍にうすめる → pH は 2 大きくなる → pH＝<strong>4</strong>。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>pH5 の塩酸を水で1000倍にうすめた。pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：8</button>
+<button class="q4-c" data-v="b">イ：約 7（7 より少し小さい）</button>
+<button class="q4-c" data-v="c">ウ：5</button>
+<button class="q4-c" data-v="d">エ：2</button></div><div class="q4-exp">正解は<strong>イ：約 7（7 より少し小さい）</strong>。<br>計算では 8 ですが、酸をうすめても塩基性にはなりません。pH は<strong>7 に近づく</strong>（7 より少し小さい）。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab2_ph_practice.html">🎯 練習問題（19問）へ</a><a href="ab3_salt_lesson.html" class="sub">➡ 次の単元：中和反応と塩</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>

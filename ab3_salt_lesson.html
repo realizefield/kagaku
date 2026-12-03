@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中和反応と塩・塩の水溶液の性質 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab3_salt_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 酸と塩基・中和 / 3</div>
+  <h1>中和反応と塩・塩の水溶液の性質</h1>
+  <p class="sub">酸と塩基を混ぜると、たがいの性質を打ち消し合って「<strong>塩（えん）</strong>」と水ができます。塩の水溶液が酸性・中性・塩基性のどれになるかは、「<strong>親（もとの酸と塩基）の強さ</strong>」で決まります。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit">
+<div class="unit-title"><span class="num">1</span>中和反応と中和反応式</div>
+<div class="read-box"><p>酸と塩基が反応すると、水と塩ができます。この反応を <strong>中和反応</strong> といいます。酸の H⁺ と塩基の OH⁻ が結びついて H₂O ができ、残りの<strong>酸の陰イオン</strong>と<strong>塩基の陽イオン</strong>が結びついたものが <strong>塩</strong> です。</p></div>
+<div class="rule-box"><div class="rule-box-title">【重要】中和反応</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＋ 塩基 → 塩 ＋ 水</strong><br>\(\mathrm{H^+ + OH^- \longrightarrow H_2O}\)</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>H⁺ と OH⁻ の数がそろうように、酸と塩基の係数をあわせる</strong></div></div>
+</div></div>
+<div class="step-calc"><div class="sc-title">📝 中和反応式の作り方（硫酸＋水酸化ナトリウム）</div><div class="sc-body">
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">価数を調べる：H₂SO₄ は2価の酸、NaOH は1価の塩基</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">H⁺ と OH⁻ の数をそろえる：H⁺ 2個 には OH⁻ 2個 → NaOH を<strong>2</strong>つ</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">塩は「塩基の陽イオン＋酸の陰イオン」：Na⁺ 2個 と SO₄²⁻ → Na₂SO₄。水は 2個<span class="sc-eq">\[\mathrm{H_2SO_4 + 2NaOH \longrightarrow Na_2SO_4 + 2H_2O}\]</span></div></div>
+</div></div>
+<div class="warn-box"><span class="label">⚠ 水ができない中和もある</span><br>アンモニアと塩酸の中和では<strong>水ができません</strong>：HCl ＋ NH₃ → NH₄Cl</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>塩酸と水酸化カルシウムの中和反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl ＋ Ca(OH)₂ → CaCl ＋ H₂O</button>
+<button class="q4-c" data-v="b">イ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</button>
+<button class="q4-c" data-v="c">ウ：HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O</button></div><div class="q4-exp">正解は<strong>イ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</strong>。<br>Ca(OH)₂ は2価 → HCl を2つ。水も2つ。<strong>2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</strong></div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>硝酸と水酸化カルシウムの中和でできる塩の名前は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：硝酸カルシウム</button>
+<button class="q4-c" data-v="b">イ：水酸化硝酸</button>
+<button class="q4-c" data-v="c">ウ：炭酸カルシウム</button>
+<button class="q4-c" data-v="d">エ：硝化カルシウム</button></div><div class="q4-exp">正解は<strong>ア：硝酸カルシウム</strong>。<br>2HNO₃ ＋ Ca(OH)₂ → Ca(NO₃)₂ ＋ 2H₂O。Ca(NO₃)₂ は<strong>硝酸カルシウム</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">2</span>塩の分類（酸性塩・正塩・塩基性塩）</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>分類</th><th>どんな塩？</th><th>例</th></tr>
+<tr><td>酸性塩</td><td>酸の H が<strong>残っている</strong>塩</td><td>NaHCO₃、NaHSO₄</td></tr>
+<tr><td>正塩（中性塩）</td><td>H も OH も<strong>残っていない</strong>塩</td><td>NaCl、Na₂SO₄、Na₂CO₃、CH₃COONa</td></tr>
+<tr><td>塩基性塩</td><td>塩基の OH が<strong>残っている</strong>塩</td><td>Cu(OH)Cl、MgCl(OH)</td></tr>
+</table></div>
+<div class="warn-box"><span class="label">⚠ 名前と液性は別もの</span><br>この分類は「<strong>形（H や OH が残っているか）</strong>」による分け方です。水溶液が酸性か塩基性か（液性）とは<strong>関係ありません</strong>。<br>たとえば NaHCO₃ は「酸性塩」ですが、水溶液は<strong>塩基性</strong>です。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaHCO₃ は塩の分類のどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：正塩</button>
+<button class="q4-c" data-v="b">イ：酸性塩</button>
+<button class="q4-c" data-v="c">ウ：塩基性塩</button>
+<button class="q4-c" data-v="d">エ：塩ではない</button></div><div class="q4-exp">正解は<strong>イ：酸性塩</strong>。<br>H が残っているので<strong>酸性塩</strong>。ただし水溶液は塩基性です。</div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>正塩はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaHSO₄</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃</button>
+<button class="q4-c" data-v="c">ウ：MgCl(OH)</button>
+<button class="q4-c" data-v="d">エ：KHCO₃</button></div><div class="q4-exp">正解は<strong>イ：Na₂CO₃</strong>。<br>Na₂CO₃ には H も OH も残っていないので<strong>正塩</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">3</span>塩の水溶液の性質（液性）</div>
+<div class="read-box"><p>塩の水溶液の性質は、その塩が<strong>どの酸とどの塩基からできたか</strong>（親）を考えるとわかります。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>塩の液性は、酸と塩基の<strong>綱引き</strong>です。<strong>強いほうが勝ちます</strong>。<br>・強酸と弱塩基 → 酸の勝ち → <span class="red">酸性</span><br>・弱酸と強塩基 → 塩基の勝ち → <span class="blue">塩基性</span><br>・強酸と強塩基 → 引き分け → 中性</div>
+<div class="step-calc"><div class="sc-title">📝 塩の液性を判断する手順</div><div class="sc-body">
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">塩を「陽イオン」と「陰イオン」に分ける（例：CH₃COONa → Na⁺ と CH₃COO⁻）</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">親の塩基（陽イオン ＋ OH）と、親の酸（陰イオン ＋ H）を考える（NaOH と CH₃COOH）</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">強い・弱いを判断し、強いほうの性質になる（強塩基 ＋ 弱酸 → <strong>塩基性</strong>）</div></div>
+</div></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>塩の親</th><th>例</th><th>水溶液の性質</th></tr>
+<tr><td>強酸 ＋ 強塩基 の正塩</td><td>NaCl、K₂SO₄、KNO₃</td><td>中性</td></tr>
+<tr><td>強酸 ＋ 弱塩基</td><td>NH₄Cl、CuSO₄、NH₄NO₃</td><td><span class="red">酸性</span></td></tr>
+<tr><td>弱酸 ＋ 強塩基</td><td>CH₃COONa、Na₂CO₃</td><td><span class="blue">塩基性</span></td></tr>
+<tr><td>強酸 ＋ 強塩基 の<strong>酸性塩</strong></td><td>NaHSO₄、KHSO₄</td><td><span class="red">酸性</span>（例外として覚える）</td></tr>
+<tr><td>弱酸 ＋ 強塩基 の酸性塩</td><td>NaHCO₃、KHCO₃</td><td><span class="blue">弱い塩基性</span></td></tr>
+</table></div>
+<div class="rule-box"><div class="rule-box-title">【重要】注意すべき酸性塩</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>NaHCO₃ 炭酸水素ナトリウム → 塩基性</strong><br>\(\mathrm{NaHCO_3 \longrightarrow Na^+ + HCO_3^-}\)　\(\mathrm{HCO_3^- + H_2O \rightleftarrows H_2CO_3 + OH^-}\)</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>NaHSO₄ 硫酸水素ナトリウム → 酸性</strong><br>\(\mathrm{NaHSO_4 \longrightarrow Na^+ + HSO_4^-}\)　\(\mathrm{HSO_4^- \rightleftarrows H^+ + SO_4^{2-}}\)</div></div>
+</div></div>
+<div class="read-box"><p><strong>加水分解</strong>：弱酸からできた陰イオン（CH₃COO⁻ など）や弱塩基からできた陽イオン（NH₄⁺ など）は、一部が水と反応してもとの弱酸・弱塩基にもどり、OH⁻ や H⁺ を生じます。これを<strong>塩の加水分解</strong>といいます。</p><p>\[\mathrm{CH_3COO^- + H_2O \rightleftarrows CH_3COOH + OH^-}\quad(塩基性になる)\]</p><p>\[\mathrm{NH_4^+ + H_2O \rightleftarrows NH_3 + H_3O^+}\quad(酸性になる)\]</p><p>強酸と強塩基からなる正塩（NaCl など）は加水分解しません。</p></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NH₄Cl の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ア：酸性</strong>。<br>親は HCl（強酸）と NH₃（弱塩基）。強酸の勝ち → <strong>酸性</strong>。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>CH₃COONa の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ウ：塩基性</strong>。<br>親は CH₃COOH（弱酸）と NaOH（強塩基）。強塩基の勝ち → <strong>塩基性</strong>。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>NaHSO₄ の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
+<button class="q4-c" data-v="b">イ：中性</button>
+<button class="q4-c" data-v="c">ウ：塩基性</button>
+<button class="q4-c" data-v="d">エ：決まらない</button></div><div class="q4-exp">正解は<strong>ア：酸性</strong>。<br>HSO₄⁻ が電離して H⁺ を出すので<strong>酸性</strong>。強酸と強塩基の酸性塩です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="unit">
+<div class="unit-title"><span class="num">4</span>弱酸・弱塩基の遊離</div>
+<div class="rule-box"><div class="rule-box-title">【重要】弱酸・弱塩基の遊離</div><div class="rule-box-body">
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>弱酸の塩 ＋ 強酸 → 強酸の塩 ＋ 弱酸</strong><br>強酸が弱酸を「追い出す」<br><span class="rule-ex">CH₃COONa ＋ HCl → NaCl ＋ CH₃COOH</span></div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>弱塩基の塩 ＋ 強塩基 → 強塩基の塩 ＋ 弱塩基</strong><br>強塩基が弱塩基を「追い出す」<br><span class="rule-ex">NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋ NH₃</span></div></div>
+</div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>いす取りゲームのようなものです。<strong>強い酸が来ると、弱い酸はいす（塩）から追い出されて</strong>、そのまま分子として出てきます。</div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>弱酸の遊離</th><th>弱塩基の遊離</th></tr>
+<tr><td>CH₃COONa ＋ HCl → NaCl ＋ CH₃COOH</td><td>NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋ NH₃</td></tr>
+<tr><td>NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</td><td>2NH₄Cl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O ＋ 2NH₃</td></tr>
+<tr><td>CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂</td><td></td></tr>
+<tr><td>FeS ＋ H₂SO₄ → FeSO₄ ＋ H₂S</td><td></td></tr>
+</table></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>H₂CO₃ は不安定なので H₂O ＋ CO₂ と書く。</li><li>H₂SO₃ も不安定なので H₂O ＋ SO₂ と書く（NaHSO₃ ＋ HCl → NaCl ＋ H₂O ＋ SO₂）。</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>CaCO₃ に塩酸を加えると発生する気体は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：H₂</button>
+<button class="q4-c" data-v="b">イ：CO₂</button>
+<button class="q4-c" data-v="c">ウ：O₂</button>
+<button class="q4-c" data-v="d">エ：Cl₂</button></div><div class="q4-exp">正解は<strong>イ：CO₂</strong>。<br>CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ <strong>CO₂</strong>。強酸が弱酸（H₂CO₃）を追い出します。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>NH₄Cl に NaOH を加えて加熱すると発生する気体は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NH₃</button>
+<button class="q4-c" data-v="b">イ：HCl</button>
+<button class="q4-c" data-v="c">ウ：Cl₂</button>
+<button class="q4-c" data-v="d">エ：N₂</button></div><div class="q4-exp">正解は<strong>ア：NH₃</strong>。<br>強塩基が弱塩基を追い出す：NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋ <strong>NH₃</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="ab3_salt_practice.html">🎯 練習問題（16問）へ</a><a href="ab4_calc_lesson.html" class="sub">➡ 次の単元：中和の量的関係</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+</body>
+</html>
