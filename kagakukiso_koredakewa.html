@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学基礎これだけは ─ 共通テスト対策 重要ポイント4択</title>
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--muted:#6b7a99;--border:#d8d3c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.85;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hdr{background:var(--ink);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-sub{font-size:.7em;opacity:.6;letter-spacing:.1em}
+.hdr-title{font-size:1.1em;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h2{font-size:1.1em;color:var(--blue);border-left:6px solid var(--gold);padding-left:10px;margin:18px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.btn{display:inline-block;border:none;border-radius:10px;padding:12px 18px;font-size:1em;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center;line-height:1.4}
+.btn-main{background:var(--blue);color:#fff}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--border)}
+.btn-block{display:block;width:100%;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row .btn{flex:1 1 200px}
+.unit{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit:hover{border-color:var(--gold)}
+.unit-no{font-size:1.5em;font-weight:700;color:var(--gold);min-width:2em;text-align:center}
+.unit-body{flex:1}
+.unit-t{font-weight:700}
+.unit-s{font-size:.8em;color:var(--muted);line-height:1.5}
+.badge{font-size:.75em;border-radius:20px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.b-ok{background:#e3f4e8;color:var(--green)}
+.b-ng{background:#fde8e5;color:var(--red)}
+.b-no{background:#eee;color:var(--muted)}
+.pts li{margin:0 0 10px 1.3em}
+/* 赤シート */
+.rs{color:var(--red);font-weight:700;border-radius:3px;padding:0 2px}
+.sheetbox.closed .rs{color:transparent;background:#e2746a;user-select:none;-webkit-user-select:none}
+.sheetbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px;position:sticky;top:58px;z-index:40;background:var(--paper);padding:6px 0}
+.q-card.collapsed .q-text,.q-card.collapsed .choice,.q-card.collapsed .fb{display:none}
+.okline{display:none;color:var(--green);font-weight:700;cursor:pointer}
+.q-card.collapsed .okline{display:inline}
+.petal{position:fixed;top:-30px;z-index:200;pointer-events:none;will-change:transform;border-radius:100% 0 100% 0;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
+.sheetbar .small{flex:1 1 200px}
+.q-card .q-no{font-weight:700;color:var(--gold);font-size:.9em}
+.q-unit{font-size:.75em;color:var(--muted)}
+.q-text{font-size:1.05em;font-weight:700;margin:2px 0 10px;line-height:1.7}
+.choice{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:1em;font-family:inherit;cursor:pointer;line-height:1.6}
+.choice:hover:not(:disabled){border-color:var(--blue)}
+.choice .mk{font-weight:700;color:var(--blue);min-width:1.5em}
+.choice.sel{border-color:var(--blue);background:#e8eefb}
+.choice.right{border-color:var(--green);background:#e9f7ee}
+.choice.wrong{border-color:var(--red);background:#fdecea}
+.choice:disabled{cursor:default}
+.q-card.ok{border-left:6px solid var(--green)}
+.q-card.ng{border-left:6px solid var(--red)}
+.explain{background:#fffbe6;border-left:5px solid var(--gold);padding:10px 14px;border-radius:6px;margin:10px 0 4px}
+.verdict{font-weight:700;font-size:1.1em;margin-bottom:4px}
+.verdict.ok{color:var(--green)}.verdict.ng{color:var(--red)}
+.score{font-size:2.2em;font-weight:700;color:var(--blue);text-align:center}
+.small{font-size:.85em;color:var(--muted)}
+.note{font-size:.8em;color:var(--muted);margin-top:8px}
+.warn{color:var(--red);font-weight:700;text-align:center;margin-bottom:8px}
+@media print{
+  .hdr,.btn,.noprint{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card{break-inside:avoid;border:1px solid #999}
+}
+
+.btn-s{padding:8px 12px;font-size:.9em;margin-top:6px}
+.how ol{margin:6px 0 0 1.4em;font-size:.92em}
+.grp{margin:10px 0 4px}
+.grp-h{font-weight:700;color:var(--blue);font-size:.95em;border-bottom:1px dashed var(--border);padding-bottom:2px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grp-a{font-size:.8em;color:var(--gold);text-decoration:none;font-weight:700;white-space:nowrap}
+.sheetbox.closed .rs{cursor:pointer}
+.sheetbox.closed .rs.peek{color:var(--red);background:#fde8e5}
+.sheetbox.closed .rs .katex{visibility:hidden}
+.sheetbox.closed .rs.peek .katex{visibility:visible}
+.choice .katex,.q-text .katex,.explain .katex{font-size:1.02em}
+</style>
+<link rel="stylesheet" href="katex/katex.min.css"><script defer src="katex/katex.min.js"></script><script defer src="katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="hdr"><div class="hdr-sub">江原予備校 GAMBA ／ 共通テスト対策</div><div class="hdr-title">📝 化学基礎これだけは</div></div>
+<div class="wrap" id="app"></div>
+<script>
+window.KCFG={"key": "koredake_kagakukiso_v1", "title": "化学基礎これだけは", "homeTitle": "化学基礎　①〜⑭", "homeDesc": "各単元の大事なポイントを赤シートで覚えて、4択ミニテストで確かめます。まちがえた問題は自動で記録され、あとで「まちがいだけ」復習できます。わからないときは本編（GAMBA化学基礎）へ飛んで復習しましょう。", "mains": [["GAMBA 化学基礎", "https://realizefield.github.io/kagaku/index.html"]]};
+// 化学基礎これだけは データ
+// pts: {{ }} が赤シートで隠れる重要語句 / qs: c[0] が正解（表示時にシャッフル）, e=解説, s=本編の該当ページ名, l=本編ページ(省略時は単元のページ)
+var KB='https://realizefield.github.io/kagaku/';
+var CHAPTERS={1:'第1章 物質の構成（①〜④）',2:'第2章 酸と塩基・中和（⑤〜⑨）',3:'第3章 酸化還元（⑩〜⑭）'};
+var UNITS=[
+{n:1,ch:1,t:'純物質と混合物・分離',sub:'純物質・混合物・単体・化合物、ろ過・蒸留などの分離方法',l:KB+'kagaku1.html',ln:'化学基礎① 純物質・混合物・分離方法',
+ pts:[
+  '1種類の物質だけでできているものを{{純物質}}、2種類以上の物質が混ざり合っているものを{{混合物}}という。食塩水・空気・海水は{{混合物}}。',
+  '純物質のうち、1種類の元素でできているものを{{単体}}（例：O₂、Fe）、2種類以上の元素でできているものを{{化合物}}（例：H₂O、NaCl）という。',
+  '液体中に混じった固体をろ紙で分けるのが{{ろ過}}。ろうとの先は、ビーカーの{{壁}}につける。',
+  '沸点の差を利用して液体を蒸気にし、冷やして分けるのが{{蒸留}}（海水から純水）。2種類以上の液体の混合物を沸点の差で分けるのが{{分留}}（原油からガソリン・灯油など）。',
+  '固体を加熱して直接気体にし、冷やして固体を取り出すのが{{昇華}}法（{{ヨウ素}}・ナフタレン）。溶媒への溶けやすさの違いで分けるのが{{抽出}}（分液漏斗を使う）。',
+  '温度による溶解度の違いを利用して純粋な固体を取り出すのが{{再結晶}}（硝酸カリウムの精製）。ろ紙などへの吸着の強さの違いで分けるのが{{クロマトグラフィー}}（インクの色素の分離）。',
+  '蒸留装置の注意：温度計の球部は枝付きフラスコの{{枝の付け根}}に置き、{{蒸気}}の温度をはかる。冷却水は{{下}}から入れて{{上}}から出す。{{突沸}}を防ぐために{{沸騰石}}を入れる。'
+ ],
+ qs:[
+  {q:'次のうち、純物質はどれか。',c:['塩化ナトリウム','食塩水','空気','海水'],e:'塩化ナトリウム NaCl は1種類の物質なので純物質です。食塩水・空気・海水はいくつかの物質が混ざった混合物です。',s:'純物質と混合物'},
+  {q:'次のうち、単体はどれか。',c:['酸素 O₂','水 H₂O','二酸化炭素 CO₂','塩化ナトリウム NaCl'],e:'1種類の元素だけでできている純物質が単体です。O₂ は酸素だけでできています。ほかは2種類以上の元素でできた化合物です。',s:'単体と化合物'},
+  {q:'原油からガソリン・灯油・軽油などを分ける方法はどれか。',c:['分留','ろ過','再結晶','抽出'],e:'2種類以上の液体の混合物を、沸点の差を利用して分ける方法を分留（分別蒸留）といいます。',s:'混合物の分離方法'},
+  {q:'少量の不純物を含む硝酸カリウムを、温度による溶解度の差を利用して精製する方法はどれか。',c:['再結晶','昇華法','蒸留','クロマトグラフィー'],e:'高温で溶かし、冷やすと溶けきれなくなった純粋な結晶が出てきます。これを再結晶といいます。',s:'混合物の分離方法'},
+  {q:'蒸留装置で、リービッヒ冷却器の冷却水の流し方として正しいものはどれか。',c:['下から入れて上から出す','上から入れて下から出す','どちらから入れてもよい','水を流さずに空気で冷やす'],e:'下から入れると冷却器の中が水で満たされ、よく冷やせます。冷却水は「下から上へ」です。',s:'蒸留装置'},
+  {q:'ヨウ素と砂の混合物からヨウ素を取り出すのに適した方法はどれか。',c:['昇華法','ろ過','分留','抽出'],e:'ヨウ素は加熱すると固体から直接気体になる（昇華）ので、冷やした容器で固体として取り出せます。',s:'混合物の分離方法'}
+ ]},
+{n:2,ch:1,t:'元素と単体・元素記号',sub:'「元素」と「単体」の区別、原子番号1〜20の元素記号',l:KB+'kagaku2.html',ln:'化学基礎② 元素と単体・元素記号',
+ pts:[
+  '{{元素}}は物質を構成する{{成分}}のことで、実際に取り出せる物質ではない。{{単体}}は1種類の元素でできた、実際に存在する{{物質}}である。',
+  '見分けるコツ：「〜からできている」「〜が含まれる」のときは{{元素}}（成分の意味）。「〜が発生する」「〜を吸入する」「〜を使う」のときは{{単体}}（実物の意味）。',
+  '例：「水は水素と酸素からできている」の酸素は{{元素}}。「光合成で酸素が放出される」の酸素は{{単体}}。「ホウレンソウには鉄が含まれる」の鉄は{{元素}}。',
+  '原子番号1〜10の覚え方は「{{水兵}}リーベ ぼくの{{ふね}}」：H・He・Li・Be・B・C・N・O・F・Ne。',
+  '原子番号11〜20の覚え方は「{{七曲がり}}シップス クラークか」：{{Na}}・Mg・Al・Si・P・S・Cl・Ar・{{K}}・Ca。',
+  '元素記号と名前：Na＝{{ナトリウム}}、Mg＝{{マグネシウム}}、Al＝{{アルミニウム}}、Si＝{{ケイ素}}、S＝{{硫黄}}、Cl＝{{塩素}}、K＝{{カリウム}}、Ca＝{{カルシウム}}。'
+ ],
+ qs:[
+  {q:'下線部が「元素」の意味で使われているものはどれか。',c:['水は水素と【酸素】からできている','植物の光合成では【酸素】が放出される','空気は窒素と【酸素】の混合気体である','ボンベの【酸素】を吸入する'],e:'「〜からできている」は成分の意味なので元素です。ほかは実際に存在する物質（単体）の意味です。',s:'元素と単体の区別'},
+  {q:'下線部が「単体」の意味で使われているものはどれか。',c:['【ヘリウム】は空気より軽いので気球に使われる','ホウレンソウには【鉄】が含まれる','水俣病は【水銀】汚染が原因といわれる','骨には【カルシウム】が含まれる'],e:'気球に入れるヘリウムは実際の物質（単体）です。「含まれる」「汚染が原因」は成分の意味なので元素です。',s:'元素と単体の区別'},
+  {q:'原子番号6の元素はどれか。',c:['C（炭素）','N（窒素）','O（酸素）','B（ホウ素）'],e:'「水兵リーベぼくの…」で H・He・Li・Be・B・C…。6番目は C（炭素）です。',s:'元素記号の覚え方'},
+  {q:'元素記号 Si の元素名はどれか。',c:['ケイ素','硫黄','ナトリウム','スズ'],e:'Si はケイ素（原子番号14）です。硫黄は S、ナトリウムは Na、スズは Sn です。',s:'元素記号の覚え方'},
+  {q:'カリウムの元素記号はどれか。',c:['K','Ca','Cl','Kr'],e:'カリウムは K（原子番号19）です。Ca はカルシウム、Cl は塩素です。',s:'元素記号の覚え方'},
+  {q:'原子番号17の元素はどれか。',c:['Cl（塩素）','S（硫黄）','Ar（アルゴン）','P（リン）'],e:'11から Na・Mg・Al・Si・P・S・Cl…。17番目は Cl（塩素）です。',s:'元素記号の覚え方'}
+ ]},
+{n:3,ch:1,t:'同素体・炎色反応・沈殿反応',sub:'同素体（S・C・O・P）、炎色反応の色、沈殿による元素の確認',l:KB+'kagaku3.html',ln:'化学基礎③ 同素体・炎色反応・沈殿反応',
+ pts:[
+  '同じ元素からできている単体だが、原子の結合のしかたが異なるため性質がちがう物質どうしを{{同素体}}という。同素体をもつ元素は S・C・O・P ＝「{{スコップ}}」。',
+  '硫黄の同素体：{{斜方硫黄}}（王冠型の S₈、室温で安定）・{{単斜硫黄}}（黄色の針状）・{{ゴム状硫黄}}。',
+  '炭素の同素体：{{ダイヤモンド}}（非常にかたく、電気を通さない）・{{黒鉛}}（やわらかく、電気を{{通す}}）・{{フラーレン}}（サッカーボール型の分子）。',
+  '酸素の同素体：酸素 O₂（無色・無臭）と{{オゾン}} O₃（{{淡青}}色で特異臭、強い{{酸化}}力）。リンの同素体：{{黄リン}}（自然発火するので{{水中}}に保存、猛毒）と{{赤リン}}（マッチの側薬）。',
+  '金属を炎に入れると特有の色を示す現象を{{炎色反応}}という。Li＝{{赤}}、Na＝{{黄}}、K＝{{紫}}（赤紫）、Ca＝{{橙}}、Sr＝{{紅}}、Ba＝{{黄緑}}、Cu＝{{緑}}（青緑）。覚え方「リアカーなき K村…」。',
+  '塩素の検出：{{硝酸銀}}水溶液を加えると、塩化銀 AgCl の{{白}}色沈殿ができる。二酸化炭素の検出：{{石灰水}}に通すと、炭酸カルシウム CaCO₃ の白色沈殿で白くにごる。'
+ ],
+ qs:[
+  {q:'同素体の組合せとして正しいものはどれか。',c:['ダイヤモンドと黒鉛','水と過酸化水素','一酸化炭素と二酸化炭素','塩素と塩化水素'],e:'同素体は同じ元素の単体どうしです。ダイヤモンドと黒鉛はどちらも炭素 C だけでできた単体です。ほかは化合物を含みます。',s:'同素体'},
+  {q:'同素体が存在しない元素はどれか。',c:['N（窒素）','S（硫黄）','C（炭素）','P（リン）'],e:'同素体をもつ代表的な元素は S・C・O・P（スコップ）です。窒素には入試で問われる同素体はありません。',s:'同素体'},
+  {q:'炭素の同素体のうち、電気をよく通すものはどれか。',c:['黒鉛','ダイヤモンド','フラーレン','どれも電気を通さない'],e:'黒鉛は層状の構造で、動ける電子をもつため電気を通します。ダイヤモンドは電気を通しません。',s:'炭素の同素体'},
+  {q:'炎色反応で黄色を示す元素はどれか。',c:['Na（ナトリウム）','K（カリウム）','Cu（銅）','Li（リチウム）'],e:'Na は黄色です。K は紫（赤紫）、Cu は緑（青緑）、Li は赤です。',s:'炎色反応'},
+  {q:'黄リンを保存する方法として正しいものはどれか。',c:['水中に保存する','石油中に保存する','空気中にそのまま置く','ガラスびんに密栓せず置く'],e:'黄リンは空気中で自然発火するため、水中に保存します。（石油中に保存するのはナトリウムなどのアルカリ金属です）',s:'リンの同素体'},
+  {q:'水溶液に塩化物イオン Cl⁻ が含まれることを確かめる試薬はどれか。',c:['硝酸銀水溶液','石灰水','フェノールフタレイン溶液','ヨウ素液'],e:'硝酸銀水溶液を加えると、Ag⁺ ＋ Cl⁻ → AgCl の白色沈殿ができます。',s:'沈殿反応'}
+ ]},
+{n:4,ch:1,t:'原子の構造',sub:'原子核・陽子・中性子・電子、原子番号と質量数、同位体',l:KB+'index.html',ln:'GAMBA化学 単元表',
+ pts:[
+  '原子の中心には{{原子核}}があり、そのまわりを{{電子}}（－の電荷）がまわっている。原子核は{{陽子}}（＋の電荷）と{{中性子}}（電荷なし）からできている。',
+  '陽子の数を{{原子番号}}という。原子では、陽子の数と電子の数が{{等しい}}ので、原子全体は電気的に{{中性}}である。',
+  '陽子の数と中性子の数の和を{{質量数}}という。電子の質量は陽子や中性子の約{{1840}}分の1と非常に小さいので、原子の質量はほぼ原子核の質量で決まる。',
+  '元素記号の左上に{{質量数}}、左下に{{原子番号}}を書く。中性子の数 ＝ {{質量数 － 原子番号}}。',
+  '原子番号が同じで、質量数（{{中性子}}の数）が異なる原子どうしを{{同位体}}（アイソトープ）という。例：¹H・²H・³H、¹²C・¹³C・¹⁴C。同位体の化学的性質は{{ほぼ同じ}}。',
+  '同位体のうち、放射線を出してほかの原子に変わるものを{{放射性同位体}}という。¹⁴C の{{半減期}}（約5730年）は、遺跡などの年代測定に利用される。'
+ ],
+ qs:[
+  {q:'原子番号は、原子の中の何の数と等しいか。',c:['陽子の数','中性子の数','陽子の数と中性子の数の和','電子の数と中性子の数の和'],e:'原子番号は陽子の数です。陽子と中性子の数の和は質量数です。',s:'原子番号と質量数'},
+  {q:'質量数23、原子番号11のナトリウム原子 ²³₁₁Na の中性子の数はいくつか。',c:['12','11','23','34'],e:'中性子の数 ＝ 質量数 － 原子番号 ＝ 23 － 11 ＝ 12 です。',s:'原子番号と質量数'},
+  {q:'電荷をもたない粒子はどれか。',c:['中性子','陽子','電子','原子核'],e:'中性子は電荷をもちません。陽子は＋、電子は－、陽子をふくむ原子核は＋の電荷をもちます。',s:'原子の構造'},
+  {q:'同位体の説明として正しいものはどれか。',c:['原子番号が同じで、中性子の数（質量数）が異なる原子どうし','同じ元素からできた単体で、性質が異なるものどうし','質量数が同じで、原子番号が異なる原子どうし','電子の数だけが異なる原子どうし'],e:'同位体は陽子の数（原子番号）が同じで中性子の数がちがう原子です。「同じ元素の単体で性質がちがう」のは同素体なので区別しましょう。',s:'同位体'},
+  {q:'原子が電気的に中性である理由として正しいものはどれか。',c:['陽子の数と電子の数が等しいから','陽子の数と中性子の数が等しいから','中性子が電荷を打ち消すから','電子が電荷をもたないから'],e:'陽子（＋）と電子（－）の数が等しいので、原子全体の電荷は0になります。',s:'原子の構造'},
+  {q:'遺跡から出た木材などの年代測定に利用される放射性同位体はどれか。',c:['¹⁴C','¹²C','²H','¹⁶O'],e:'¹⁴C は約5730年の半減期で減っていくので、残っている割合から年代を推定できます。',s:'放射性同位体'}
+ ]},
+{n:5,ch:2,t:'酸と塩基の定義・価数と電離度',sub:'アレニウス・ブレンステッドの定義、価数、強酸・弱酸',l:KB+'ab1_def_lesson.html',ln:'酸と塩基の定義・価数と電離度',
+ pts:[
+  '酸の性質のもとは{{水素イオン H⁺}}、塩基の性質のもとは{{水酸化物イオン OH⁻}}。水中の H⁺ は水分子と結びついて{{オキソニウムイオン}} H₃O⁺ になっている。',
+  '酸は青色リトマス紙を{{赤}}色に、塩基は赤色リトマス紙を{{青}}色に変える。塩基のうち水に溶けやすいもの（NaOH・KOH・Ca(OH)₂）を特に{{アルカリ}}という。',
+  '{{アレニウス}}の定義：酸は水に溶けて{{H⁺}}を生じる物質、塩基は水に溶けて{{OH⁻}}を生じる物質。',
+  '{{ブレンステッド}}の定義：酸は H⁺ を{{与える}}物質、塩基は H⁺ を{{受け取る}}物質。H が減ったら酸、H が増えたら塩基。この定義では水も酸や塩基としてはたらく。',
+  '酸1分子が出せる H⁺ の数を酸の{{価数}}という。HCl は{{1}}価、H₂SO₄ は{{2}}価、H₃PO₄ は{{3}}価。CH₃COOH は{{1}}価（－COOH の H だけが出る）。',
+  '溶かした酸（塩基）のうち電離したものの割合を{{電離度}}という。電離度がほぼ1のものが{{強酸}}・{{強塩基}}、小さいものが{{弱酸}}・{{弱塩基}}。強酸は{{HCl・HNO₃・H₂SO₄}}、強塩基は{{NaOH・KOH・Ca(OH)₂・Ba(OH)₂}}。',
+  '価数と強弱は{{関係がない}}。たとえばリン酸 H₃PO₄ は3価だが{{弱酸}}（中程度の強さ）、アンモニア NH₃ は{{弱塩基}}。'
+ ],
+ qs:[
+  {q:'アレニウスの定義による「酸」の説明として正しいものはどれか。',c:['水に溶けて H⁺ を生じる物質','水に溶けて OH⁻ を生じる物質','H⁺ を受け取る物質','電子を受け取る物質'],e:'アレニウスの定義では、水に溶けて H⁺ を生じるものが酸、OH⁻ を生じるものが塩基です。',s:'アレニウスの定義'},
+  {q:'NH₃ ＋ H₂O ⇄ NH₄⁺ ＋ OH⁻ の反応で、ブレンステッドの定義による「酸」としてはたらいているものはどれか。',c:['H₂O','NH₃','NH₄⁺だけ','どれも酸ではない'],e:'H₂O は H⁺ を NH₃ に与えて OH⁻ になっています。H⁺ を与える（H が減る）ものが酸なので、H₂O が酸です。',s:'ブレンステッドの定義'},
+  {q:'2価の酸はどれか。',c:['H₂SO₄（硫酸）','HCl（塩酸）','CH₃COOH（酢酸）','H₃PO₄（リン酸）'],e:'硫酸は1分子から H⁺ を2個出せるので2価です。酢酸は H を4個もちますが、出せるのは－COOH の1個だけなので1価です。',s:'酸の価数'},
+  {q:'強酸の組合せとして正しいものはどれか。',c:['HCl・HNO₃・H₂SO₄','HCl・CH₃COOH・H₂S','HNO₃・H₃PO₄・H₂CO₃','H₂SO₄・(COOH)₂・HF'],e:'強酸は塩酸 HCl・硝酸 HNO₃・硫酸 H₂SO₄ の3つを覚えましょう。酢酸・硫化水素・リン酸・炭酸・シュウ酸・フッ化水素は弱酸です。',s:'強酸・弱酸'},
+  {q:'弱塩基はどれか。',c:['NH₃（アンモニア）','NaOH','KOH','Ba(OH)₂'],e:'アンモニアは弱塩基です。NaOH・KOH・Ca(OH)₂・Ba(OH)₂ は強塩基です。',s:'強塩基・弱塩基'},
+  {q:'電離度の説明として正しいものはどれか。',c:['溶かした酸や塩基のうち、電離したものの割合','酸1分子が出せる H⁺ の数','水溶液1 L 中の H⁺ の物質量','酸と塩基が中和する割合'],e:'電離度＝電離した物質量÷溶かした物質量。強酸・強塩基はほぼ1です。酸1分子が出せる H⁺ の数は「価数」です。',s:'電離度'}
+ ]},
+{n:6,ch:2,t:'水のイオン積とpH',sub:'[H⁺]・[OH⁻] と Kw、pHの計算、うすめたときのpH',l:KB+'ab2_ph_lesson.html',ln:'水のイオン積と pH の計算',
+ pts:[
+  '水もわずかに電離している。25℃では [H⁺]×[OH⁻] ＝ {{1.0×10⁻¹⁴}} (mol/L)² で一定。これを{{水のイオン積}} Kw という。',
+  '中性では [H⁺] ＝ [OH⁻] ＝ {{1.0×10⁻⁷}} mol/L。酸性では [H⁺] が{{大きく}}、塩基性では [OH⁻] が大きい。',
+  '[H⁺] ＝ 1.0×10⁻ⁿ mol/L のとき、pH ＝ {{n}}。pH が{{7}}で中性、7より小さいと{{酸性}}、7より大きいと{{塩基性}}。',
+  'pH が1小さくなると [H⁺] は{{10}}倍になる。pH2 の塩酸は pH3 の塩酸より [H⁺] が{{10}}倍大きい。',
+  '[H⁺] ＝ 酸の{{価数}} × モル濃度 × {{電離度}}。[OH⁻] ＝ 塩基の価数 × モル濃度 × 電離度。',
+  '塩基の pH は、まず [OH⁻] を求め、{{水のイオン積}}を使って [H⁺] に直す（または pOH を求め pH ＝ {{14 － pOH}}）。例：0.01 mol/L NaOH 水溶液の pH は{{12}}。',
+  '強酸を水で10倍にうすめると pH は{{1}}大きくなる。ただし、酸をどんなにうすめても pH は{{7}}をこえない（中性に近づくだけ）。'
+ ],
+ qs:[
+  {q:'25℃における水のイオン積 Kw の値はどれか。',c:['1.0×10⁻¹⁴ (mol/L)²','1.0×10⁻⁷ (mol/L)²','1.0×10⁷ (mol/L)²','14 (mol/L)²'],e:'Kw ＝ [H⁺][OH⁻] ＝ 1.0×10⁻¹⁴ (mol/L)²（25℃）です。中性では [H⁺]＝[OH⁻]＝1.0×10⁻⁷ mol/L。',s:'水のイオン積'},
+  {q:'0.010 mol/L の塩酸（電離度1）の pH はいくつか。',c:['2','1','10','12'],e:'[H⁺] ＝ 1×0.010×1 ＝ 1.0×10⁻² mol/L なので pH＝2 です。',s:'pH の計算'},
+  {q:'0.10 mol/L の酢酸水溶液（電離度0.010）の pH はいくつか。',c:['3','1','2','11'],e:'[H⁺] ＝ 1×0.10×0.010 ＝ 1.0×10⁻³ mol/L なので pH＝3 です。',s:'pH の計算'},
+  {q:'0.010 mol/L の水酸化ナトリウム水溶液の pH はいくつか。',c:['12','2','10','14'],e:'[OH⁻] ＝ 1.0×10⁻² mol/L。[H⁺] ＝ 1.0×10⁻¹⁴ ÷ 1.0×10⁻² ＝ 1.0×10⁻¹² mol/L なので pH＝12 です。',s:'塩基の pH'},
+  {q:'pH3 の水溶液の [H⁺] は、pH5 の水溶液の [H⁺] の何倍か。',c:['100倍','2倍','10倍','1/100倍'],e:'pH が1小さいと [H⁺] は10倍。pH が2小さいので 10×10＝100倍です。',s:'pH と [H⁺] の関係'},
+  {q:'pH2 の塩酸を水で1000倍にうすめると pH はいくつになるか。',c:['5','2','3','8'],e:'強酸を10倍にうすめるごとに pH は1大きくなります。1000倍（10³倍）なので 2＋3＝5 です。',s:'うすめたときの pH'}
+ ]},
+{n:7,ch:2,t:'中和反応と塩',sub:'中和反応式、酸性塩・正塩・塩基性塩、塩の水溶液の液性、弱酸の遊離',l:KB+'ab3_salt_lesson.html',ln:'中和反応と塩・塩の水溶液の性質',
+ pts:[
+  '酸と塩基が反応して、たがいの性質を打ち消し合う反応を{{中和反応}}という。酸 ＋ 塩基 → {{塩}} ＋ {{水}}（H⁺ ＋ OH⁻ → H₂O）。',
+  '中和反応式は、H⁺ と OH⁻ の{{数がそろう}}ように係数をつける。例：H₂SO₄ ＋ {{2}}NaOH → Na₂SO₄ ＋ 2H₂O。アンモニアと塩酸の中和では水が{{できない}}（HCl ＋ NH₃ → NH₄Cl）。',
+  '塩の分類：酸の H が残っている塩を{{酸性塩}}（NaHCO₃・NaHSO₄）、H も OH も残っていない塩を{{正塩}}（NaCl・Na₂CO₃・CH₃COONa）、塩基の OH が残っている塩を{{塩基性塩}}（MgCl(OH)）という。',
+  '塩の分類の名前と、水溶液の性質（液性）は{{関係ない}}。NaHCO₃ は酸性塩だが、水溶液は{{塩基性}}。',
+  '正塩の水溶液の液性は「親の酸と塩基の{{強いほうが勝つ}}」。強酸＋強塩基の塩（NaCl）は{{中性}}、強酸＋弱塩基の塩（NH₄Cl）は{{酸性}}、弱酸＋強塩基の塩（CH₃COONa・Na₂CO₃）は{{塩基性}}。',
+  '弱酸の塩に強酸を加えると、{{弱酸}}が追い出される（{{弱酸の遊離}}）。例：CH₃COONa ＋ HCl → NaCl ＋ {{CH₃COOH}}。同じように、弱塩基の塩に強塩基を加えると弱塩基が遊離する（NH₄Cl ＋ NaOH → NH₃ が発生）。'
+ ],
+ qs:[
+  {q:'塩酸と水酸化カルシウムの中和反応式として正しいものはどれか。',c:['2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O','HCl ＋ Ca(OH)₂ → CaCl ＋ H₂O','HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O','2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ H₂O'],e:'Ca(OH)₂ は2価の塩基なので HCl を2つ。できる水も2つです。',s:'中和反応式'},
+  {q:'酸性塩はどれか。',c:['NaHCO₃','Na₂CO₃','NaCl','CH₃COONa'],e:'酸の H が残っている NaHCO₃ が酸性塩です。ほかは H も OH も残っていない正塩です。',s:'塩の分類'},
+  {q:'水溶液が塩基性を示す塩はどれか。',c:['CH₃COONa（酢酸ナトリウム）','NaCl（塩化ナトリウム）','NH₄Cl（塩化アンモニウム）','Na₂SO₄（硫酸ナトリウム）'],e:'CH₃COONa は弱酸（酢酸）と強塩基（NaOH）からできた塩なので、強い塩基が勝って塩基性です。',s:'塩の水溶液の液性'},
+  {q:'水溶液が酸性を示す塩はどれか。',c:['NH₄Cl（塩化アンモニウム）','KNO₃（硝酸カリウム）','Na₂CO₃（炭酸ナトリウム）','CH₃COOK（酢酸カリウム）'],e:'NH₄Cl は強酸（HCl）と弱塩基（NH₃）からできた塩なので酸性です。',s:'塩の水溶液の液性'},
+  {q:'炭酸水素ナトリウム NaHCO₃ について正しいものはどれか。',c:['分類は酸性塩だが、水溶液は塩基性を示す','分類は酸性塩で、水溶液も酸性を示す','分類は正塩で、水溶液は中性を示す','分類は塩基性塩で、水溶液は塩基性を示す'],e:'塩の分類（形）と液性は別物です。NaHCO₃ は H が残っているので酸性塩ですが、弱酸（炭酸）と強塩基からできた塩なので水溶液は塩基性です。',s:'塩の分類と液性'},
+  {q:'酢酸ナトリウムに塩酸を加えたときに起こることとして正しいものはどれか。',c:['弱酸である酢酸が遊離する','強酸である塩酸が遊離する','水素が発生する','何も反応しない'],e:'弱酸の塩に強酸を加えると弱酸が追い出されます。CH₃COONa ＋ HCl → NaCl ＋ CH₃COOH（弱酸の遊離）。',s:'弱酸の遊離'}
+ ]},
+{n:8,ch:2,t:'中和の量的関係（中和の計算）',sub:'H⁺ の mol ＝ OH⁻ の mol、溶液・固体・気体の中和',l:KB+'ab4_calc_lesson.html',ln:'中和の量的関係（中和の計算）',
+ pts:[
+  '酸と塩基がちょうど中和するとき、酸が出す{{H⁺の物質量}} ＝ 塩基が出す{{OH⁻の物質量}}。',
+  '中和の式：{{価数}} × モル濃度 c × 体積〔L〕（酸）＝ 価数 × モル濃度 c′ × 体積〔L〕（塩基）。体積が mL のときは{{1000}}で割って L に直す。',
+  '固体や気体の場合は、まず{{物質量}}を求める。固体：質量 ÷ モル質量。気体：標準状態なら体積〔L〕÷ {{22.4}}。そのあと価数をかける。',
+  '中和の量的関係は、酸・塩基の強弱に{{関係しない}}。弱酸の酢酸も、強塩基の NaOH と{{すべて}}中和する（電離度は使わない）。',
+  '例：0.10 mol/L の硫酸 10 mL をちょうど中和する 0.10 mol/L NaOH 水溶液は{{20}} mL（硫酸は2価なので、NaOH は2倍の量が必要）。'
+ ],
+ qs:[
+  {q:'酸と塩基がちょうど中和するときの関係として正しいものはどれか。',c:['酸の出す H⁺ の物質量 ＝ 塩基の出す OH⁻ の物質量','酸の物質量 ＝ 塩基の物質量','酸の体積 ＝ 塩基の体積','酸の濃度 ＝ 塩基の濃度'],e:'中和は H⁺ と OH⁻ が1：1で結びつく反応です。価数をかけた物質量どうしが等しくなります。',s:'中和の量的関係'},
+  {q:'0.10 mol/L の塩酸 20 mL をちょうど中和するのに必要な 0.20 mol/L 水酸化ナトリウム水溶液は何 mL か。',c:['10 mL','20 mL','40 mL','5.0 mL'],e:'1×0.10×20/1000 ＝ 1×0.20×V/1000 より V＝10 mL です。',s:'中和の計算（溶液）'},
+  {q:'0.10 mol/L の硫酸 10 mL をちょうど中和するのに必要な 0.10 mol/L 水酸化ナトリウム水溶液は何 mL か。',c:['20 mL','10 mL','5.0 mL','40 mL'],e:'硫酸は2価。2×0.10×10/1000 ＝ 1×0.10×V/1000 より V＝20 mL です。',s:'中和の計算（溶液）'},
+  {q:'0.10 mol/L の酢酸（弱酸）10 mL と、0.10 mol/L の塩酸 10 mL をそれぞれちょうど中和するのに必要な NaOH の量の関係はどれか。',c:['どちらも同じ量','酢酸のほうが少ない','酢酸のほうが多い','酢酸は中和できない'],e:'中和の量的関係は酸の強弱に関係しません。弱酸も NaOH とすべて中和するので、必要な量は同じです。',s:'弱酸の中和'},
+  {q:'水酸化ナトリウム（式量40）2.0 g をちょうど中和するのに必要な 1.0 mol/L 塩酸は何 mL か。',c:['50 mL','20 mL','100 mL','40 mL'],e:'NaOH は 2.0÷40＝0.050 mol。1×1.0×V/1000＝0.050 より V＝50 mL です。',s:'中和の計算（固体）'},
+  {q:'中和の計算で、酸の物質量に必ずかけるものはどれか。',c:['価数','電離度','pH','密度'],e:'H⁺ の物質量＝価数×物質量です。中和の量的関係では電離度は使いません。',s:'中和の量的関係'}
+ ]},
+{n:9,ch:2,t:'中和滴定（器具・指示薬・二段滴定）',sub:'器具と共洗い、標準溶液、滴定曲線と指示薬、二段滴定',l:KB+'ab5_titr_lesson.html',ln:'中和滴定の器具と滴定曲線・指示薬',
+ pts:[
+  '濃度がわかっている酸（塩基）を使って、濃度がわからない塩基（酸）の濃度を求める操作を{{中和滴定}}という。濃度が正確にわかっている溶液を{{標準溶液}}という。標準溶液には{{シュウ酸}}の結晶がよく使われる。',
+  '器具：決まった体積の溶液をつくる{{メスフラスコ}}、決まった体積をはかり取る{{ホールピペット}}、滴下した体積をはかる{{ビュレット}}、反応させる容器の{{コニカルビーカー}}。',
+  '中に入れる溶液で器具をすすぐことを{{共洗い}}という。【暗記】上から落とす（ホールピペット・ビュレット）は「{{共洗い}}」、下に置く（コニカルビーカー・メスフラスコ）は「{{純水}}でぬれたままでよい」。目盛りのある器具は{{加熱乾燥してはいけない}}。',
+  '指示薬：{{フェノールフタレイン}}は塩基性側（pH 約8〜10）で{{無色→赤}}色に変わる。{{メチルオレンジ}}は酸性側（pH 約3〜4.5）で{{赤→黄}}色に変わる。',
+  '指示薬の選び方：強酸＋強塩基は{{どちらでもよい}}。弱酸＋強塩基（酢酸＋NaOH）は中和点が塩基性なので{{フェノールフタレイン}}。強酸＋弱塩基（塩酸＋NH₃）は中和点が酸性なので{{メチルオレンジ}}。',
+  'NaOH は空気中の水分を吸って溶ける（{{潮解}}）。Na₂CO₃・10H₂O は空気中で水和水を失う（{{風解}}）。',
+  'Na₂CO₃ を塩酸で滴定すると2段階で中和する（{{二段滴定}}）。第1中和点（Na₂CO₃ → NaHCO₃）は{{フェノールフタレイン}}、第2中和点（NaHCO₃ → CO₂）は{{メチルオレンジ}}で知る。'
+ ],
+ qs:[
+  {q:'ホールピペットやビュレットが純水でぬれているとき、どうしてから使うか。',c:['中に入れる溶液で共洗いしてから使う','純水でぬれたまま使う','加熱して乾かしてから使う','エタノールで洗って使う'],e:'ぬれたままだと中の溶液がうすまってしまいます。溶液を上から落とす器具は共洗いします。目盛りのある器具は加熱乾燥してはいけません。',s:'器具の名前と洗い方'},
+  {q:'コニカルビーカーが純水でぬれているとき、どうするのがよいか。',c:['ぬれたまま使ってよい','必ず共洗いしてから使う','加熱して完全に乾かす','新しいものと交換する'],e:'下で受ける容器は、水がついていても入れた溶質の物質量は変わらないので、ぬれたまま使えます。',s:'器具の名前と洗い方'},
+  {q:'中和滴定の標準溶液をつくるのによく使われる物質はどれか。',c:['シュウ酸','水酸化ナトリウム','塩化水素','アンモニア'],e:'シュウ酸の結晶は正確に質量をはかれ、空気中で変化しません。NaOH は潮解や CO₂ 吸収があるので不向きです。',s:'標準溶液'},
+  {q:'酢酸水溶液を水酸化ナトリウム水溶液で滴定するときに適した指示薬はどれか。',c:['フェノールフタレイン','メチルオレンジ','BTB溶液だけ','ヨウ素液'],e:'弱酸＋強塩基の中和点は塩基性側にあるので、塩基性側で色が変わるフェノールフタレインを使います。',s:'滴定曲線と指示薬'},
+  {q:'アンモニア水を塩酸で滴定するときに適した指示薬はどれか。',c:['メチルオレンジ','フェノールフタレイン','リトマス','ヨウ素液'],e:'強酸＋弱塩基の中和点は酸性側にあるので、酸性側で色が変わるメチルオレンジを使います。',s:'滴定曲線と指示薬'},
+  {q:'炭酸ナトリウム水溶液を塩酸で滴定したとき、第1中和点で起こる変化はどれか。',c:['Na₂CO₃ → NaHCO₃','NaHCO₃ → CO₂ ＋ H₂O','Na₂CO₃ → CO₂ ＋ H₂O','NaCl → Na₂CO₃'],e:'第1段階で Na₂CO₃ ＋ HCl → NaHCO₃ ＋ NaCl（フェノールフタレインで確認）、第2段階で NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂（メチルオレンジで確認）です。',s:'二段滴定',l:KB+'ab7_nidan_lesson.html'}
+ ]},
+{n:10,ch:3,t:'酸化数',sub:'酸化数の5つのルールと計算、例外',l:KB+'oxnum_lesson.html',ln:'酸化数のルールと計算',
+ pts:[
+  '酸化数のルール①：{{単体}}中の原子の酸化数は{{0}}（H₂、O₂、Cu など）。',
+  'ルール②：化合物中の H の酸化数は{{＋1}}、O の酸化数は{{－2}}。',
+  'ルール③：化合物全体の酸化数の合計は{{0}}。ルール④：単原子イオンの酸化数は、そのイオンの{{電荷}}に等しい（Na⁺ は＋1、Cl⁻ は－1）。',
+  'ルール⑤：多原子イオンでは、酸化数の合計がイオンの{{電荷}}に等しい（SO₄²⁻ なら合計 －2）。',
+  'わからない原子の酸化数は {{x}} とおいて計算する。例：H₂SO₄ の S は (＋1)×2 ＋ x ＋ (－2)×4 ＝ 0 より x ＝ {{＋6}}。',
+  '例外：過酸化水素 H₂O₂ の O は{{－1}}。NaH などの金属の水素化物の H は{{－1}}。',
+  'よく出る酸化数：KMnO₄ の Mn は{{＋7}}、K₂Cr₂O₇ の Cr は{{＋6}}、HNO₃ の N は{{＋5}}、NH₃ の N は{{－3}}。'
+ ],
+ qs:[
+  {q:'単体中の原子の酸化数はいくつか。',c:['0','＋1','－2','原子によって異なる'],e:'単体（H₂、O₂、Fe など）の原子の酸化数はすべて0です。',s:'酸化数のルール'},
+  {q:'H₂SO₄ 中の S の酸化数はいくつか。',c:['＋6','＋4','－2','＋2'],e:'(＋1)×2 ＋ x ＋ (－2)×4 ＝ 0 より x＝＋6 です。',s:'酸化数の計算'},
+  {q:'KMnO₄ 中の Mn の酸化数はいくつか。',c:['＋7','＋2','＋4','＋6'],e:'(＋1) ＋ x ＋ (－2)×4 ＝ 0 より x＝＋7 です。',s:'酸化数の計算'},
+  {q:'NH₄⁺ 中の N の酸化数はいくつか。',c:['－3','＋3','＋4','－4'],e:'イオンなので合計は＋1。x ＋ (＋1)×4 ＝ ＋1 より x＝－3 です。',s:'多原子イオンの酸化数'},
+  {q:'H₂O₂ 中の O の酸化数はいくつか。',c:['－1','－2','0','＋1'],e:'過酸化水素は例外で O は－1 です。(＋1)×2 ＋ 2x ＝ 0 より x＝－1。',s:'酸化数の例外'},
+  {q:'K₂Cr₂O₇ 中の Cr の酸化数はいくつか。',c:['＋6','＋3','＋7','＋12'],e:'(＋1)×2 ＋ 2x ＋ (－2)×7 ＝ 0 より 2x＝12、x＝＋6 です。Cr が2個あることに注意しましょう。',s:'酸化数の計算'}
+ ]},
+{n:11,ch:3,t:'酸化・還元の定義',sub:'酸素・水素・電子・酸化数の4つの見方',l:KB+'oxred_def_lesson.html',ln:'酸化・還元の定義',
+ pts:[
+  '酸素で見ると：酸素を{{受け取る}}と酸化された、酸素を{{失う}}と還元された。',
+  '水素で見ると：水素を{{失う}}と酸化された、水素を{{受け取る}}と還元された。',
+  '電子で見ると：電子を{{失う}}と酸化された、電子を{{受け取る}}と還元された。覚え方「電子を{{失う}}は酸化」。',
+  '酸化数で見ると：酸化数が{{増加}}すると酸化された、酸化数が{{減少}}すると還元された。',
+  '酸化と還元は必ず{{同時}}に起こる。一方が電子を失えば、もう一方がその電子を受け取る。これをまとめて{{酸化還元反応}}という。',
+  '反応の前後で酸化数が{{変化する}}原子があれば酸化還元反応。{{単体}}が反応に関わっている反応は、必ず酸化還元反応である。中和反応は酸化還元反応では{{ない}}。'
+ ],
+ qs:[
+  {q:'「酸化された」といえるのはどれか。',c:['電子を失った','電子を受け取った','酸素を失った','水素を受け取った'],e:'電子を失う・酸素を受け取る・水素を失う・酸化数が増える、のどれかがあれば「酸化された」です。',s:'酸化・還元の4つの見方'},
+  {q:'酸化数が減少した原子は、どうなったといえるか。',c:['還元された','酸化された','中和された','変化していない'],e:'酸化数が増えると酸化、減ると還元です。',s:'酸化数による定義'},
+  {q:'CuO ＋ H₂ → Cu ＋ H₂O の反応で、還元された物質はどれか。',c:['CuO','H₂','Cu','H₂O'],e:'CuO は酸素を失って Cu になりました（Cu の酸化数 ＋2→0）。よって CuO が還元されました。H₂ は酸素を受け取って酸化されています。',s:'酸化・還元の判定'},
+  {q:'酸化還元反応でないものはどれか。',c:['HCl ＋ NaOH → NaCl ＋ H₂O','2H₂ ＋ O₂ → 2H₂O','Zn ＋ 2HCl → ZnCl₂ ＋ H₂','2Mg ＋ O₂ → 2MgO'],e:'中和反応では酸化数が変化する原子がないので、酸化還元反応ではありません。単体がかかわる反応は必ず酸化還元反応です。',s:'酸化還元反応かどうかの判定'},
+  {q:'Zn → Zn²⁺ ＋ 2e⁻ で、亜鉛はどうなったか。',c:['電子を失って酸化された','電子を受け取って還元された','電子を失って還元された','電子を受け取って酸化された'],e:'電子を失ったので酸化されました。酸化数も 0→＋2 に増えています。',s:'電子による定義'},
+  {q:'酸化と還元の関係として正しいものはどれか。',c:['酸化と還元は必ず同時に起こる','酸化だけが起こる反応も多い','還元は酸化の後で別々に起こる','酸化と還元は温度で決まる'],e:'ある物質が失った電子を、別の物質が受け取ります。だから酸化と還元は必ず同時に起こります。',s:'酸化還元反応'}
+ ]},
+{n:12,ch:3,t:'酸化剤・還元剤と半反応式',sub:'主な酸化剤・還元剤の変化と色、H₂O₂・SO₂の二面性、半反応式のつくり方',l:KB+'oxred_agent_lesson.html',ln:'酸化剤・還元剤',
+ pts:[
+  '{{酸化剤}}は相手から電子を受け取り、相手を酸化する。自分自身は{{還元される}}（酸化数が減る）。{{還元剤}}は相手に電子を渡し、相手を還元する。自分自身は{{酸化される}}（酸化数が増える）。',
+  '過マンガン酸カリウム KMnO₄（硫酸酸性）：MnO₄⁻（{{赤紫}}色）→ Mn²⁺（ほぼ{{無色}}）。Mn の酸化数は＋7 → ＋2。',
+  'ニクロム酸カリウム K₂Cr₂O₇（硫酸酸性）：Cr₂O₇²⁻（{{橙赤}}色）→ Cr³⁺（{{緑}}色）。',
+  '硝酸：希硝酸は{{NO}}（無色）、濃硝酸は{{NO₂}}（赤褐色）を生じる。熱濃硫酸は{{SO₂}}を生じる。希硫酸は酸化剤に{{ならない}}。',
+  '過酸化水素 H₂O₂ と二酸化硫黄 SO₂ は、相手によって酸化剤にも還元剤にもなる（{{二面性}}）。H₂O₂ は KMnO₄ に対しては{{還元剤}}。SO₂ は H₂S に対しては{{酸化剤}}。',
+  'おもな還元剤：H₂S → {{S}}、(COOH)₂（シュウ酸）→ {{CO₂}}、Fe²⁺ → {{Fe³⁺}}、Sn²⁺ → Sn⁴⁺、KI（I⁻）→ {{I₂}}。',
+  '半反応式のつくり方：①反応前後の物質を書く → ②{{O}}の数を H₂O でそろえる → ③{{H}}の数を H⁺ でそろえる → ④{{電荷}}を e⁻ でそろえる。例：MnO₄⁻ ＋ 8H⁺ ＋ {{5}}e⁻ → Mn²⁺ ＋ 4H₂O。'
+ ],
+ qs:[
+  {q:'酸化剤について正しいものはどれか。',c:['相手から電子を受け取り、自分は還元される','相手に電子を渡し、自分は酸化される','相手から電子を受け取り、自分は酸化される','相手に電子を渡し、自分は還元される'],e:'酸化剤は相手を酸化させる道具です。電子を受け取るので、自分自身は還元されます（酸化数が減る）。',s:'酸化剤・還元剤とは'},
+  {q:'硫酸酸性の過マンガン酸カリウム水溶液が酸化剤としてはたらくときの色の変化はどれか。',c:['赤紫色 → ほぼ無色','橙赤色 → 緑色','無色 → 赤紫色','黄色 → 青色'],e:'MnO₄⁻（赤紫色）が Mn²⁺（淡桃色〜ほぼ無色）になります。橙赤色→緑色はニクロム酸カリウムです。',s:'主な酸化剤'},
+  {q:'銅に濃硝酸を加えたときに発生する気体はどれか。',c:['NO₂（二酸化窒素）','NO（一酸化窒素）','H₂（水素）','SO₂（二酸化硫黄）'],e:'濃硝酸は NO₂（赤褐色）、希硝酸は NO（無色）を発生します。銅は水素よりイオン化傾向が小さいので H₂ は出ません。',s:'主な酸化剤'},
+  {q:'過酸化水素が還元剤としてはたらく相手はどれか。',c:['硫酸酸性の過マンガン酸カリウム','ヨウ化カリウム','硫化水素','硫酸鉄(Ⅱ)'],e:'H₂O₂ はふつう酸化剤ですが、KMnO₄ のような強い酸化剤に対しては還元剤（O₂ を発生）としてはたらきます。',s:'H₂O₂・SO₂ の二面性'},
+  {q:'半反応式をつくるとき、O の数をそろえるために加えるものはどれか。',c:['H₂O','H⁺','e⁻','OH⁻'],e:'手順は「O を H₂O で → H を H⁺ で → 電荷を e⁻ で」そろえます。',s:'半反応式のつくり方'},
+  {q:'MnO₄⁻ ＋ 8H⁺ ＋ □e⁻ → Mn²⁺ ＋ 4H₂O の □ に入る数はどれか。',c:['5','2','3','7'],e:'Mn の酸化数が ＋7 → ＋2 と5減るので、e⁻ を5個受け取ります。左辺の電荷 (－1)＋(＋8)＋(－5)＝＋2 で右辺と一致します。',s:'半反応式のつくり方',l:KB+'oxred_agent_half.html'}
+ ]},
+{n:13,ch:3,t:'半反応式の組み合わせ・酸化還元滴定',sub:'e⁻ の数をそろえてイオン反応式に、物質量の比と滴定の計算',l:KB+'oxred_combine_lesson.html',ln:'半反応式の組み合わせ',
+ pts:[
+  '酸化剤と還元剤の半反応式を組み合わせるときは、受け取る e⁻ と渡す e⁻ の{{数をそろえて}}足し合わせ、e⁻ を消す。これで{{イオン反応式}}ができる。',
+  '例：MnO₄⁻（e⁻ を{{5}}個受け取る）と (COOH)₂（e⁻ を{{2}}個渡す）は、MnO₄⁻ を2倍、(COOH)₂ を5倍して足す。2MnO₄⁻ ＋ 5(COOH)₂ ＋ 6H⁺ → 2Mn²⁺ ＋ 10CO₂ ＋ 8H₂O。',
+  'イオン反応式に省略したイオン（K⁺ や SO₄²⁻）を両辺に加えると、{{化学反応式}}になる。',
+  '酸化還元反応がちょうど終わるとき、酸化剤が受け取る{{e⁻の物質量}} ＝ 還元剤が渡す{{e⁻の物質量}}。',
+  '酸化還元滴定の式：酸化剤の{{e⁻の数}} × 濃度 × 体積 ＝ 還元剤の e⁻ の数 × 濃度 × 体積。KMnO₄ 1 mol は e⁻ {{5}} mol、H₂O₂ 1 mol は e⁻ {{2}} mol 分。',
+  'KMnO₄ による滴定では、KMnO₄ 自身の{{赤紫}}色が消えなくなったところが終点。指示薬は{{いらない}}。硫酸酸性にするのは、塩酸は KMnO₄ に{{酸化されてしまう}}、硝酸は{{酸化剤}}としてはたらいてしまうから。'
+ ],
+ qs:[
+  {q:'半反応式を組み合わせてイオン反応式をつくるとき、何の数をそろえるか。',c:['電子 e⁻ の数','水素イオン H⁺ の数','水 H₂O の数','酸素原子の数'],e:'酸化剤が受け取る e⁻ と還元剤が渡す e⁻ の数をそろえて足し合わせると、e⁻ が消えてイオン反応式になります。',s:'半反応式の組み合わせ'},
+  {q:'MnO₄⁻（e⁻ 5個を受け取る）と (COOH)₂（e⁻ 2個を渡す）が反応するとき、物質量の比 MnO₄⁻：(COOH)₂ はどれか。',c:['2：5','5：2','1：1','1：5'],e:'e⁻ の数をそろえると 5×2＝2×5＝10。MnO₄⁻ を2、(COOH)₂ を5の割合で反応します。',s:'物質量の比'},
+  {q:'KMnO₄ 水溶液を使った酸化還元滴定で、終点を知る方法はどれか。',c:['KMnO₄ の赤紫色が消えずに残ったとき','フェノールフタレインが赤くなったとき','メチルオレンジが黄色になったとき','気体が出なくなったとき'],e:'KMnO₄ は反応すると無色になるので、赤紫色が消えなくなったところが終点です。指示薬はいりません。',s:'酸化還元滴定'},
+  {q:'KMnO₄ による滴定で、溶液を酸性にするのに使う酸はどれか。',c:['希硫酸','塩酸','硝酸','酢酸'],e:'塩酸は KMnO₄ に酸化されてしまい、硝酸は自分が酸化剤としてはたらいてしまうので使えません。希硫酸を使います。',s:'酸化還元滴定'},
+  {q:'H₂O₂（e⁻ 2個を渡す）0.010 mol と過不足なく反応する KMnO₄（e⁻ 5個を受け取る）は何 mol か。',c:['0.0040 mol','0.010 mol','0.025 mol','0.0020 mol'],e:'渡す e⁻ ＝ 2×0.010＝0.020 mol。KMnO₄ は 0.020÷5＝0.0040 mol です。',s:'酸化還元滴定の計算',l:KB+'oxred_combine_practice.html'},
+  {q:'酸化還元反応がちょうど終わるときの関係として正しいものはどれか。',c:['酸化剤が受け取る e⁻ の物質量 ＝ 還元剤が渡す e⁻ の物質量','酸化剤の物質量 ＝ 還元剤の物質量','酸化剤の体積 ＝ 還元剤の体積','H⁺ の物質量 ＝ OH⁻ の物質量'],e:'酸化還元滴定は「e⁻ のやりとりの量が等しい」ことで計算します。中和滴定の「H⁺ の mol＝OH⁻ の mol」と似た考え方です。',s:'酸化還元滴定の計算'}
+ ]},
+{n:14,ch:3,t:'金属のイオン化傾向と電池',sub:'イオン化列、金属樹、金属の反応性、ボルタ電池・ダニエル電池',l:KB+'ch11_ion_tendency.html',ln:'Ch.11 金属のイオン化傾向',
+ pts:[
+  '金属が水溶液中で電子を放出して陽イオンになろうとする性質を{{イオン化傾向}}という。イオン化傾向の大きい順に並べたものを{{イオン化列}}という。',
+  'イオン化列：Li・K・Ba・Ca・Na・Mg・Al・Zn・Fe・Ni・Sn・Pb・(H)・Cu・Hg・Ag・Pt・Au。覚え方「{{理科バカなまあ、あてにすなひどすぎる借金}}」。',
+  'イオン化傾向の大きい金属を、小さい金属のイオンの水溶液に入れると、大きいほうが溶け、小さいほうが{{析出}}する（{{金属樹}}）。硝酸銀水溶液＋Cu → {{銀樹}}、硫酸銅(Ⅱ)水溶液＋Zn → {{銅樹}}。',
+  '常温の水と反応するのは{{Li・K・Ba・Ca・Na}}。希塩酸・希硫酸と反応して H₂ を出すのは、{{水素}}よりイオン化傾向が大きい金属。Cu・Hg・Ag は硝酸や熱濃硫酸（酸化力のある酸）に溶ける。Pt・Au は{{王水}}にだけ溶ける。',
+  'Al・Fe・Ni は濃硝酸に入れると表面にち密な酸化被膜ができて溶けなくなる。これを{{不動態}}という。',
+  '電池では、イオン化傾向の{{大きい}}金属が{{負極}}（電子を出す・酸化）、小さい金属が{{正極}}（電子を受け取る・還元）になる。2つの金属のイオン化傾向の差が大きいほど起電力は{{大きい}}。',
+  '{{ダニエル電池}}：(－) Zn｜ZnSO₄aq｜CuSO₄aq｜Cu (＋)。負極 Zn → Zn²⁺ ＋ 2e⁻、正極 Cu²⁺ ＋ 2e⁻ → {{Cu}}。2つの水溶液は{{素焼き板}}で仕切る。'
+ ],
+ qs:[
+  {q:'イオン化傾向が大きい金属の特徴として正しいものはどれか。',c:['陽イオンになりやすく、反応しやすい','陽イオンになりにくく、反応しにくい','電子を受け取りやすい','水溶液中でイオンになれない'],e:'イオン化傾向が大きいほど、電子を出して陽イオンになりやすく、反応しやすい金属です。',s:'イオン化傾向とは'},
+  {q:'硝酸銀水溶液に銅板を入れたときに起こることはどれか。',c:['銅が溶けて、銀が析出する','銀が溶けて、銅が析出する','水素が発生する','何も起こらない'],e:'Cu のほうが Ag よりイオン化傾向が大きいので、Cu が Cu²⁺ になって溶け、Ag が析出します（銀樹）。',s:'金属樹'},
+  {q:'希塩酸に入れても溶けない金属はどれか。',c:['Cu（銅）','Zn（亜鉛）','Fe（鉄）','Mg（マグネシウム）'],e:'水素よりイオン化傾向が小さい Cu・Hg・Ag・Pt・Au は希塩酸に溶けません。',s:'金属の反応性',l:KB+'ch12_metal_reactivity.html'},
+  {q:'王水にしか溶けない金属の組合せはどれか。',c:['Pt と Au','Cu と Ag','Fe と Al','Na と K'],e:'白金 Pt と金 Au は、濃硝酸と濃塩酸を1：3で混ぜた王水にだけ溶けます。',s:'金属の反応性',l:KB+'ch12_metal_reactivity.html'},
+  {q:'濃硝酸に入れると不動態となって溶けない金属の組合せはどれか。',c:['Al・Fe・Ni','Cu・Ag・Hg','Zn・Sn・Pb','Na・K・Ca'],e:'Al・Fe・Ni は濃硝酸中で表面にち密な酸化被膜ができ、それ以上反応しなくなります（不動態）。',s:'不動態',l:KB+'ch12_metal_reactivity.html'},
+  {q:'ダニエル電池で負極になる金属と、そこで起こる反応の組合せはどれか。',c:['亜鉛：Zn → Zn²⁺ ＋ 2e⁻','銅：Cu → Cu²⁺ ＋ 2e⁻','亜鉛：Zn²⁺ ＋ 2e⁻ → Zn','銅：Cu²⁺ ＋ 2e⁻ → Cu'],e:'イオン化傾向の大きい Zn が負極になり、電子を出して溶けます（酸化）。正極では Cu²⁺ が電子を受け取って Cu が析出します。',s:'ダニエル電池',l:KB+'ch14_battery.html'}
+ ]}
+];
+
+</script>
+<script>
+(function(){
+var C=window.KCFG;
+var app=document.getElementById('app');
+var save={wrong:{},best:{}};
+try{var raw=localStorage.getItem(C.key);if(raw){var o=JSON.parse(raw);if(o&&o.wrong&&o.best)save=o;}}catch(e){}
+function persist(){try{localStorage.setItem(C.key,JSON.stringify(save));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function hl(s){return esc(s).replace(/\{\{(.+?)\}\}/g,'<span class="rs">$1</span>');}
+function wrongOf(n){var r=[];UNITS.forEach(function(u){if(n&&u.n!==n)return;u.qs.forEach(function(q,i){if(save.wrong[u.n+'-'+i])r.push({u:u,i:i,q:q});});});return r;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function unitByN(n){return UNITS.filter(function(u){return u.n===n})[0];}
+function go(h){if((location.hash||'#home')==='#'+h||(!location.hash&&h==='home')){route();}else{location.hash=h;}}
+function math(){if(!window.renderMathInElement)return;try{renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore',ignoredClasses:['katex']});}catch(e){}}
+function done(){math();window.scrollTo(0,0);}
+function revBtn(url,label,small){return '<a class="btn btn-gold'+(small?' btn-s':' btn-block')+'" target="_blank" rel="noopener" href="'+url+'">📘 復習：'+label+'</a>';}
+var S=null;
+
+/* 赤シート */
+function ptsHtml(u){
+  var h='';
+  if(u.groups){
+    u.groups.forEach(function(g){
+      h+='<div class="grp"><div class="grp-h">'+esc(g.name)+' <a class="grp-a noprint" target="_blank" rel="noopener" href="'+g.url+'">本編で復習 →</a></div><ul class="pts">';
+      g.pts.forEach(function(p){h+='<li>'+hl(p)+'</li>';});
+      h+='</ul></div>';
+    });
+  }else{
+    h+='<ul class="pts">';u.pts.forEach(function(p){h+='<li>'+hl(p)+'</li>';});h+='</ul>';
+  }
+  return h;
+}
+function sheetHtml(u){
+  return '<div class="sheetbar noprint"><button class="btn btn-red" id="sheetbtn">🔴 赤シートを開く</button><span class="small">大事な言葉がかくれています。ボタンを押すと全部見えます／かくれます。</span></div><div class="sheetbox closed" id="sheetbox">'+ptsHtml(u)+'</div>';
+}
+function bindSheet(){
+  var box=document.getElementById('sheetbox'),btn=document.getElementById('sheetbtn');
+  if(!box||!btn)return;
+  btn.onclick=function(){
+    var closed=box.classList.contains('closed');
+    if(closed){box.classList.remove('closed');btn.textContent='🔴 赤シートを閉じる';}
+    else{box.classList.add('closed');btn.textContent='🔴 赤シートを開く';}
+  };
+  /* 1語ずつタップで見る */
+  box.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.rs');if(t&&box.classList.contains('closed'))t.classList.toggle('peek');});
+}
+/* 花吹雪 */
+function hanafubuki(n){
+  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var cols=['#ffb7c5','#ff9bb3','#ffd1dc','#f8a5c2','#fff0f5'];
+  for(var i=0;i<n;i++){(function(){
+    var p=document.createElement('span');p.className='petal';
+    var w=10+Math.random()*10;
+    p.style.left=(Math.random()*100)+'vw';p.style.width=w+'px';p.style.height=(w*0.75)+'px';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.setProperty('--dx',(Math.random()*300-150)+'px');
+    p.style.setProperty('--rot',(360+Math.random()*540)+'deg');
+    p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(p);
+    setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},7500);
+  })();}
+}
+
+function home(){
+  S=null;
+  var allW=wrongOf(0).length;
+  var h='<div class="card"><b>'+esc(C.homeTitle)+'</b><div class="small">'+C.homeDesc+'</div></div>';
+  h+='<div class="card how"><b>🔰 使い方</b><ol><li>単元をえらぶ</li><li>🔴 赤シートで大事な言葉を覚える（かくれた言葉をタップすると1つずつ見られます）</li><li>✏️ 4択ミニテストに答える</li><li>まちがえたら 📘 本編へ飛んで復習</li></ol></div>';
+  if(allW>0){h+='<button class="btn btn-red btn-block" id="allw">❌ まちがえた問題だけ復習する（全単元 '+allW+'問）</button>';}
+  var lastCh=0;
+  UNITS.forEach(function(u){
+    if(u.ch!==lastCh){h+='<h2>'+esc(CHAPTERS[u.ch])+'</h2>';lastCh=u.ch;}
+    var b=save.best[u.n],w=wrongOf(u.n).length,bd;
+    if(!b){bd='<span class="badge b-no">未挑戦</span>';}
+    else{bd='<span class="badge '+(w===0?'b-ok':'b-ng')+'">'+(w===0?'✔ 全問正解':'❌ まちがい'+w)+'</span>';}
+    h+='<div class="card unit" data-u="'+u.n+'"><div class="unit-no">'+u.n+'</div><div class="unit-body"><div class="unit-t">'+esc(u.t)+'</div><div class="unit-s">'+esc(u.sub)+'</div></div>'+bd+'</div>';
+  });
+  h+='<div class="row"><button class="btn btn-sub" id="txt">📄 重要ポイントまとめ（赤シート・印刷用）</button></div>';
+  h+='<div class="row">';C.mains.forEach(function(m){h+='<a class="btn btn-sub" href="'+m[1]+'" target="_blank" rel="noopener">📘 本編：'+esc(m[0])+'</a>';});h+='</div>';
+  app.innerHTML=h;
+  var a=document.getElementById('allw');if(a)a.onclick=function(){startQuiz(0,true);};
+  document.getElementById('txt').onclick=function(){go('text');};
+  Array.prototype.forEach.call(app.querySelectorAll('.unit'),function(el){el.onclick=function(){go('unit/'+el.getAttribute('data-u'));};});
+  done();
+}
+
+function unitView(n){
+  S=null;
+  var u=unitByN(n);if(!u){home();return;}
+  var w=wrongOf(n).length;
+  var h='<button class="btn btn-sub" id="back">← もどる（単元一覧へ）</button>';
+  h+='<h2>'+u.n+'　'+esc(u.t)+'</h2><div class="small">'+esc(u.sub)+'</div>';
+  h+='<div class="card" style="margin-top:10px"><b>🔑 この単元の「これだけは」</b>'+sheetHtml(u)+'</div>';
+  h+='<button class="btn btn-main btn-block" id="go">✏️ 4択ミニテストに挑戦（'+u.qs.length+'問）</button>';
+  if(w>0)h+='<button class="btn btn-red btn-block" id="gow">❌ この単元のまちがいだけ復習（'+w+'問）</button>';
+  h+=revBtn(u.l,'本編「'+esc(u.ln)+'」へ');
+  h+='<div class="note">※本編は新しいタブで開きます。復習が終わったらタブを閉じると、ここにもどれます。</div>';
+  var p=unitByN(n-1),nx=unitByN(n+1);
+  h+='<div class="row">'+(p?'<button class="btn btn-sub" id="pv">← '+p.n+' '+esc(p.t)+'</button>':'')+(nx?'<button class="btn btn-sub" id="nx">'+nx.n+' '+esc(nx.t)+' →</button>':'')+'</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('go').onclick=function(){startQuiz(n,false);};
+  var g=document.getElementById('gow');if(g)g.onclick=function(){startQuiz(n,true);};
+  var pv=document.getElementById('pv');if(pv)pv.onclick=function(){go('unit/'+p.n);};
+  var nb=document.getElementById('nx');if(nb)nb.onclick=function(){go('unit/'+nx.n);};
+  done();
+}
+
+function startQuiz(n,onlyWrong){
+  var items=[];
+  if(onlyWrong){wrongOf(n).forEach(function(x){items.push({u:x.u,i:x.i,q:x.q});});}
+  else{var u=unitByN(n);u.qs.forEach(function(q,i){items.push({u:u,i:i,q:q});});}
+  if(!items.length){go(n?('unit/'+n):'home');return;}
+  items=shuffle(items);
+  items.forEach(function(it){it.opts=shuffle(it.q.c.map(function(t,k){return{t:t,ok:k===0};}));it.sel=-1;});
+  S={n:n,only:onlyWrong,items:items,graded:false,warned:false};
+  quizPage();
+}
+function quizPage(){
+  var h='<button class="btn btn-sub" id="back">← もどる（'+(S.n?'単元へ':'単元一覧へ')+'）</button>';
+  h+='<h2>'+(S.only?'【まちがい復習】':'')+(S.n?(S.n+'　'+esc(unitByN(S.n).t)):'全単元')+'　4択（'+S.items.length+'問）</h2>';
+  h+='<div class="small">ぜんぶ選んでから、いちばん下の「採点する」を押してください。</div><div id="sum"></div>';
+  S.items.forEach(function(it,idx){
+    h+='<div class="card q-card" id="qc'+idx+'"><div class="q-no">問'+(idx+1)+(S.n?'':' <span class="q-unit">（'+it.u.n+' '+esc(it.u.t)+'）</span>')+'</div><div class="q-text">'+esc(it.q.q)+'</div>';
+    it.opts.forEach(function(o,k){h+='<button class="choice" data-i="'+idx+'" data-k="'+k+'"><span class="mk">'+['①','②','③','④'][k]+'</span><span>'+esc(o.t)+'</span></button>';});
+    h+='<div class="fb" id="fb'+idx+'"></div></div>';
+  });
+  h+='<div id="gradebox"><div class="small" id="cnt" style="text-align:center;margin-bottom:6px"></div><button class="btn btn-main btn-block" id="grade">✔ 採点する</button></div><div id="after"></div>';
+  app.innerHTML=h;
+  document.getElementById('back').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  Array.prototype.forEach.call(app.querySelectorAll('.choice'),function(b){b.onclick=function(){pick(parseInt(b.getAttribute('data-i'),10),parseInt(b.getAttribute('data-k'),10));};});
+  document.getElementById('grade').onclick=grade;
+  updateCount();done();
+}
+function answered(){return S.items.filter(function(it){return it.sel>=0;}).length;}
+function updateCount(){var el=document.getElementById('cnt');if(el)el.textContent='答えた数 '+answered()+' / '+S.items.length+'問';}
+function pick(i,k){
+  if(S.graded)return;
+  S.items[i].sel=k;S.warned=false;
+  var g=document.getElementById('grade');if(g)g.textContent='✔ 採点する';
+  var w=document.getElementById('warnmsg');if(w)w.remove();
+  Array.prototype.forEach.call(document.querySelectorAll('#qc'+i+' .choice'),function(b){b.classList.toggle('sel',parseInt(b.getAttribute('data-k'),10)===k);});
+  updateCount();
+}
+function qUrl(it){return it.q.l||it.u.l;}
+function grade(){
+  if(S.graded)return;
+  var un=S.items.length-answered();
+  if(un>0&&!S.warned){
+    S.warned=true;
+    document.getElementById('grade').textContent='このまま採点する（答えていない問題は不正解になります）';
+    var gb=document.getElementById('gradebox');
+    if(!document.getElementById('warnmsg')){var d=document.createElement('div');d.id='warnmsg';d.className='warn';d.textContent='まだ答えていない問題が '+un+'問あります。';gb.insertBefore(d,gb.firstChild);}
+    return;
+  }
+  S.graded=true;
+  var okc=0,ng=[];
+  S.items.forEach(function(it,idx){
+    var ok=it.sel>=0&&it.opts[it.sel].ok,key=it.u.n+'-'+it.i;
+    if(ok){okc++;delete save.wrong[key];}else{ng.push(it);save.wrong[key]=true;}
+    var card=document.getElementById('qc'+idx);card.classList.add(ok?'ok':'ng');
+    Array.prototype.forEach.call(card.querySelectorAll('.choice'),function(b,k){b.disabled=true;b.classList.remove('sel');if(it.opts[k].ok)b.classList.add('right');else if(k===it.sel)b.classList.add('wrong');});
+    var fb='<div class="explain"><div class="verdict '+(ok?'ok':'ng')+'">'+(ok?'⭕ 正解！':(it.sel<0?'❌ 未回答':'❌ 不正解'))+'</div>'+esc(it.q.e)+'</div>';
+    if(!ok)fb+=revBtn(qUrl(it),'本編「'+esc(it.q.s)+'」へ',true);
+    document.getElementById('fb'+idx).innerHTML=fb;
+    if(ok){
+      card.classList.add('collapsed');
+      var ol=document.createElement('span');ol.className='okline';ol.textContent='⭕ 正解（タップで問題と解説を見る）';
+      ol.onclick=function(){card.classList.remove('collapsed');};
+      card.querySelector('.q-no').appendChild(document.createTextNode('　'));
+      card.querySelector('.q-no').appendChild(ol);
+    }
+  });
+  if(!S.only&&S.n){save.best[S.n]={c:okc,t:S.items.length};}
+  persist();
+  document.getElementById('gradebox').remove();
+  var total=S.items.length;
+  document.getElementById('sum').innerHTML='<div class="card"><div class="small" style="text-align:center">'+(S.only?'まちがい復習の結果':'採点結果')+'</div><div class="score">'+okc+' / '+total+'</div><div style="text-align:center;font-weight:700;color:'+(ng.length?'var(--red)':'var(--green)')+'">'+(ng.length?'まちがえた問題は '+ng.length+'問。下に表示しています。本編で復習しよう！':'🌸 全問正解！よくがんばりました 🌸')+'</div></div>';
+  if(okc>0)hanafubuki(ng.length?Math.min(okc*10,60):150);
+  var remain=wrongOf(S.n).length;
+  var a='<div class="row">';
+  if(remain>0)a+='<button class="btn btn-red" id="rt">🔁 まちがいだけやり直す（'+remain+'問）</button>';
+  if(S.n&&ng.length)a+='<a class="btn btn-gold" target="_blank" rel="noopener" href="'+unitByN(S.n).l+'">📘 本編で復習</a>';
+  a+='<button class="btn btn-sub" id="bk">← もどる（'+(S.n?'この単元へ':'単元一覧へ')+'）</button></div>';
+  if(S.n)a+='<div class="row"><button class="btn btn-sub" id="hm">単元一覧へ</button></div>';
+  document.getElementById('after').innerHTML=a;
+  var rt=document.getElementById('rt');if(rt)rt.onclick=function(){startQuiz(S.n,true);};
+  document.getElementById('bk').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  var hm=document.getElementById('hm');if(hm)hm.onclick=function(){go('home');};
+  done();
+}
+function textView(){
+  S=null;
+  var h='<div class="noprint"><button class="btn btn-sub" id="back">← もどる（単元一覧へ）</button> <button class="btn btn-main" id="pr">🖨 印刷する</button></div>';
+  h+='<h2>'+esc(C.title)+' ─ 重要ポイントまとめ</h2>';
+  h+='<div class="sheetbar noprint"><button class="btn btn-red" id="sheetbtn">🔴 赤シートを開く</button><span class="small">全単元の大事な言葉をまとめてかくせます。印刷は、いまの表示のまま出ます。</span></div>';
+  h+='<div class="sheetbox closed" id="sheetbox">';
+  UNITS.forEach(function(u){h+='<div class="card"><b>'+u.n+'　'+esc(u.t)+'</b><div class="small">'+esc(u.sub)+'</div><div style="margin-top:8px">'+ptsHtml(u)+'</div></div>';});
+  h+='</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('pr').onclick=function(){window.print();};
+  done();
+}
+function route(){
+  var h=(location.hash||'#home').replace(/^#/,'');
+  if(h==='text')return textView();
+  var m=h.match(/^unit\/(\d+)$/);
+  if(m)return unitView(parseInt(m[1],10));
+  home();
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('load',function(){if(window.renderMathInElement)math();});
+route();
+})();
+
+</script>
+</body>
+</html>
