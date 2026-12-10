@@ -34,6 +34,7 @@ body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meir
 .unit-hd{padding:11px 16px;display:flex;align-items:center;gap:10px;color:#fff}
 .unit-hd.ch-busshitsu{background:linear-gradient(90deg,#d97706,#f59e0b)}
 .unit-hd.ch-atom{background:linear-gradient(90deg,#1e40af,#3b82f6)}
+.unit-hd.ch-mol{background:linear-gradient(90deg,#047857,#10b981)}
 .unit-hd.ch-oxred{background:linear-gradient(90deg,#0f766e,#14b8a6)}
 .unit-hd.ch-oxred2{background:linear-gradient(90deg,#6d28d9,#7c3aed)}
 .unit-hd.ch-oxred-old{background:linear-gradient(90deg,#78716c,#a8a29e)}
@@ -110,7 +111,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
 <canvas id="cnf"></canvas>
 <div class="top-header">
   <h1>🌱 GAMBA 化学 単元表</h1>
-  <p>高校化学基礎 — 物質の構成・原子の構造・酸化還元・酸と塩基 ほか</p>
+  <p>高校化学基礎 — 物質の構成・原子の構造・物質量と化学反応式・酸化還元・酸と塩基 ほか</p>
   <div class="school-tag">江原予備校</div>
   <div class="summary-bar">
     <div class="sum-item"><span class="sum-dot sum-dot-a"></span>A 完璧 <span class="sum-count" id="cnt-a">0</span></div>
@@ -214,7 +215,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
   <div class="unit">
     <div class="unit-hd ch-atom"><span class="unit-num">第2章</span><span class="unit-title">原子の構造</span><span class="unit-badge">基礎</span></div>
     <div class="unit-body">
-      <div class="group-label">⚛ 原子と元素・原子の中身</div>
+      <div class="group-label">⚛ 原子の構造・周期表とイオン</div>
       <div class="sec-grid" id="grid-atom-1"><div class="sec-card" data-id="atm01">
       <div class="sc-hd">
         <span class="sc-num">①</span>
@@ -238,9 +239,20 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
     </div>
   </div>
 
+  <!-- 章3:物質量と化学反応式 -->
+  <div class="unit">
+    <div class="unit-hd ch-mol"><span class="unit-num">第3章</span><span class="unit-title">物質量と化学反応式</span><span class="unit-badge">基礎〜応用</span></div>
+    <div class="unit-body">
+      <div class="group-label">⚖️ 原子量と物質量（mol）</div>
+      <div class="sec-grid" id="grid-mol-1"></div>
+      <div class="group-label">🧪 濃度と化学反応式</div>
+      <div class="sec-grid" id="grid-mol-2"></div>
+    </div>
+  </div>
+
   <!-- 章3:酸化還元(新シリーズ) -->
   <div class="unit">
-    <div class="unit-hd ch-oxred"><span class="unit-num">第3章</span><span class="unit-title">酸化還元</span><span class="unit-badge">基礎〜応用</span></div>
+    <div class="unit-hd ch-oxred"><span class="unit-num">第4章</span><span class="unit-title">酸化還元</span><span class="unit-badge">基礎〜応用</span></div>
     <div class="unit-body">
       <div class="group-label">🔢 酸化数の定義と計算</div>
       <div class="sec-grid" id="grid-oxred-1"><div class="sec-card" data-id="ox01">
@@ -445,7 +457,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
 
   <!-- 章4:酸化還元応用 -->
   <div class="unit">
-    <div class="unit-hd ch-oxred2"><span class="unit-num">第4章</span><span class="unit-title">酸化還元滴定・COD・DO(旧シリーズ)</span><span class="unit-badge">応用</span></div>
+    <div class="unit-hd ch-oxred2"><span class="unit-num">第5章</span><span class="unit-title">酸化還元滴定・COD・DO(旧シリーズ)</span><span class="unit-badge">応用</span></div>
     <div class="unit-body">
       <div class="group-label">🧫 酸化還元(1) レッスン・問題・テスト</div>
       <div class="sec-grid" id="grid-oxred-old-1"><div class="sec-card" data-id="ox09">
@@ -570,7 +582,7 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
 
   <!-- 章:酸と塩基・中和 -->
   <div class="unit">
-    <div class="unit-hd ch-acid"><span class="unit-num">第5章</span><span class="unit-title">酸と塩基・中和</span><span class="unit-badge">基礎〜応用</span></div>
+    <div class="unit-hd ch-acid"><span class="unit-num">第6章</span><span class="unit-title">酸と塩基・中和</span><span class="unit-badge">基礎〜応用</span></div>
     <div class="unit-body">
       <div class="group-label">🍋 酸と塩基・pH</div>
       <div class="sec-grid" id="grid-acid-1"></div>
@@ -664,59 +676,73 @@ const UNITS=[
     btns:[{label:'📖 学習',href:'kagaku3.html',cls:''},{label:'🎯 演習',href:'kagaku3-1.html',cls:'sc-btn-drill'}]},
 
   // === 第2章 原子の構造 ===
-  {id:'atm01',num:'①',title:'原子と元素・原子の構造',sub:['原子と元素の違い','原子核・陽子・中性子・電子','原子番号と質量数'],group:'atom-1',chapter:'第2章 原子の構造',
-    btns:[{label:'📖 学習',href:'chem_atom.html',cls:''}]},
+  {id:'atm01',num:'①',title:'原子の構造と電子配置',sub:['原子核・陽子・中性子・電子','原子番号・質量数・同位体','電子殻と電子配置・貴ガス'],group:'atom-1',chapter:'第2章 原子の構造',
+    btns:[{label:'📖 レッスン',href:'chem_atom.html',cls:''},{label:'🎯 練習問題',href:'chem_atom_practice.html',cls:'sc-btn-drill'}]},
+  {id:'atm02',num:'②',title:'周期表とイオン・イオン化エネルギー',sub:['典型元素・遷移元素・同族元素','イオンのでき方・原子半径','イオン化エネルギー・電子親和力・電気陰性度'],group:'atom-1',chapter:'第2章 原子の構造',
+    btns:[{label:'📖 レッスン',href:'chem_ion.html',cls:''},{label:'🎯 練習問題',href:'chem_ion_practice.html',cls:'sc-btn-drill'}]},
+
+  // === 第3章 物質量と化学反応式 ===
+  {id:'mol01',num:'①',title:'化学反応の法則と原子量・分子量',sub:['質量保存・定比例・倍数比例の法則','原子量（同位体の平均）','分子量・式量・空気の平均分子量'],group:'mol-1',chapter:'第3章 物質量と化学反応式',
+    btns:[{label:'📖 レッスン',href:'mol1_lesson.html',cls:''},{label:'🎯 練習問題',href:'mol1_practice.html',cls:'sc-btn-drill'}]},
+  {id:'mol02',num:'②',title:'物質量（mol）の計算',sub:['アボガドロ数 6.0×10²³','個数・質量・気体の体積 ⇔ mol','22.4L/mol（標準状態）'],group:'mol-1',chapter:'第3章 物質量と化学反応式',
+    btns:[{label:'📖 レッスン',href:'mol2_lesson.html',cls:''},{label:'🎯 練習問題',href:'mol2_practice.html',cls:'sc-btn-drill'}]},
+  {id:'mol03',num:'③',title:'溶液の濃度',sub:['質量パーセント濃度・モル濃度・質量モル濃度','メスフラスコの使い方','密度の換算・水和物'],group:'mol-2',chapter:'第3章 物質量と化学反応式',
+    btns:[{label:'📖 レッスン',href:'mol3_lesson.html',cls:''},{label:'🎯 練習問題',href:'mol3_practice.html',cls:'sc-btn-drill'}]},
+  {id:'mol04',num:'④',title:'化学反応式のつくり方',sub:['目算法（燃焼の式）','未定係数法','イオン反応式'],group:'mol-2',chapter:'第3章 物質量と化学反応式',
+    btns:[{label:'📖 レッスン',href:'mol4_lesson.html',cls:''},{label:'🎯 練習問題',href:'mol4_practice.html',cls:'sc-btn-drill'}]},
+  {id:'mol05',num:'⑤',title:'化学反応式の量的関係',sub:['係数比＝mol比＝体積比','過不足のある反応','混合気体・純度の計算'],group:'mol-2',chapter:'第3章 物質量と化学反応式',
+    btns:[{label:'📖 レッスン',href:'mol5_lesson.html',cls:''},{label:'🎯 練習問題',href:'mol5_practice.html',cls:'sc-btn-drill'}]},
 
   // === 第3章 酸化還元(新シリーズ) ===
-  {id:'ox01',num:'①',title:'酸化数のルールと計算',sub:['5つのルール','x をおいた計算','例外(H₂O₂・NaH・OF₂)'],group:'oxred-1',chapter:'第3章 酸化還元',
+  {id:'ox01',num:'①',title:'酸化数のルールと計算',sub:['5つのルール','x をおいた計算','例外(H₂O₂・NaH・OF₂)'],group:'oxred-1',chapter:'第4章 酸化還元',
     btns:[{label:'📖 レッスン',href:'oxnum_lesson.html',cls:''}]},
-  {id:'ox02',num:'②',title:'酸化数 練習問題(20問)',sub:['単体・単原子イオン','多原子イオン・例外','KMnO₄・K₂Cr₂O₇・Fe₃O₄'],group:'oxred-1',chapter:'第3章 酸化還元',
+  {id:'ox02',num:'②',title:'酸化数 練習問題(20問)',sub:['単体・単原子イオン','多原子イオン・例外','KMnO₄・K₂Cr₂O₇・Fe₃O₄'],group:'oxred-1',chapter:'第4章 酸化還元',
     btns:[{label:'🎯 練習問題',href:'oxnum_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ox03',num:'③',title:'酸化・還元の定義',sub:['①酸素 ②水素 ③電子 ④酸化数','SVG電子移動図','ポップアップ解説付き'],group:'oxred-2',chapter:'第3章 酸化還元',
+  {id:'ox03',num:'③',title:'酸化・還元の定義',sub:['①酸素 ②水素 ③電子 ④酸化数','SVG電子移動図','ポップアップ解説付き'],group:'oxred-2',chapter:'第4章 酸化還元',
     btns:[{label:'📖 レッスン',href:'oxred_def_lesson.html',cls:''}]},
-  {id:'ox04',num:'④',title:'酸化・還元の定義 練習問題(20問)',sub:['4視点の識別','酸化剤・還元剤の識別','酸化還元かどうかの判定'],group:'oxred-2',chapter:'第3章 酸化還元',
+  {id:'ox04',num:'④',title:'酸化・還元の定義 練習問題(20問)',sub:['4視点の識別','酸化剤・還元剤の識別','酸化還元かどうかの判定'],group:'oxred-2',chapter:'第4章 酸化還元',
     btns:[{label:'🎯 練習問題',href:'oxred_def_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ox05',num:'⑤',title:'酸化剤・還元剤 レッスン',sub:['酸化剤8種・還元剤6種','色の変化・反応前後','H₂O₂・SO₂の二面性'],group:'oxred-3',chapter:'第3章 酸化還元',
+  {id:'ox05',num:'⑤',title:'酸化剤・還元剤 レッスン',sub:['酸化剤8種・還元剤6種','色の変化・反応前後','H₂O₂・SO₂の二面性'],group:'oxred-3',chapter:'第4章 酸化還元',
     btns:[{label:'📖 レッスン',href:'oxred_agent_lesson.html',cls:''}]},
-  {id:'ox06',num:'⑥',title:'語群穴埋め練習(28問)',sub:['酸化剤16問・還元剤12問','タップして空欄を埋める','色付き化学式で確認'],group:'oxred-3',chapter:'第3章 酸化還元',
+  {id:'ox06',num:'⑥',title:'語群穴埋め練習(28問)',sub:['酸化剤16問・還元剤12問','タップして空欄を埋める','色付き化学式で確認'],group:'oxred-3',chapter:'第4章 酸化還元',
     btns:[{label:'✏️ 穴埋め',href:'oxred_agent_fill.html',cls:'sc-btn-fill'}]},
-  {id:'ox07',num:'⑦',title:'半反応式ステッパー(14種)',sub:['O→H→電荷の手順','ステップごとに解説','完成ステップで花吹雪🎉'],group:'oxred-3',chapter:'第3章 酸化還元',
+  {id:'ox07',num:'⑦',title:'半反応式ステッパー(14種)',sub:['O→H→電荷の手順','ステップごとに解説','完成ステップで花吹雪🎉'],group:'oxred-3',chapter:'第4章 酸化還元',
     btns:[{label:'⚗️ ステッパー',href:'oxred_agent_half.html',cls:'sc-btn-half'}]},
-  {id:'ox08',num:'⑧',title:'酸化剤・還元剤 練習問題(20問)',sub:['反応前後・色・二面性','半反応式の正誤','接触法など応用問題'],group:'oxred-3',chapter:'第3章 酸化還元',
+  {id:'ox08',num:'⑧',title:'酸化剤・還元剤 練習問題(20問)',sub:['反応前後・色・二面性','半反応式の正誤','接触法など応用問題'],group:'oxred-3',chapter:'第4章 酸化還元',
     btns:[{label:'🎯 練習問題',href:'oxred_agent_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ox15',num:'⑮',title:'半反応式の組み合わせ レッスン',sub:['入試頻出6反応を段階的に解説','e⁻の係数を揃えるステッパー','KMnO₄・K₂Cr₂O₇・Cl₂・HNO₃'],group:'oxred-4',chapter:'第3章 酸化還元',
+  {id:'ox15',num:'⑮',title:'半反応式の組み合わせ レッスン',sub:['入試頻出6反応を段階的に解説','e⁻の係数を揃えるステッパー','KMnO₄・K₂Cr₂O₇・Cl₂・HNO₃'],group:'oxred-4',chapter:'第4章 酸化還元',
     btns:[{label:'📖 レッスン',href:'oxred_combine_lesson.html',cls:''}]},
-  {id:'ox16',num:'⑯',title:'半反応式の組み合わせ 練習問題(20問)',sub:['e⁻の数・係数・mol比','濃度計算・滴定計算','イオン反応式の正誤問題'],group:'oxred-4',chapter:'第3章 酸化還元',
+  {id:'ox16',num:'⑯',title:'半反応式の組み合わせ 練習問題(20問)',sub:['e⁻の数・係数・mol比','濃度計算・滴定計算','イオン反応式の正誤問題'],group:'oxred-4',chapter:'第4章 酸化還元',
     btns:[{label:'🎯 練習問題',href:'oxred_combine_practice.html',cls:'sc-btn-drill'}]},
 
   // === 第4章 酸化還元応用(旧シリーズ) ===
-  {id:'ox09',num:'⑨',title:'旧レッスン:酸化還元(1)',sub:['酸化数・定義の概要','酸化剤・還元剤','半反応式の基礎'],group:'oxred-old-1',chapter:'第4章 酸化還元応用',
+  {id:'ox09',num:'⑨',title:'旧レッスン:酸化還元(1)',sub:['酸化数・定義の概要','酸化剤・還元剤','半反応式の基礎'],group:'oxred-old-1',chapter:'第5章 酸化還元応用',
     btns:[{label:'📖 レッスン',href:'chem_oxred.html',cls:''}]},
-  {id:'ox10',num:'⑩',title:'旧練習問題:酸化還元(1)',sub:['酸化数・識別','酸化剤・還元剤','半反応式基礎'],group:'oxred-old-1',chapter:'第4章 酸化還元応用',
+  {id:'ox10',num:'⑩',title:'旧練習問題:酸化還元(1)',sub:['酸化数・識別','酸化剤・還元剤','半反応式基礎'],group:'oxred-old-1',chapter:'第5章 酸化還元応用',
     btns:[{label:'🎯 練習問題',href:'chem_oxred_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ox11',num:'⑪',title:'旧確認問題:酸化還元(1)',sub:['4セクション構成','計算・識別・半反応式','基礎滴定'],group:'oxred-old-1',chapter:'第4章 酸化還元応用',
+  {id:'ox11',num:'⑪',title:'旧確認問題:酸化還元(1)',sub:['4セクション構成','計算・識別・半反応式','基礎滴定'],group:'oxred-old-1',chapter:'第5章 酸化還元応用',
     btns:[{label:'📋 確認',href:'chem_oxred_check.html',cls:'sc-btn-sub'}]},
-  {id:'ox12',num:'⑫',title:'旧単元末テスト:酸化還元(1)',sub:['大学入試問題改題','KMnO₄滴定','過酸化水素滴定の計算'],group:'oxred-old-1',chapter:'第4章 酸化還元応用',
+  {id:'ox12',num:'⑫',title:'旧単元末テスト:酸化還元(1)',sub:['大学入試問題改題','KMnO₄滴定','過酸化水素滴定の計算'],group:'oxred-old-1',chapter:'第5章 酸化還元応用',
     btns:[{label:'🏆 テスト',href:'chem_oxred_test.html',cls:'sc-btn-sub'}]},
-  {id:'ox13',num:'⑬',title:'旧レッスン:酸化還元(2)',sub:['ヨウ素滴定・バックタイトレーション','COD・ウィンクラー法(DO)','molの橋渡し図解'],group:'oxred-old-2',chapter:'第4章 酸化還元応用',
+  {id:'ox13',num:'⑬',title:'旧レッスン:酸化還元(2)',sub:['ヨウ素滴定・バックタイトレーション','COD・ウィンクラー法(DO)','molの橋渡し図解'],group:'oxred-old-2',chapter:'第5章 酸化還元応用',
     btns:[{label:'📖 レッスン',href:'chem_oxred2.html',cls:''}]},
-  {id:'ox14',num:'⑭',title:'旧:半反応式マスター(旧版)',sub:['フラッシュカード+クイズ','半反応式ステッパー(12種)','二面性マスター・語群穴埋め'],group:'oxred-old-2',chapter:'第4章 酸化還元応用',
+  {id:'ox14',num:'⑭',title:'旧:半反応式マスター(旧版)',sub:['フラッシュカード+クイズ','半反応式ステッパー(12種)','二面性マスター・語群穴埋め'],group:'oxred-old-2',chapter:'第5章 酸化還元応用',
     btns:[{label:'⚗️ 半反応式',href:'chem_oxred_halfreaction.html',cls:'sc-btn-half'}]},
 
   // === 第5章 酸と塩基・中和 ===
-  {id:'ab01',num:'①',title:'酸と塩基の定義・価数と電離度',sub:['アレニウス・ブレンステッドの定義', 'H が減ったら酸・増えたら塩基', '強酸・弱酸と酸化物'],group:'acid-1',chapter:'第5章 酸と塩基・中和',
+  {id:'ab01',num:'①',title:'酸と塩基の定義・価数と電離度',sub:['アレニウス・ブレンステッドの定義', 'H が減ったら酸・増えたら塩基', '強酸・弱酸と酸化物'],group:'acid-1',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab1_def_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab1_def_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab02',num:'②',title:'水のイオン積と pH の計算',sub:['[H⁺]・[OH⁻] と Kw', 'pH 計算の4パターン', 'pOH を使う別解・希釈'],group:'acid-1',chapter:'第5章 酸と塩基・中和',
+  {id:'ab02',num:'②',title:'水のイオン積と pH の計算',sub:['[H⁺]・[OH⁻] と Kw', 'pH 計算の4パターン', 'pOH を使う別解・希釈'],group:'acid-1',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab2_ph_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab2_ph_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab03',num:'③',title:'中和反応と塩・塩の水溶液の性質',sub:['中和反応式のつくり方', '酸性塩・正塩・塩基性塩', '液性は「強いほうが勝つ」・弱酸の遊離'],group:'acid-2',chapter:'第5章 酸と塩基・中和',
+  {id:'ab03',num:'③',title:'中和反応と塩・塩の水溶液の性質',sub:['中和反応式のつくり方', '酸性塩・正塩・塩基性塩', '液性は「強いほうが勝つ」・弱酸の遊離'],group:'acid-2',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab3_salt_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab3_salt_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab04',num:'④',title:'中和の量的関係（中和の計算）',sub:['H⁺ の mol ＝ OH⁻ の mol', '溶液・固体・気体・一部をとる', '弱酸も全部中和する'],group:'acid-2',chapter:'第5章 酸と塩基・中和',
+  {id:'ab04',num:'④',title:'中和の量的関係（中和の計算）',sub:['H⁺ の mol ＝ OH⁻ の mol', '溶液・固体・気体・一部をとる', '弱酸も全部中和する'],group:'acid-2',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab4_calc_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab4_calc_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab05',num:'⑤',title:'中和滴定の器具と滴定曲線・指示薬',sub:['器具の名前と共洗い', 'フェノールフタレイン・メチルオレンジ', '滴定曲線から指示薬を選ぶ'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+  {id:'ab05',num:'⑤',title:'中和滴定の器具と滴定曲線・指示薬',sub:['器具の名前と共洗い', 'フェノールフタレイン・メチルオレンジ', '滴定曲線から指示薬を選ぶ'],group:'acid-3',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab5_titr_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab5_titr_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab06',num:'⑥',title:'中和滴定の実験と計算・逆滴定',sub:['シュウ酸標準溶液→NaOH→酢酸', '食酢の濃度', '逆滴定（NH₃・CO₂・窒素の定量）'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+  {id:'ab06',num:'⑥',title:'中和滴定の実験と計算・逆滴定',sub:['シュウ酸標準溶液→NaOH→酢酸', '食酢の濃度', '逆滴定（NH₃・CO₂・窒素の定量）'],group:'acid-3',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab6_jikken_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab6_jikken_practice.html',cls:'sc-btn-drill'}]},
-  {id:'ab07',num:'⑦',title:'二段滴定（炭酸ナトリウムの中和）',sub:['潮解と風解', 'Na₂CO₃ の二段階中和', 'NaOH・NaHCO₃ との混合物の3パターン'],group:'acid-3',chapter:'第5章 酸と塩基・中和',
+  {id:'ab07',num:'⑦',title:'二段滴定（炭酸ナトリウムの中和）',sub:['潮解と風解', 'Na₂CO₃ の二段階中和', 'NaOH・NaHCO₃ との混合物の3パターン'],group:'acid-3',chapter:'第6章 酸と塩基・中和',
     btns:[{label:'📖 レッスン',href:'ab7_nidan_lesson.html',cls:''},{label:'🎯 練習問題',href:'ab7_nidan_practice.html',cls:'sc-btn-drill'}]},
 
   // === 発展学習 ===

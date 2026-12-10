@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題：周期表とイオン・イオン化エネルギー | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="chem_ion.html">📖 レッスンへ戻る</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 原子の構造 / 2 / 練習問題</div>
+  <h1>練習問題：周期表とイオン・イオン化エネルギー</h1>
+  <p class="sub">レッスンで学んだことを確かめます。<br>わからないときは「ヒント」ボタンで考え方を確認できます。</p>
+  <div class="meta"><span class="badge">📝 全18問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 18 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>周期表<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>典型元素：1・2・13～18族、遷移元素：3～12族（すべて金属）。アルカリ金属・アルカリ土類金属・ハロゲン・貴ガス。</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">H を除く1族の元素をまとめて何というか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：アルカリ金属</button>
+<button class="q4-c" data-v="b">イ：アルカリ土類金属</button>
+<button class="q4-c" data-v="c">ウ：ハロゲン</button>
+<button class="q4-c" data-v="d">エ：貴ガス</button>
+</div><div class="q4-exp">正解は<strong>ア：アルカリ金属</strong>。<br>H を除く1族は<strong>アルカリ金属</strong>です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">18族の元素をまとめて何というか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：ハロゲン</button>
+<button class="q4-c" data-v="b">イ：貴ガス</button>
+<button class="q4-c" data-v="c">ウ：遷移元素</button>
+<button class="q4-c" data-v="d">エ：アルカリ金属</button>
+</div><div class="q4-exp">正解は<strong>イ：貴ガス</strong>。<br>18族は<strong>貴ガス</strong>（希ガス）です。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">典型元素だけにあてはまるものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：すべて金属元素である</button>
+<button class="q4-c" data-v="b">イ：価電子の数は1個か2個</button>
+<button class="q4-c" data-v="c">ウ：同じ周期では、原子番号が増えると価電子の数が増える</button>
+<button class="q4-c" data-v="d">エ：となりあう元素の性質が似ている</button>
+</div><div class="q4-exp">正解は<strong>ウ：同じ周期では、原子番号が増えると価電子の数が増える</strong>。<br>典型元素は右へいくほど価電子が増えます。ほかは遷移元素の特徴です。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">遷移元素について<u>誤っている</u>ものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：原子番号が増えても価電子の数はあまり変わらない</button>
+<button class="q4-c" data-v="b">イ：価電子の数は1個または2個</button>
+<button class="q4-c" data-v="c">ウ：3族～12族の元素である</button>
+<button class="q4-c" data-v="d">エ：金属元素と非金属元素がある</button>
+</div><div class="q4-exp">正解は<strong>エ：金属元素と非金属元素がある</strong>。<br>遷移元素は<strong>すべて金属</strong>なので「非金属もある」が誤り。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">典型元素について<u>誤っている</u>ものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：各族の価電子の数は、族の番号にそのまま一致する</button>
+<button class="q4-c" data-v="b">イ：同じ周期では1族から17族へ価電子が増える</button>
+<button class="q4-c" data-v="c">ウ：金属元素も非金属元素もある</button>
+<button class="q4-c" data-v="d">エ：第1～第3周期の元素はすべて典型元素</button>
+</div><div class="q4-exp">正解は<strong>ア：各族の価電子の数は、族の番号にそのまま一致する</strong>。<br>価電子は族の番号の<strong>一の位</strong>に一致（13族→3個）。そのままではありません。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">元素の周期律についての説明で正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：原子番号の順に並べると、性質が少しずつ一方向に変化する</button>
+<button class="q4-c" data-v="b">イ：原子番号の順に並べると、性質の似た元素が周期的にあらわれる</button>
+<button class="q4-c" data-v="c">ウ：質量の順に並べると性質が同じになる</button>
+<button class="q4-c" data-v="d">エ：価電子の数は1族・2族・3族の順に1・2・3となる</button>
+</div><div class="q4-exp">正解は<strong>イ：原子番号の順に並べると、性質の似た元素が周期的にあらわれる</strong>。<br><strong>周期的に（くり返し）</strong>似た元素があらわれるのが周期律です。3族は遷移元素で価電子は1か2。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>イオンと電子配置<span class="tag">標準</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>イオンは近い貴ガスと同じ電子配置。Ne型：O²⁻ F⁻ Na⁺ Mg²⁺ Al³⁺、Ar型：S²⁻ Cl⁻ K⁺ Ca²⁺。</div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">Na⁺ の電子の数はいくつか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：11</button>
+<button class="q4-c" data-v="b">イ：12</button>
+<button class="q4-c" data-v="c">ウ：10</button>
+<button class="q4-c" data-v="d">エ：9</button>
+</div><div class="q4-exp">正解は<strong>ウ：10</strong>。<br>Na は電子11個。1個出して<strong>10</strong>個。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">Ar と同じ電子配置のイオンはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：Na⁺</button>
+<button class="q4-c" data-v="b">イ：F⁻</button>
+<button class="q4-c" data-v="c">ウ：Li⁺</button>
+<button class="q4-c" data-v="d">エ：K⁺</button>
+</div><div class="q4-exp">正解は<strong>エ：K⁺</strong>。<br>K⁺ は 19－1＝18個で <strong>Ar</strong> と同じ。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">17族の元素はどんなイオンになりやすいか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：1価の陰イオン</button>
+<button class="q4-c" data-v="b">イ：1価の陽イオン</button>
+<button class="q4-c" data-v="c">ウ：2価の陽イオン</button>
+<button class="q4-c" data-v="d">エ：イオンにならない</button>
+</div><div class="q4-exp">正解は<strong>ア：1価の陰イオン</strong>。<br>価電子7個なので電子を1個受け取り、<strong>1価の陰イオン</strong>になります。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">CO₃²⁻ の名前はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：炭化物イオン</button>
+<button class="q4-c" data-v="b">イ：炭酸イオン</button>
+<button class="q4-c" data-v="c">ウ：二酸化炭素イオン</button>
+<button class="q4-c" data-v="d">エ：炭素イオン</button>
+</div><div class="q4-exp">正解は<strong>イ：炭酸イオン</strong>。<br>CO₃²⁻ は<strong>炭酸イオン</strong>です。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">最も陽性の強い元素はどれか。（Na, B, C, F, Ne から）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：B</button>
+<button class="q4-c" data-v="b">イ：F</button>
+<button class="q4-c" data-v="c">ウ：Na</button>
+<button class="q4-c" data-v="d">エ：Ne</button>
+</div><div class="q4-exp">正解は<strong>ウ：Na</strong>。<br>陽性は周期表の<strong>左下</strong>ほど強い。Na が最も強い。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">O²⁻, F⁻, Na⁺, Mg²⁺, Al³⁺ を大きい順に並べたものはどれか。</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">陽子の数が多いほど電子を強く引きつける</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：Al³⁺＞Mg²⁺＞Na⁺＞F⁻＞O²⁻</button>
+<button class="q4-c" data-v="b">イ：Na⁺＞Mg²⁺＞Al³⁺＞O²⁻＞F⁻</button>
+<button class="q4-c" data-v="c">ウ：すべて同じ大きさ</button>
+<button class="q4-c" data-v="d">エ：O²⁻＞F⁻＞Na⁺＞Mg²⁺＞Al³⁺</button>
+</div><div class="q4-exp">正解は<strong>エ：O²⁻＞F⁻＞Na⁺＞Mg²⁺＞Al³⁺</strong>。<br>同じ電子配置なら、陽子が少ないほど大きい。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>イオン化エネルギーなど<span class="tag">標準</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>イオン化エネルギー：最大 He（小さいほど陽イオンに）。電子親和力：最大 Cl。電気陰性度：最大 F。</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">第2・第3周期の元素で、イオン化エネルギーが最も大きいのはどれか。</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">貴ガスは同じ周期の中で最大</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：Ne</button>
+<button class="q4-c" data-v="b">イ：He</button>
+<button class="q4-c" data-v="c">ウ：F</button>
+<button class="q4-c" data-v="d">エ：Ar</button>
+</div><div class="q4-exp">正解は<strong>ア：Ne</strong>。<br>第2・第3周期の中では <strong>Ne</strong>。全元素の最大は He ですが He は第1周期です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">原子番号3・11・19の元素は、イオン化エネルギーのグラフで谷になる。何族か。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：2族</button>
+<button class="q4-c" data-v="b">イ：1族（アルカリ金属）</button>
+<button class="q4-c" data-v="c">ウ：17族</button>
+<button class="q4-c" data-v="d">エ：18族</button>
+</div><div class="q4-exp">正解は<strong>イ：1族（アルカリ金属）</strong>。<br>Li・Na・K は<strong>1族のアルカリ金属</strong>です。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">電子親和力が最も大きい元素はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：F</button>
+<button class="q4-c" data-v="b">イ：He</button>
+<button class="q4-c" data-v="c">ウ：Cl</button>
+<button class="q4-c" data-v="d">エ：Na</button>
+</div><div class="q4-exp">正解は<strong>ウ：Cl</strong>。<br>電子親和力の最大は <strong>Cl</strong> です。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">16</span><div><div class="q-stem">次の文で正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：原子がイオンになっても大きさは変わらない</button>
+<button class="q4-c" data-v="b">イ：K⁺ は Rb⁺ より大きい</button>
+<button class="q4-c" data-v="c">ウ：Cl⁻ は K⁺ より小さい</button>
+<button class="q4-c" data-v="d">エ：同じ周期（貴ガスを除く）の原子半径は、原子番号が増えると小さくなる</button>
+</div><div class="q4-exp">正解は<strong>エ：同じ周期（貴ガスを除く）の原子半径は、原子番号が増えると小さくなる</strong>。<br>右へいくほど陽子が増えて原子は小さくなります。Cl⁻ と K⁺ は同じ電子配置で、陽子が多い K⁺ のほうが小さい。</div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">17</span><div><div class="q-stem">H－F の結合が H－Cl の結合より短い理由として正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：F 原子が Cl 原子より小さいから</button>
+<button class="q4-c" data-v="b">イ：F の電子親和力が最大だから</button>
+<button class="q4-c" data-v="c">ウ：F が金属だから</button>
+<button class="q4-c" data-v="d">エ：H の大きさが変わるから</button>
+</div><div class="q4-exp">正解は<strong>ア：F 原子が Cl 原子より小さいから</strong>。<br>F は電子殻が1つ少なく、原子が<strong>小さい</strong>ためです。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">18</span><div><div class="q-stem">イオン化エネルギーについて正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：大きい原子ほど陽イオンになりやすい</button>
+<button class="q4-c" data-v="b">イ：小さい原子ほど陽イオンになりやすい</button>
+<button class="q4-c" data-v="c">ウ：同じ族では下ほど大きい</button>
+<button class="q4-c" data-v="d">エ：アルカリ金属で最大になる</button>
+</div><div class="q4-exp">正解は<strong>イ：小さい原子ほど陽イオンになりやすい</strong>。<br>取り去るのに必要なエネルギーが<strong>小さいほど</strong>陽イオンになりやすい。</div></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links">
+    <a href="chem_ion.html" class="sub">📖 レッスンに戻る</a>
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  </div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=document.querySelectorAll('.q4-c.correct').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct} / ${TOTAL} 正解`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+</body>
+</html>

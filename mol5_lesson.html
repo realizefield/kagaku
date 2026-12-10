@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学反応式の量的関係 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol5_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 物質量と化学反応式 / 5</div>
+  <h1>化学反応式の量的関係</h1>
+  <p class="sub">化学反応式の係数を使うと、「何 g 反応すると何 L できるか」が計算できます。手順はいつも同じ「反応式 → mol → 係数比 → 単位」です。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>係数比＝物質量の比</div>
+<div class="read-box"><p>化学反応式の係数は、反応する粒子（分子など）の<strong>数の比</strong>を表しています。粒子の数の比は、そのまま<strong>物質量（mol）の比</strong>です。気体なら、同温・同圧で<strong>体積の比</strong>にもなります。</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</th><th>CH₄</th><th>O₂</th><th>CO₂</th><th>H₂O</th></tr><tr><td>係数比</td><td>1</td><td>2</td><td>1</td><td>2</td></tr><tr><td>物質量</td><td>1mol</td><td>2mol</td><td>1mol</td><td>2mol</td></tr><tr><td>気体の体積（標準状態）</td><td>22.4L</td><td>44.8L</td><td>22.4L</td><td>（液体）</td></tr><tr><td>質量</td><td>16g</td><td>64g</td><td>44g</td><td>36g</td></tr></table></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】化学反応式の量的関係</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>係数の比 ＝ 分子の数の比 ＝ 物質量（mol）の比 ＝ 気体の体積の比</strong>（体積は同温・同圧のとき）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">【暗記】係数比＝分子数比＝モル比＝体積比</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">質量の比は係数の比ではない！ 質量は「16g＋64g＝44g＋36g」のように<strong>合計が保存</strong>される（質量保存の法則）</div></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 係数比は質量の比</span><br><span class="mb-right">○ 係数比は<strong>mol の比</strong>。質量の比にはならない</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>2H₂ ＋ O₂ → 2H₂O で、H₂ 2mol と反応する O₂ は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2mol</button>
+<button class="q4-c" data-v="b">イ：0.5mol</button>
+<button class="q4-c" data-v="c">ウ：4mol</button>
+<button class="q4-c" data-v="d">エ：1mol</button>
+</div><div class="q4-exp">正解は<strong>エ：1mol</strong>。<br>係数比 H₂：O₂＝2：1 なので <strong>1mol</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>量的関係の計算の手順</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>① 化学反応式を書く　② わかっている量を <strong>mol</strong> に直す　③ <strong>係数比</strong>で求めたい物質の mol を出す　④ 求めたい単位（g・L・個）に直す</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】メタン CH₄ 3.2g を完全燃焼させると、CO₂ と H₂O はそれぞれ何 g できるか。（H＝1, C＝12, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</div><div>② CH₄：3.2÷16＝0.20mol</div><div>③ 係数比 CH₄：CO₂：H₂O＝1：1：2 → CO₂ 0.20mol、H₂O 0.40mol</div><div>④ CO₂：0.20×44＝8.8g、H₂O：0.40×18＝7.2g</div><div>答え　<span class="ans">CO₂ 8.8g、H₂O 7.2g</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題2】標準状態でエタン C₂H₆ 5.6L を燃焼させるのに必要な酸素は何 L か。また、できる CO₂ と H₂O は何 g か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</div><div>② C₂H₆：5.6÷22.4＝0.25mol</div><div>③ O₂：体積比＝係数比なので 5.6×7/2＝19.6≒20L</div><div>　CO₂：0.25×2＝0.50mol → 0.50×44＝22g</div><div>　H₂O：0.25×3＝0.75mol → 0.75×18＝13.5≒14g</div><div>答え　<span class="ans">酸素 20L、CO₂ 22g、H₂O 14g</span></div></div></div>
+<div class="betsu"><span class="label">🔀 別解</span><br>気体どうしなら、mol に直さず<strong>体積のまま係数比</strong>を使えます（同温・同圧）。例題2の酸素は 5.6L × 7/2 で一発です。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>黒鉛 C 2.7g が完全燃焼すると CO₂ は何 g できるか。（C＝12, CO₂＝44）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：9.9g</button>
+<button class="q4-c" data-v="b">イ：2.7g</button>
+<button class="q4-c" data-v="c">ウ：4.4g</button>
+<button class="q4-c" data-v="d">エ：0.225g</button>
+</div><div class="q4-exp">正解は<strong>ア：9.9g</strong>。<br>C＋O₂→CO₂。2.7÷12＝0.225mol。0.225×44＝<strong>9.9g</strong></div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>水素 6.0g を完全燃焼させるのに必要な酸素は標準状態で何 L か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：67L</button>
+<button class="q4-c" data-v="b">イ：34L</button>
+<button class="q4-c" data-v="c">ウ：22L</button>
+<button class="q4-c" data-v="d">エ：17L</button>
+</div><div class="q4-exp">正解は<strong>イ：34L</strong>。<br>2H₂＋O₂→2H₂O。H₂ 3.0mol → O₂ 1.5mol。1.5×22.4＝33.6≒<strong>34L</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>過不足のある反応</div>
+<div class="read-box"><p>反応する物質の量が係数比どおりでないときは、<strong>少ないほう（足りないほう）がすべて反応</strong>し、多いほうが残ります。表を書いて整理しましょう。</p></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題3】一酸化炭素 1.0L に酸素 2.0L を加えて完全燃焼させた。反応後、同じ温度・圧力で気体は何 L になるか。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>2CO ＋ O₂ → 2CO₂　CO 1.0L に必要な O₂ は 0.5L（酸素が多い）</div><div class="tbl-wrap"><table class="t-table"><tr><th></th><th>CO</th><th>O₂</th><th>CO₂</th></tr><tr><td>反応前</td><td>1.0L</td><td>2.0L</td><td>0L</td></tr><tr><td>変化量</td><td>－1.0L</td><td>－0.5L</td><td>＋1.0L</td></tr><tr><td>反応後</td><td>0L</td><td>1.5L</td><td>1.0L</td></tr></table></div><div>残る気体：1.5＋1.0＝2.5L</div><div>答え　<span class="ans">2.5L</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題4】水素 3.00g と標準状態の酸素 11.2L を反応させた。残る気体と、できる水の質量は？</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>H₂：3.00÷2＝1.5mol、O₂：11.2÷22.4＝0.50mol</div><div>2H₂＋O₂→2H₂O。O₂ 0.50mol と反応する H₂ は 1.0mol → <strong>酸素が足りない</strong>ので酸素を基準にする</div><div class="tbl-wrap"><table class="t-table"><tr><th></th><th>H₂</th><th>O₂</th><th>H₂O</th></tr><tr><td>反応前</td><td>1.5mol</td><td>0.50mol</td><td>0mol</td></tr><tr><td>変化量</td><td>－1.0mol</td><td>－0.50mol</td><td>＋1.0mol</td></tr><tr><td>反応後</td><td>0.5mol</td><td>0mol</td><td>1.0mol</td></tr></table></div><div>水素が 0.5mol×2＝1.0g 残る。水は 1.0mol×18＝18g</div><div>答え　<span class="ans">水素が1.0g残り、水が18g できる</span></div></div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>どちらが足りないかを先に調べるのがコツ。<strong>足りないほう</strong>を基準に、表の「変化量」を係数比で埋めます。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>標準状態でメタン 2.0L と酸素 5.0L を反応させた。反応後の気体の体積は？（水は液体）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0L</button>
+<button class="q4-c" data-v="b">イ：7.0L</button>
+<button class="q4-c" data-v="c">ウ：3.0L</button>
+<button class="q4-c" data-v="d">エ：5.0L</button>
+</div><div class="q4-exp">正解は<strong>ウ：3.0L</strong>。<br>CH₄＋2O₂→CO₂＋2H₂O。CH₄ 2.0L に O₂ 4.0L 使う。残り O₂ 1.0L＋CO₂ 2.0L＝<strong>3.0L</strong></div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>マグネシウム 4.8g と酸素 2.4g を反応させた。できる MgO は何 g か。（Mg＝24, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：8.0g</button>
+<button class="q4-c" data-v="b">イ：7.2g</button>
+<button class="q4-c" data-v="c">ウ：4.8g</button>
+<button class="q4-c" data-v="d">エ：6.0g</button>
+</div><div class="q4-exp">正解は<strong>エ：6.0g</strong>。<br>Mg 0.20mol、O₂ 0.075mol。O₂ が足りず Mg 0.15mol が反応 → MgO 0.15mol＝<strong>6.0g</strong>（Mg が 1.2g 残る）</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>混合気体の燃焼</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>2種類の気体がまざっているときは、それぞれを <strong>x mol、y mol</strong> とおいて、できた CO₂ や H₂O の量から連立方程式を作ります。</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題5】メタン CH₄ とプロパン C₃H₈ の混合気体を完全燃焼させたら、CO₂ 112L（標準状態）と水 144g ができた。消費した酸素は標準状態で何 L か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CH₄＋2O₂→CO₂＋2H₂O ①、C₃H₈＋5O₂→3CO₂＋4H₂O ②</div><div>CH₄ を x mol、C₃H₈ を y mol とする。CO₂：112÷22.4＝5.0mol、H₂O：144÷18＝8.0mol</div><div>CO₂：x＋3y＝5.0 ③　H₂O：2x＋4y＝8.0 ④</div><div>③×2－④ より 2y＝2.0 → y＝1.0、x＝2.0</div><div>O₂：2x＋5y＝4.0＋5.0＝9.0mol → 9.0×22.4＝201.6≒2.0×10²L</div><div>答え　<span class="ans">2.0×10²L</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>CH₄ と C₃H₈ が合わせて 5.0mol あり、完全燃焼で水が 14.0mol できた。C₃H₈ は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2.0mol</button>
+<button class="q4-c" data-v="b">イ：3.0mol</button>
+<button class="q4-c" data-v="c">ウ：1.0mol</button>
+<button class="q4-c" data-v="d">エ：4.0mol</button>
+</div><div class="q4-exp">正解は<strong>ア：2.0mol</strong>。<br>x＋y＝5.0、2x＋4y＝14.0 → y＝<strong>2.0mol</strong>（CH₄ は 3.0mol）</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u5">
+<div class="unit-title"><span class="num">5</span>純度の計算</div>
+<div class="read-box"><p>不純物をふくむ物質のうち、目的の物質が何％ふくまれているかを<strong>純度</strong>といいます。反応でできた気体の量から、反応した物質の量を求めて計算します。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】純度</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">\(\text{純度〔％〕}=\dfrac{\text{目的の物質の質量}}{\text{全体の質量}}\times100\)</div></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題6】不純物をふくむ大理石 2.0g に十分な塩酸を加えたら、CO₂ が 336mL（標準状態）出た。大理石中の CaCO₃ の純度は？（CaCO₃＝100）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CaCO₃ ＋ 2HCl → CaCl₂ ＋ CO₂ ＋ H₂O</div><div>CO₂：0.336÷22.4＝0.015mol → CaCO₃ も 0.015mol（係数比1：1）</div><div>CaCO₃：0.015×100＝1.5g → 純度 1.5/2.0×100＝75％</div><div>答え　<span class="ans">75％</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題7】純度90％の石灰石 25g を十分な塩酸に溶かすと、CO₂ は標準状態で何 L できるか。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CaCO₃：25×0.90＝22.5g → 22.5÷100＝0.225mol</div><div>CO₂ も 0.225mol → 0.225×22.4＝5.04≒5.0L</div><div>答え　<span class="ans">5.0L</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>不純物をふくむカーバイド CaC₂ 2.5g と水の反応で、アセチレン 0.70L（標準状態）ができた。純度は？（CaC₂＝64）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：70％</button>
+<button class="q4-c" data-v="b">イ：80％</button>
+<button class="q4-c" data-v="c">ウ：64％</button>
+<button class="q4-c" data-v="d">エ：90％</button>
+</div><div class="q4-exp">正解は<strong>イ：80％</strong>。<br>CaC₂＋2H₂O→Ca(OH)₂＋C₂H₂。0.70÷22.4×64＝2.0g。2.0/2.5×100＝<strong>80％</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="mol5_practice.html">🎯 練習問題（16問）へ</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+</body>
+</html>

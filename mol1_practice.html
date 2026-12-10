@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習問題：化学反応の法則と原子量・分子量 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;}
+
+.hero{
+  background:linear-gradient(135deg,#3730a3 0%,#4f46e5 100%);
+  color:#fff;padding:24px 20px 22px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.3em,4vw,1.9em);font-weight:800;margin-bottom:6px;}
+.hero .sub{font-size:.86em;opacity:.9;line-height:1.75;}
+.hero .meta{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── SECTION BLOCK ── */
+.section-block{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:24px;overflow:hidden;
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1em;
+  border-bottom:1.5px solid var(--border);
+}
+.section-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+.section-title .tag{
+  margin-left:auto;font-size:.75em;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+
+/* ── HINT BOX ── */
+.hint-box{
+  margin:14px 16px 0;
+  background:var(--warn-light);border:1.5px solid #fde68a;
+  border-radius:10px;padding:11px 14px;
+  font-size:.87em;line-height:1.8;color:#78350f;
+}
+.hint-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.76em;font-weight:700;
+  padding:2px 10px;border-radius:20px;
+  margin-bottom:6px;
+}
+
+/* ── STEP HINT（途中式のヒント） ── */
+.step-hint{
+  display:none;
+  margin:8px 0 0;
+  background:#f0f9ff;border:1.5px solid #7dd3fc;
+  border-radius:8px;padding:10px 14px;
+  font-size:.85em;line-height:1.8;color:#0c4a6e;
+}
+.step-hint.open{display:block;}
+.step-hint .eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #7dd3fc;
+  text-align:center;margin:5px 0;font-size:.95em;
+}
+
+/* ── Q BLOCK ── */
+.q-block{
+  padding:16px 16px 0;
+  border-bottom:1px solid #e2e8f0;
+}
+.q-block:last-of-type{border-bottom:none;}
+.q-header{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-bottom:10px;
+}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;height:32px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.84em;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.q-num.hard{background:var(--accent);}
+.q-num.medium{background:var(--warn);}
+.q-stem{font-size:.93em;font-weight:600;line-height:1.65;flex:1;}
+.q-sub{
+  font-size:.82em;color:var(--text-sub);
+  margin-top:3px;font-weight:400;
+}
+
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+
+.hint-toggle{
+  font-family:inherit;font-size:.78em;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+  border:1.5px solid #7dd3fc;background:#f0f9ff;color:#0369a1;
+  cursor:pointer;margin-bottom:8px;transition:.15s;
+}
+.hint-toggle:hover{background:#e0f2fe;}
+
+.q4-exp{
+  display:none;font-size:.85em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  line-height:1.8;margin-bottom:14px;
+}
+.q4-exp.show{display:block;}
+.q4-exp .eq{
+  display:block;font-weight:700;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #86efac;
+  text-align:center;margin:5px 0;font-size:.95em;color:var(--primary-dark);
+}
+.q4-exp .ans{color:var(--accent);font-weight:800;}
+
+/* ── SCORE BOARD ── */
+.score-board{
+  background:linear-gradient(135deg,var(--primary-light),#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px;text-align:center;
+  display:none;
+}
+.score-board.show{display:block;}
+.score-board .big{font-size:2.2em;font-weight:800;color:var(--primary);}
+.score-board .msg{font-size:.9em;color:var(--text-sub);margin-top:6px;}
+.score-board .stars{font-size:1.4em;margin-top:4px;}
+
+/* ── BOTTOM ACTIONS ── */
+.bottom-actions{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.progress-wrap{display:flex;align-items:center;gap:10px;flex:1;}
+.progress-bar{
+  flex:1;height:8px;background:#e2e8f0;
+  border-radius:4px;overflow:hidden;min-width:80px;
+}
+.progress-fill{
+  height:100%;background:var(--primary);
+  border-radius:4px;transition:width .3s;width:0%;
+}
+.progress-text{font-size:.82em;color:var(--text-sub);white-space:nowrap;}
+.reset-all-btn{
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 20px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.reset-all-btn:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* 花吹雪 */
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .bottom-actions{flex-direction:column;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol1_lesson.html">📖 レッスンへ戻る</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 物質量と化学反応式 / 1 / 練習問題</div>
+  <h1>練習問題：化学反応の法則と原子量・分子量</h1>
+  <p class="sub">レッスンで学んだことを確かめます。<br>わからないときは「ヒント」ボタンで考え方を確認できます。</p>
+  <div class="meta"><span class="badge">📝 全15問</span><span class="badge">💡 ヒント付き</span><span class="badge">📗 先生のプリントの問題から</span></div>
+</header>
+<main>
+<div class="bottom-actions">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 / 15 回答済み</div>
+  </div>
+  <button class="reset-all-btn" onclick="resetAll()">↻ 全問リセット</button>
+</div>
+<div class="score-board" id="score-board"><div class="stars" id="score-stars"></div><div class="big" id="score-num"></div><div class="msg" id="score-msg"></div></div>
+<div class="section-block"><div class="section-title"><span class="num">1</span>化学反応の法則<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>質量保存（ラボアジエ）・定比例（プルースト）・倍数比例（ドルトン）・気体反応（ゲーリュサック）・分子説（アボガドロ）</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">1</span><div><div class="q-stem">「同じ化合物では、成分元素の質量の比はいつも一定」という法則と提唱者の組み合わせは？</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：定比例の法則・プルースト</button>
+<button class="q4-c" data-v="b">イ：倍数比例の法則・ドルトン</button>
+<button class="q4-c" data-v="c">ウ：質量保存の法則・ラボアジエ</button>
+<button class="q4-c" data-v="d">エ：気体反応の法則・ゲーリュサック</button>
+</div><div class="q4-exp">正解は<strong>ア：定比例の法則・プルースト</strong>。<br>これは<strong>定比例の法則（プルースト）</strong>です。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">2</span><div><div class="q-stem">「気体どうしの反応では、体積が簡単な整数比になる」という法則はどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：アボガドロの法則</button>
+<button class="q4-c" data-v="b">イ：気体反応の法則</button>
+<button class="q4-c" data-v="c">ウ：定比例の法則</button>
+<button class="q4-c" data-v="d">エ：倍数比例の法則</button>
+</div><div class="q4-exp">正解は<strong>イ：気体反応の法則</strong>。<br><strong>気体反応の法則</strong>（ゲーリュサック）です。</div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">3</span><div><div class="q-stem">倍数比例の法則の例として正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：CuO と MgO で、銅とマグネシウムの質量比が 8：3</button>
+<button class="q4-c" data-v="b">イ：水はどこでとれても水素と酸素の質量比が 1：8</button>
+<button class="q4-c" data-v="c">ウ：CO と CO₂ で、同じ質量の炭素と結びつく酸素の質量比が 1：2</button>
+<button class="q4-c" data-v="d">エ：反応の前後で質量の合計が変わらない</button>
+</div><div class="q4-exp">正解は<strong>ウ：CO と CO₂ で、同じ質量の炭素と結びつく酸素の質量比が 1：2</strong>。<br>倍数比例は<strong>同じ2つの元素</strong>からできる2種類の化合物どうしの比べっこです。</div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">4</span><div><div class="q-stem">物質はそれ以上分けられない粒（原子）からできている、と考えた人はだれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：アボガドロ</button>
+<button class="q4-c" data-v="b">イ：ラボアジエ</button>
+<button class="q4-c" data-v="c">ウ：ボーア</button>
+<button class="q4-c" data-v="d">エ：ドルトン</button>
+</div><div class="q4-exp">正解は<strong>エ：ドルトン</strong>。<br><strong>ドルトン</strong>の原子説です。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">2</span>原子量<span class="tag">標準</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>原子量＝（相対質量×存在比）の合計</div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">5</span><div><div class="q-stem">銅は相対質量62.9の同位体が69.2％、64.9の同位体が30.8％ある。原子量（3けた）は？</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">％は100でわってかける</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：63.5</button>
+<button class="q4-c" data-v="b">イ：63.9</button>
+<button class="q4-c" data-v="c">ウ：64.0</button>
+<button class="q4-c" data-v="d">エ：62.9</button>
+</div><div class="q4-exp">正解は<strong>ア：63.5</strong>。<br>62.9×0.692＋64.9×0.308＝63.52 ≒ <strong>63.5</strong></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">6</span><div><div class="q-stem">塩素の原子量を35.5とすると、³⁷Cl の存在比は何％か。（³⁵Cl＝35.0, ³⁷Cl＝37.0）</div></div></div>
+<button class="hint-toggle" onclick="toggleHint(this)">💡 ヒントを見る</button><div class="step-hint">³⁷Cl を x％、³⁵Cl を (100－x)％ とおく</div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：75.0％</button>
+<button class="q4-c" data-v="b">イ：25.0％</button>
+<button class="q4-c" data-v="c">ウ：50.0％</button>
+<button class="q4-c" data-v="d">エ：35.5％</button>
+</div><div class="q4-exp">正解は<strong>イ：25.0％</strong>。<br>³⁷Cl を x％：35.0×(100－x)/100＋37.0×x/100＝35.5 → x＝<strong>25.0</strong></div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">7</span><div><div class="q-stem">相対質量について正しいものはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：単位は g である</button>
+<button class="q4-c" data-v="b">イ：¹H を1として比べた値</button>
+<button class="q4-c" data-v="c">ウ：¹²C を12として比べた値で、単位はない</button>
+<button class="q4-c" data-v="d">エ：原子量と必ず同じ値になる</button>
+</div><div class="q4-exp">正解は<strong>ウ：¹²C を12として比べた値で、単位はない</strong>。<br>¹²C＝12 を基準にした比なので<strong>単位はありません</strong>。</div></div>
+</div>
+<div class="section-block"><div class="section-title"><span class="num">3</span>分子量・式量<span class="tag">基本</span></div>
+<div class="hint-box"><div class="label">📌 復習</div>分子量・式量＝原子量の合計。添え字の数をかけ忘れない。</div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">8</span><div><div class="q-stem">塩化水素 HCl の分子量は？（H＝1, Cl＝35.5）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：35.5</button>
+<button class="q4-c" data-v="b">イ：71</button>
+<button class="q4-c" data-v="c">ウ：37.5</button>
+<button class="q4-c" data-v="d">エ：36.5</button>
+</div><div class="q4-exp">正解は<strong>エ：36.5</strong>。<br>1＋35.5＝<strong>36.5</strong></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">9</span><div><div class="q-stem">メタン CH₄ の分子量は？（C＝12, H＝1）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：16</button>
+<button class="q4-c" data-v="b">イ：13</button>
+<button class="q4-c" data-v="c">ウ：14</button>
+<button class="q4-c" data-v="d">エ：18</button>
+</div><div class="q4-exp">正解は<strong>ア：16</strong>。<br>12＋1×4＝<strong>16</strong></div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">10</span><div><div class="q-stem">硫酸イオン SO₄²⁻ の式量は？（S＝32, O＝16）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：48</button>
+<button class="q4-c" data-v="b">イ：96</button>
+<button class="q4-c" data-v="c">ウ：98</button>
+<button class="q4-c" data-v="d">エ：64</button>
+</div><div class="q4-exp">正解は<strong>イ：96</strong>。<br>32＋16×4＝<strong>96</strong></div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">11</span><div><div class="q-stem">硝酸カリウム KNO₃ の式量は？（K＝39, N＝14, O＝16）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：69</button>
+<button class="q4-c" data-v="b">イ：85</button>
+<button class="q4-c" data-v="c">ウ：101</button>
+<button class="q4-c" data-v="d">エ：117</button>
+</div><div class="q4-exp">正解は<strong>ウ：101</strong>。<br>39＋14＋16×3＝<strong>101</strong></div></div>
+<div class="q-block" data-correct="d"><div class="q-header"><span class="q-num">12</span><div><div class="q-stem">アンモニウムイオン NH₄⁺ の式量は？（N＝14, H＝1）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：15</button>
+<button class="q4-c" data-v="b">イ：17</button>
+<button class="q4-c" data-v="c">ウ：19</button>
+<button class="q4-c" data-v="d">エ：18</button>
+</div><div class="q4-exp">正解は<strong>エ：18</strong>。<br>14＋1×4＝<strong>18</strong></div></div>
+<div class="q-block" data-correct="a"><div class="q-header"><span class="q-num">13</span><div><div class="q-stem">空気より軽い気体の組み合わせはどれか。</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：NH₃ と CH₄</button>
+<button class="q4-c" data-v="b">イ：CO₂ と NH₃</button>
+<button class="q4-c" data-v="c">ウ：CH₄ と Cl₂</button>
+<button class="q4-c" data-v="d">エ：SO₂ と CO₂</button>
+</div><div class="q4-exp">正解は<strong>ア：NH₃ と CH₄</strong>。<br>NH₃＝17、CH₄＝16 で 29 より小さい。</div></div>
+<div class="q-block" data-correct="b"><div class="q-header"><span class="q-num">14</span><div><div class="q-stem">塩化ナトリウム NaCl の式量は？（Na＝23, Cl＝35.5）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：23</button>
+<button class="q4-c" data-v="b">イ：58.5</button>
+<button class="q4-c" data-v="c">ウ：35.5</button>
+<button class="q4-c" data-v="d">エ：71</button>
+</div><div class="q4-exp">正解は<strong>イ：58.5</strong>。<br>23＋35.5＝<strong>58.5</strong></div></div>
+<div class="q-block" data-correct="c"><div class="q-header"><span class="q-num">15</span><div><div class="q-stem">酸化銀 Ag₂O の式量は？（Ag＝108, O＝16）</div></div></div>
+<div class="q4-choices"><button class="q4-c" data-v="a">ア：124</button>
+<button class="q4-c" data-v="b">イ：216</button>
+<button class="q4-c" data-v="c">ウ：232</button>
+<button class="q4-c" data-v="d">エ：340</button>
+</div><div class="q4-exp">正解は<strong>ウ：232</strong>。<br>108×2＋16＝<strong>232</strong></div></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 練習問題お疲れさま！</h3>
+  <p>間違えた問題はレッスンに戻って確認しましょう。<br>全問正解できたら次の単元へ進もう！</p>
+  <div class="links">
+    <a href="mol1_lesson.html" class="sub">📖 レッスンに戻る</a>
+    <a href="index.html" class="sub">📊 単元表へ</a>
+  </div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── ヒント開閉 ── */
+function toggleHint(btn){
+  const hint=btn.nextElementSibling;
+  const open=hint.classList.toggle('open');
+  btn.textContent=open?'💡 ヒントを隠す':'💡 ヒントを見る';
+}
+
+/* ── 問題ロジック ── */
+let answered=0;
+const TOTAL=document.querySelectorAll('.q-block').length;
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q-block').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        // ヒントを閉じる
+        const hint=q.querySelector('.step-hint');
+        if(hint){hint.classList.remove('open');}
+        const htBtn=q.querySelector('.hint-toggle');
+        if(htBtn){htBtn.textContent='💡 ヒントを見る';}
+
+        exp.classList.add('show');
+        answered++;
+        updateProgress();
+        if(answered===TOTAL) setTimeout(showScore,600);
+      });
+    });
+  });
+
+  updateProgress();
+});
+
+function updateProgress(){
+  const pct=Math.round(answered/TOTAL*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`${answered} / ${TOTAL} 回答済み`;
+  if(document.getElementById('prog-fill2')){
+    document.getElementById('prog-fill2').style.width=pct+'%';
+    document.getElementById('prog-text2').textContent=`${answered} / ${TOTAL} 回答済み`;
+  }
+}
+
+function showScore(){
+  // 正解数を数える
+  const correct=document.querySelectorAll('.q4-c.correct').length;
+  const board=document.getElementById('score-board');
+  const pct=correct/TOTAL;
+  let stars='',msg='';
+  if(pct===1){
+    stars='🌟🌟🌟';msg='完璧です！全問正解おめでとう！';
+    launchConfetti();setTimeout(launchConfetti,800);
+  } else if(pct>=.8){
+    stars='⭐⭐🌟';msg='よくできました！惜しい問題をレッスンで確認しよう。';
+  } else if(pct>=.6){
+    stars='⭐⭐';msg='もう少し！間違えた問題の解説をよく読んでみよう。';
+  } else {
+    stars='⭐';msg='レッスンに戻って、パターンと目のつけどころをもう一度確認しよう。';
+  }
+  document.getElementById('score-stars').textContent=stars;
+  document.getElementById('score-num').textContent=`${correct} / ${TOTAL} 正解`;
+  document.getElementById('score-msg').textContent=msg;
+  board.classList.add('show');
+  board.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetAll(){
+  answered=0;
+  document.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  document.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  document.querySelectorAll('.step-hint').forEach(h=>{
+    h.classList.remove('open');
+  });
+  document.querySelectorAll('.hint-toggle').forEach(b=>{
+    b.textContent='💡 ヒントを見る';
+  });
+  document.getElementById('score-board').classList.remove('show');
+  updateProgress();
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+</body>
+</html>

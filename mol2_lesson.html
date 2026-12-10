@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物質量（mol）の計算 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol2_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 物質量と化学反応式 / 2</div>
+  <h1>物質量（mol）の計算</h1>
+  <p class="sub">化学の計算でいちばん大切なのが「mol（モル）」です。個数・質量・気体の体積を、すべて mol を通して行き来できるようになりましょう。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>アボガドロ数と物質量（mol）</div>
+<div class="read-box"><p>原子や分子はとても小さいので、1個ずつ数えるのは無理です。そこで、<strong>6.0×10²³個</strong>をひとまとめにして「<strong>1mol（モル）</strong>」と数えます。この 6.0×10²³ を<strong>アボガドロ数</strong>といいます。</p><p>なぜこんな数なのでしょう？ 炭素原子1個は 1.99×10⁻²³g なので、1.99×10⁻²³g × 6.02×10²³ ＝ <strong>12.0g</strong>。つまり 6.02×10²³個 集めると、ちょうど<strong>原子量に g をつけた質量</strong>になるのです。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>鉛筆は12本を「1ダース」と数えますね。化学では 6.0×10²³個 を「1mol」と数えます。1ダースの鉛筆と同じで、<strong>1mol はただの「まとめた数え方」</strong>です。</div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】アボガドロ数と物質量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">アボガドロ数 ＝ <strong>6.02×10²³</strong>（計算では 6.0×10²³ を使うことが多い）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">6.0×10²³個 の粒子の集まりを <strong>1mol</strong> とし、mol で表した量を<strong>物質量</strong>という</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">1mol あたりの質量を<strong>モル質量</strong>〔g/mol〕という。モル質量は原子量・分子量・式量に g/mol をつけたもの（例：N₂＝28 → 28g/mol）</div></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>1mol にふくまれる粒子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10²³個</button>
+<button class="q4-c" data-v="b">イ：22.4個</button>
+<button class="q4-c" data-v="c">ウ：12個</button>
+<button class="q4-c" data-v="d">エ：6.0×10²³個</button>
+</div><div class="q4-exp">正解は<strong>エ：6.0×10²³個</strong>。<br>1mol ＝ <strong>6.0×10²³個</strong>（アボガドロ数）</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>水 H₂O のモル質量はいくつか。（H＝1, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：18g/mol</button>
+<button class="q4-c" data-v="b">イ：18g</button>
+<button class="q4-c" data-v="c">ウ：16g/mol</button>
+<button class="q4-c" data-v="d">エ：10g/mol</button>
+</div><div class="q4-exp">正解は<strong>ア：18g/mol</strong>。<br>分子量18に g/mol をつけて <strong>18g/mol</strong>。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>「mol を通る」計算の地図</div>
+<div class="read-box"><p>物質量の計算は、<strong>粒子の数・質量・気体の体積</strong>のどれからでも、まず<strong>mol</strong>に直すのがコツです。下の地図を見ながら、かけるのか・わるのかを考えましょう。</p></div>
+<div class="fig"><svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+<rect width="560" height="330" fill="#f8fafc"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+<rect x="200" y="110" width="160" height="70" rx="14" fill="#2563eb"/><text x="280" y="142" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">物質量</text><text x="280" y="166" text-anchor="middle" font-size="15" fill="#dbeafe">〔mol〕</text>
+<rect x="10" y="115" width="140" height="60" rx="12" fill="#fef3c7" stroke="#f59e0b"/><text x="80" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">粒子の数</text><text x="80" y="162" text-anchor="middle" font-size="13" fill="#78350f">〔個〕</text>
+<rect x="410" y="115" width="140" height="60" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="480" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">質量</text><text x="480" y="162" text-anchor="middle" font-size="13" fill="#14532d">〔g〕</text>
+<rect x="200" y="255" width="160" height="60" rx="12" fill="#fce7f3" stroke="#db2777"/><text x="280" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#831843">気体の体積</text><text x="280" y="301" text-anchor="middle" font-size="12" fill="#831843">〔L〕（標準状態）</text>
+<line x1="198" y1="132" x2="152" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="176" y="122" text-anchor="middle" font-size="12" fill="#b45309" font-weight="700">×6.0×10²³</text>
+<line x1="152" y1="158" x2="198" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="176" y="196" text-anchor="middle" font-size="12" fill="#b45309" font-weight="700">÷6.0×10²³</text>
+<line x1="362" y1="132" x2="408" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="385" y="122" text-anchor="middle" font-size="12" fill="#15803d" font-weight="700">×モル質量</text>
+<line x1="408" y1="158" x2="362" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="385" y="196" text-anchor="middle" font-size="12" fill="#15803d" font-weight="700">÷モル質量</text>
+<line x1="265" y1="182" x2="265" y2="253" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="258" y="222" text-anchor="end" font-size="12" fill="#be185d" font-weight="700">×22.4</text>
+<line x1="295" y1="253" x2="295" y2="182" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="302" y="222" font-size="12" fill="#be185d" font-weight="700">÷22.4</text>
+<text x="280" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1e40af">どんな計算も、いったん「mol」を通る！</text>
+<text x="280" y="55" text-anchor="middle" font-size="12" fill="#475569">モル質量〔g/mol〕＝原子量・分子量・式量に g/mol をつけたもの</text>
+<text x="280" y="75" text-anchor="middle" font-size="12" fill="#475569">モル体積＝22.4 L/mol（0℃、1.013×10⁵Pa の標準状態）</text>
+</svg></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】3つの公式（単位を見れば式がわかる）</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>物質量〔mol〕＝ 粒子の数〔個〕÷ 6.0×10²³〔個/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>物質量〔mol〕＝ 質量〔g〕÷ モル質量〔g/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>物質量〔mol〕＝ 気体の体積〔L〕÷ 22.4〔L/mol〕</strong>（標準状態）</div></div></div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>単位を分数のように計算すると、式がまちがっていないか確かめられます。<br>例：g ÷ g/mol ＝ g × mol/g ＝ <strong>mol</strong>　　mol × g/mol ＝ <strong>g</strong></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>質量から物質量を求めるときの計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：質量×モル質量</button>
+<button class="q4-c" data-v="b">イ：質量÷モル質量</button>
+<button class="q4-c" data-v="c">ウ：質量÷22.4</button>
+<button class="q4-c" data-v="d">エ：質量×6.0×10²³</button>
+</div><div class="q4-exp">正解は<strong>イ：質量÷モル質量</strong>。<br>g ÷ g/mol ＝ mol。<strong>質量÷モル質量</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>粒子の数 ⇔ 物質量</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】炭素 C 2.0mol にふくまれる炭素原子は何個か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>mol × 6.0×10²³個/mol ＝ 個</div><div>6.0×10²³ × 2.0 ＝ 1.2×10²⁴個</div><div>答え　<span class="ans">1.2×10²⁴個</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題2】銅原子 Cu 3.0×10²⁴個 は何 mol か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>個 ÷ 6.0×10²³個/mol ＝ mol</div><div>3.0×10²⁴ ÷ 6.0×10²³ ＝ 5.0mol</div><div>答え　<span class="ans">5.0mol</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題3】塩化カルシウム CaCl₂ 3.0mol にふくまれる Ca²⁺ と Cl⁻ はそれぞれ何個か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CaCl₂ → Ca²⁺ ＋ 2Cl⁻ なので、CaCl₂ 1mol から Ca²⁺ 1mol、Cl⁻ 2mol</div><div>Ca²⁺：6.0×10²³×3.0＝1.8×10²⁴個</div><div>Cl⁻：6.0×10²³×3.0×2＝3.6×10²⁴個</div><div>答え　<span class="ans">Ca²⁺ 1.8×10²⁴個、Cl⁻ 3.6×10²⁴個</span></div></div></div>
+<div class="warn-box"><span class="label">⚠ 10の何乗の計算</span><br>10²³ × 10 ＝ 10²⁴ のように、かけ算では「乗」の数をたします。わり算では引きます（10²⁴ ÷ 10²³ ＝ 10¹）。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>ナトリウム Na 0.25mol にふくまれる原子は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2.4×10²³個</button>
+<button class="q4-c" data-v="b">イ：6.0×10²³個</button>
+<button class="q4-c" data-v="c">ウ：1.5×10²³個</button>
+<button class="q4-c" data-v="d">エ：1.5×10²²個</button>
+</div><div class="q4-exp">正解は<strong>ウ：1.5×10²³個</strong>。<br>6.0×10²³×0.25＝<strong>1.5×10²³個</strong></div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>水分子 3.0×10²²個 は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.50mol</button>
+<button class="q4-c" data-v="b">イ：5.0mol</button>
+<button class="q4-c" data-v="c">ウ：0.0050mol</button>
+<button class="q4-c" data-v="d">エ：0.050mol</button>
+</div><div class="q4-exp">正解は<strong>エ：0.050mol</strong>。<br>3.0×10²²÷6.0×10²³＝<strong>0.050mol</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>質量 ⇔ 物質量</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題4】二酸化炭素 CO₂ 3mol の質量は何 g か。（C＝12, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CO₂＝44 → モル質量 44g/mol</div><div>44g/mol × 3mol ＝ 132g</div><div>答え　<span class="ans">132g</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題5】硫酸 H₂SO₄ 49g は何 mol か。（H＝1, S＝32, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>H₂SO₄＝1×2＋32＋16×4＝98 → 98g/mol</div><div>49g ÷ 98g/mol ＝ 0.50mol</div><div>答え　<span class="ans">0.50mol</span></div></div></div>
+<div class="betsu"><span class="label">🔀 別解</span><br>比で解く方法：1mol：98g ＝ x mol：49g → x＝0.50mol</div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 49g × 98g/mol で計算する</span><br><span class="mb-right">○ 単位が g²/mol になって変。g ÷ g/mol ＝ mol なので<strong>わり算</strong></span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>マグネシウム Mg 7.2g は何 mol か。（Mg＝24）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.30mol</button>
+<button class="q4-c" data-v="b">イ：3.3mol</button>
+<button class="q4-c" data-v="c">ウ：0.20mol</button>
+<button class="q4-c" data-v="d">エ：173mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.30mol</strong>。<br>7.2÷24＝<strong>0.30mol</strong></div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>硫化水素 H₂S 2.5mol は何 g か。（H＝1, S＝32）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：80g</button>
+<button class="q4-c" data-v="b">イ：85g</button>
+<button class="q4-c" data-v="c">ウ：34g</button>
+<button class="q4-c" data-v="d">エ：13.6g</button>
+</div><div class="q4-exp">正解は<strong>イ：85g</strong>。<br>H₂S＝34。34×2.5＝<strong>85g</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u5">
+<div class="unit-title"><span class="num">5</span>気体の体積 ⇔ 物質量</div>
+<div class="read-box"><p>0℃、1.013×10⁵Pa（1atm）の状態を<strong>標準状態</strong>といいます。</p><p>アボガドロの法則から、同じ温度・圧力なら、気体の種類に関係なく同じ数の分子は同じ体積になります。標準状態では、どんな気体も<strong>1mol で 22.4L</strong> です。これを<strong>モル体積</strong>（22.4L/mol）といいます。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】モル体積</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">標準状態（0℃、1.013×10⁵Pa）で、気体1mol の体積は種類に関係なく <strong>22.4L</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">モル体積 ＝ <strong>22.4L/mol</strong>（混合気体でも同じ）</div></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題6】酸素 O₂ 3.00mol は標準状態で何 L か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>3.00mol × 22.4L/mol ＝ 67.2L</div><div>答え　<span class="ans">67.2L</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題7】標準状態で 67.2L の塩化水素 HCl は何 mol か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>67.2L ÷ 22.4L/mol ＝ 3.00mol</div><div>答え　<span class="ans">3.00mol</span></div></div></div>
+<div class="warn-box"><span class="label">⚠ 液体や固体には使えない</span><br>22.4L/mol は<strong>気体だけ</strong>、しかも<strong>標準状態</strong>のときだけ使えます。水（液体）には使えません。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>標準状態で 2.24L の水素 H₂ は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.00mol</button>
+<button class="q4-c" data-v="b">イ：10.0mol</button>
+<button class="q4-c" data-v="c">ウ：0.100mol</button>
+<button class="q4-c" data-v="d">エ：0.0100mol</button>
+</div><div class="q4-exp">正解は<strong>ウ：0.100mol</strong>。<br>2.24÷22.4＝<strong>0.100mol</strong></div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>オゾン O₃ 2.00mol は標準状態で何 L か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：67.2L</button>
+<button class="q4-c" data-v="b">イ：22.4L</button>
+<button class="q4-c" data-v="c">ウ：11.2L</button>
+<button class="q4-c" data-v="d">エ：44.8L</button>
+</div><div class="q4-exp">正解は<strong>エ：44.8L</strong>。<br>2.00×22.4＝<strong>44.8L</strong>（O₃ でも1molは22.4L）</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u6">
+<div class="unit-title"><span class="num">6</span>2段階の計算（いったん mol を求める）</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>「個数→質量」「体積→質量」のように、どちらも mol でないときは、<strong>まず mol を求めてから</strong>次へ進みます。地図の真ん中を通るイメージです。</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題8】水素分子 H₂ 1.5×10²³個 は何 g か。（H＝1）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① mol を求める：1.5×10²³ ÷ 6.0×10²³ ＝ 0.25mol</div><div>② 質量へ：H₂＝2g/mol なので 0.25 × 2 ＝ 0.50g</div><div>答え　<span class="ans">0.50g</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題9】ダイヤモンド C 1.2g にふくまれる炭素原子は何個か。（C＝12）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 1.2 ÷ 12 ＝ 0.10mol</div><div>② 0.10 × 6.0×10²³ ＝ 6.0×10²²個</div><div>答え　<span class="ans">6.0×10²²個</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題10】標準状態で 5.6L の酸素 O₂ は何 g か。（O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.6 ÷ 22.4 ＝ 0.25mol</div><div>② O₂＝32g/mol なので 0.25 × 32 ＝ 8.0g</div><div>答え　<span class="ans">8.0g</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題11】水素 H₂ 5.0g は標準状態で何 L か。（H＝1）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.0 ÷ 2 ＝ 2.5mol</div><div>② 2.5 × 22.4 ＝ 56L</div><div>答え　<span class="ans">56L</span></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ ヘリウム He のモル質量を 2g/mol とする</span><br><span class="mb-right">○ He は原子1個で分子（単原子分子）。<strong>4.0g/mol</strong>。H₂ と混同しない</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>鉄 Fe 2.8g にふくまれる鉄原子は何個か。（Fe＝56）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3.0×10²²個</button>
+<button class="q4-c" data-v="b">イ：3.0×10²³個</button>
+<button class="q4-c" data-v="c">ウ：1.2×10²³個</button>
+<button class="q4-c" data-v="d">エ：5.0×10²²個</button>
+</div><div class="q4-exp">正解は<strong>ア：3.0×10²²個</strong>。<br>2.8÷56＝0.050mol。0.050×6.0×10²³＝<strong>3.0×10²²個</strong></div></div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問2</span>ヘリウム He 10g は標準状態で何 L か。（He＝4.0）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：112L</button>
+<button class="q4-c" data-v="b">イ：56L</button>
+<button class="q4-c" data-v="c">ウ：22.4L</button>
+<button class="q4-c" data-v="d">エ：28L</button>
+</div><div class="q4-exp">正解は<strong>イ：56L</strong>。<br>10÷4.0＝2.5mol。2.5×22.4＝<strong>56L</strong></div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>酸素分子 O₂ 3.75×10²⁴個 は標準状態で何 L か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：84L</button>
+<button class="q4-c" data-v="b">イ：56L</button>
+<button class="q4-c" data-v="c">ウ：1.4×10²L</button>
+<button class="q4-c" data-v="d">エ：6.25L</button>
+</div><div class="q4-exp">正解は<strong>ウ：1.4×10²L</strong>。<br>3.75×10²⁴÷6.0×10²³＝6.25mol。6.25×22.4＝140L＝<strong>1.4×10²L</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="mol2_practice.html">🎯 練習問題（20問）へ</a><a href="mol3_lesson.html" class="sub">➡ 次の単元：溶液の濃度</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+</body>
+</html>

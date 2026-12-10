@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溶液の濃度 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol3_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 物質量と化学反応式 / 3</div>
+  <h1>溶液の濃度</h1>
+  <p class="sub">溶液の「こさ」の表し方を学びます。3つの濃度は、分母が「溶液」か「溶媒」か、単位が g・L・kg のどれかをしっかり区別するのがポイントです。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>溶媒・溶質・溶液</div>
+<div class="read-box"><p>食塩水は、水に食塩が溶けたものです。このとき、</p><p>・水のように、ほかの物質を溶かす液体を<strong>溶媒</strong><br>・食塩のように、溶けている物質を<strong>溶質</strong><br>・食塩水のように、均一にまざった液体を<strong>溶液</strong>　といいます。溶媒が水の溶液を<strong>水溶液</strong>といいます。</p><p>溶液は透明で、溶質は目に見えない小さな分子やイオンになって全体に均一に広がっています。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】溶液の質量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>溶液 ＝ 溶媒 ＋ 溶質</strong>（食塩水の質量 ＝ 水の質量 ＋ 食塩の質量）</div></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>砂糖水の「砂糖」は何にあたるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：溶媒</button>
+<button class="q4-c" data-v="b">イ：溶質</button>
+<button class="q4-c" data-v="c">ウ：溶液</button>
+<button class="q4-c" data-v="d">エ：沈殿</button>
+</div><div class="q4-exp">正解は<strong>イ：溶質</strong>。<br>溶けている物質は<strong>溶質</strong>。水が溶媒、砂糖水が溶液です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>3つの濃度</div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】濃度の3つの表し方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>質量パーセント濃度〔％〕</strong> \(=\dfrac{\text{溶質の質量〔g〕}}{\text{溶液の質量〔g〕}}\times100\)</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>モル濃度〔mol/L〕</strong> \(=\dfrac{\text{溶質の物質量〔mol〕}}{\text{溶液の体積〔L〕}}\)</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>質量モル濃度〔mol/kg〕</strong> \(=\dfrac{\text{溶質の物質量〔mol〕}}{\text{溶媒の質量〔kg〕}}\)</div></div></div></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>分母に注意！ 質量パーセント濃度とモル濃度は「<strong>溶液</strong>」、質量モル濃度だけは「<strong>溶媒</strong>」です。<br>mL は 1000 でわって L に、g は 1000 でわって kg に直します。</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】(1) 水100g にグルコース25g を溶かした溶液の質量パーセント濃度は？</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans">\[\frac{25}{100+25}\times100=20\ \%\]<div>分母は水だけの100g ではなく、溶液全体の 125g</div><div>答え　<span class="ans">20％</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】(2) グルコース C₆H₁₂O₆（分子量180）9.0g を溶かして 500mL にした溶液のモル濃度は？</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>物質量：9.0÷180＝0.050mol　体積：500mL＝0.500L</div>\[\frac{0.050}{0.500}=0.10\ \mathrm{mol/L}\]<div>答え　<span class="ans">0.10mol/L</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】(3) スクロース（分子量342）1.71g を水200g に溶かした溶液の質量モル濃度は？</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>物質量：1.71÷342＝0.00500mol　溶媒：200g＝0.200kg</div>\[\frac{0.00500}{0.200}=0.025\ \mathrm{mol/kg}\]<div>答え　<span class="ans">0.025mol/kg</span></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 水100g に25g 溶かした → 25/100×100＝25％</span><br><span class="mb-right">○ 分母は溶液＝100＋25＝125g。<strong>20％</strong></span></div><div class="mb-row"><span class="mb-wrong">✕ 200mL のまま 0.10÷200 と計算する</span><br><span class="mb-right">○ mL は L に直す。0.10÷0.200＝0.50mol/L</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>5.0％食塩水 80g にふくまれる食塩は何 g か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0g</button>
+<button class="q4-c" data-v="b">イ：16g</button>
+<button class="q4-c" data-v="c">ウ：4.0g</button>
+<button class="q4-c" data-v="d">エ：0.40g</button>
+</div><div class="q4-exp">正解は<strong>ウ：4.0g</strong>。<br>80×5.0/100＝<strong>4.0g</strong></div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>グルコース 0.10mol を水に溶かして 200mL にした。モル濃度は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.020mol/L</button>
+<button class="q4-c" data-v="b">イ：2.0mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.10mol/L</button>
+<button class="q4-c" data-v="d">エ：0.50mol/L</button>
+</div><div class="q4-exp">正解は<strong>エ：0.50mol/L</strong>。<br>0.10÷0.200＝<strong>0.50mol/L</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>モル濃度の溶液のつくり方</div>
+<div class="fig"><img src="images/mol_mesuflask.png" alt="メスフラスコで溶液をつくる手順" loading="lazy"><div class="cap">ビーカーで溶かす → メスフラスコへ → 標線まで水 → 栓をしてよく振る</div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】メスフラスコの使い方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">溶質をビーカーで少量の水に溶かし、<strong>メスフラスコ</strong>に移す</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">ビーカーに付いた溶液は、<strong>少量の純水で洗って</strong>メスフラスコにすべて入れる</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>標線</strong>まで純水を加え、栓をしてよく振ってまぜる</div></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 1.0L の水に 1.0mol を溶かすと 1.0mol/L になる</span><br><span class="mb-right">○ 溶かすと全体の体積が変わる。「溶かして<strong>全体を 1.0L にする</strong>」のが正しい</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>1.0mol/L の水酸化ナトリウム水溶液のつくり方として正しいものはどれか。（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH 40g を水に溶かして全体を 1.0L にする</button>
+<button class="q4-c" data-v="b">イ：NaOH 40g を水 1.0L に溶かす</button>
+<button class="q4-c" data-v="c">ウ：NaOH 40g に水 960g を加える</button>
+<button class="q4-c" data-v="d">エ：NaOH 40g に水 1000g を加える</button>
+</div><div class="q4-exp">正解は<strong>ア：NaOH 40g を水に溶かして全体を 1.0L にする</strong>。<br>モル濃度は<strong>溶液全体が 1.0L</strong> になるようにします。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>濃度の計算いろいろ</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題2】0.40mol/L の水酸化ナトリウム水溶液 200mL には何 mol の NaOH がふくまれるか。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>mol ＝ mol/L × L</div><div>0.40 × 0.200 ＝ 0.080mol</div><div>答え　<span class="ans">0.080mol</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題3】水酸化ナトリウム 6.0g で、0.50mol/L の水溶液は何 mL できるか。（NaOH＝40）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>6.0÷40＝0.15mol</div><div>体積 ＝ mol ÷ mol/L ＝ 0.15 ÷ 0.50 ＝ 0.30L ＝ 300mL</div><div>答え　<span class="ans">3.0×10²mL</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題4】標準状態で 5.6L のアンモニアを水に溶かして全体を 5.0L にした。モル濃度は？</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>5.6÷22.4＝0.25mol</div><div>0.25÷5.0＝0.050mol/L</div><div>答え　<span class="ans">0.050mol/L</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>10％の希硫酸 196g 中の H₂SO₄ は何 mol か。（H₂SO₄＝98）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2.0mol</button>
+<button class="q4-c" data-v="b">イ：0.20mol</button>
+<button class="q4-c" data-v="c">ウ：0.10mol</button>
+<button class="q4-c" data-v="d">エ：19.6mol</button>
+</div><div class="q4-exp">正解は<strong>イ：0.20mol</strong>。<br>196×0.10＝19.6g。19.6÷98＝<strong>0.20mol</strong></div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>0.20mol/L の NaOH 水溶液 100mL 中の NaOH は何 g か。（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：8.0g</button>
+<button class="q4-c" data-v="b">イ：0.020g</button>
+<button class="q4-c" data-v="c">ウ：0.80g</button>
+<button class="q4-c" data-v="d">エ：2.0g</button>
+</div><div class="q4-exp">正解は<strong>ウ：0.80g</strong>。<br>0.20×0.100＝0.020mol。0.020×40＝<strong>0.80g</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u5">
+<div class="unit-title"><span class="num">5</span>密度を使った濃度の換算</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>質量パーセント濃度からモル濃度に直すときは、<strong>溶液 1L（＝1000cm³）を取り出して考える</strong>のがコツです。<br>密度〔g/cm³〕× 体積〔cm³〕＝ 質量〔g〕</div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題5】10％の塩化ナトリウム水溶液（密度 1.07g/cm³）のモル濃度を求めよ。（NaCl＝58.5）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 溶液1L の質量：1000cm³ × 1.07g/cm³ ＝ 1070g</div><div>② その中の NaCl：1070 × 0.10 ＝ 107g</div><div>③ mol に直す：107 ÷ 58.5 ≒ 1.83mol</div><div>溶液1L 中に 1.83mol なので 1.83mol/L</div><div>答え　<span class="ans">1.83mol/L</span></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題6】98.0％、密度 1.84g/cm³ の濃硫酸のモル濃度は？（H₂SO₄＝98）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 1L の質量：1000×1.84＝1840g</div><div>② H₂SO₄：1840×0.980＝1803g</div><div>③ 1803÷98＝18.4mol</div><div>答え　<span class="ans">18.4mol/L</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>40.0％の希硫酸（密度1.30g/cm³）1.00L 中の H₂SO₄ は何 g か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1300g</button>
+<button class="q4-c" data-v="b">イ：400g</button>
+<button class="q4-c" data-v="c">ウ：780g</button>
+<button class="q4-c" data-v="d">エ：520g</button>
+</div><div class="q4-exp">正解は<strong>エ：520g</strong>。<br>1000×1.30＝1300g。1300×0.400＝<strong>520g</strong></div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u6">
+<div class="unit-title"><span class="num">6</span>水和物を溶かすとき</div>
+<div class="read-box"><p>硫酸ナトリウム十水和物 Na₂SO₄・10H₂O のように、結晶の中に水（水和水）をふくむ物質を<strong>水和物</strong>といいます。水に溶かすと、水和水は<strong>溶媒の水</strong>になり、溶質になるのは Na₂SO₄ の部分だけです。</p></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題7】Na₂SO₄・10H₂O を使って、5％の Na₂SO₄ 水溶液を 400g つくるには、何 g 必要か。（Na₂SO₄＝142、10H₂O＝180）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 必要な Na₂SO₄：400 × 5/100 ＝ 20.0g</div><div>② Na₂SO₄・10H₂O＝142＋180＝322。322g 中に Na₂SO₄ は 142g</div><div>③ 必要な水和物を x g：x × 142/322 ＝ 20.0 → x ＝ 20.0 × 322/142 ≒ 45.4g</div><div>答え　<span class="ans">45.4g</span></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 水和物の質量をそのまま溶質の質量にする</span><br><span class="mb-right">○ 溶質は Na₂SO₄ の部分だけ。<strong>142/322</strong> をかける</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>Na₂SO₄・10H₂O 322g を水に溶かすとき、溶質（Na₂SO₄）は何 g か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：142g</button>
+<button class="q4-c" data-v="b">イ：322g</button>
+<button class="q4-c" data-v="c">ウ：180g</button>
+<button class="q4-c" data-v="d">エ：161g</button>
+</div><div class="q4-exp">正解は<strong>ア：142g</strong>。<br>溶質は Na₂SO₄ の部分だけで <strong>142g</strong>。180g は溶媒になります。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="mol3_practice.html">🎯 練習問題（16問）へ</a><a href="mol4_lesson.html" class="sub">➡ 次の単元：化学反応式のつくり方</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+</body>
+</html>

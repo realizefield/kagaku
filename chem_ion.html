@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周期表とイオン・イオン化エネルギー | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="chem_ion_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 原子の構造 / 2</div>
+  <h1>周期表とイオン・イオン化エネルギー</h1>
+  <p class="sub">周期表の見方と、原子がイオンになるしくみを学びます。「右へ・下へいくとどうなるか」のきまりを覚えると、たくさんの問題が解けるようになります。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>周期表と周期律</div>
+<div class="read-box"><p>元素を原子番号の順に並べると、よく似た性質の元素が<strong>周期的に</strong>（くり返し）あらわれます。これを元素の<strong>周期律</strong>といいます。</p><p>周期律にそって元素を並べた表が<strong>周期表</strong>です。横の行を<strong>周期</strong>（第1～第7周期）、縦の列を<strong>族</strong>（1～18族）といいます。</p></div>
+<div class="fig"><svg viewBox="0 0 590 330" xmlns="http://www.w3.org/2000/svg" style="max-width:600px"><text x="55.0" y="32" text-anchor="middle" font-size="10" fill="#475569">1</text><text x="85.0" y="32" text-anchor="middle" font-size="10" fill="#475569">2</text><text x="115.0" y="32" text-anchor="middle" font-size="10" fill="#475569">3</text><text x="145.0" y="32" text-anchor="middle" font-size="10" fill="#475569">4</text><text x="175.0" y="32" text-anchor="middle" font-size="10" fill="#475569">5</text><text x="205.0" y="32" text-anchor="middle" font-size="10" fill="#475569">6</text><text x="235.0" y="32" text-anchor="middle" font-size="10" fill="#475569">7</text><text x="265.0" y="32" text-anchor="middle" font-size="10" fill="#475569">8</text><text x="295.0" y="32" text-anchor="middle" font-size="10" fill="#475569">9</text><text x="325.0" y="32" text-anchor="middle" font-size="10" fill="#475569">10</text><text x="355.0" y="32" text-anchor="middle" font-size="10" fill="#475569">11</text><text x="385.0" y="32" text-anchor="middle" font-size="10" fill="#475569">12</text><text x="415.0" y="32" text-anchor="middle" font-size="10" fill="#475569">13</text><text x="445.0" y="32" text-anchor="middle" font-size="10" fill="#475569">14</text><text x="475.0" y="32" text-anchor="middle" font-size="10" fill="#475569">15</text><text x="505.0" y="32" text-anchor="middle" font-size="10" fill="#475569">16</text><text x="535.0" y="32" text-anchor="middle" font-size="10" fill="#475569">17</text><text x="565.0" y="32" text-anchor="middle" font-size="10" fill="#475569">18</text><text x="28" y="59.0" text-anchor="middle" font-size="10" fill="#475569">1</text><rect x="40" y="40" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="55.0" y="59.0" text-anchor="middle" font-size="10" fill="#1e293b">H</text><rect x="550" y="40" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="59.0" text-anchor="middle" font-size="10" fill="#1e293b">He</text><text x="28" y="89.0" text-anchor="middle" font-size="10" fill="#475569">2</text><rect x="40" y="70" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">Li</text><rect x="70" y="70" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">Be</text><rect x="400" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="415.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">B</text><rect x="430" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="445.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">C</text><rect x="460" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="475.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">N</text><rect x="490" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="505.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">O</text><rect x="520" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">F</text><rect x="550" y="70" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="89.0" text-anchor="middle" font-size="10" fill="#1e293b">Ne</text><text x="28" y="119.0" text-anchor="middle" font-size="10" fill="#475569">3</text><rect x="40" y="100" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Na</text><rect x="70" y="100" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Mg</text><rect x="400" y="100" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="415.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Al</text><rect x="430" y="100" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="445.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Si</text><rect x="460" y="100" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="475.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">P</text><rect x="490" y="100" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="505.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">S</text><rect x="520" y="100" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Cl</text><rect x="550" y="100" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="119.0" text-anchor="middle" font-size="10" fill="#1e293b">Ar</text><text x="28" y="149.0" text-anchor="middle" font-size="10" fill="#475569">4</text><rect x="40" y="130" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">K</text><rect x="70" y="130" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Ca</text><rect x="100" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="115.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Sc</text><rect x="130" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="145.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Ti</text><rect x="160" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="175.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">V</text><rect x="190" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="205.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Cr</text><rect x="220" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="235.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Mn</text><rect x="250" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="265.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Fe</text><rect x="280" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="295.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Co</text><rect x="310" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="325.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Ni</text><rect x="340" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="355.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Cu</text><rect x="370" y="130" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="385.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Zn</text><rect x="400" y="130" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="415.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Ga</text><rect x="430" y="130" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="445.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Ge</text><rect x="460" y="130" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="475.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">As</text><rect x="490" y="130" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="505.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Se</text><rect x="520" y="130" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Br</text><rect x="550" y="130" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="149.0" text-anchor="middle" font-size="10" fill="#1e293b">Kr</text><text x="28" y="179.0" text-anchor="middle" font-size="10" fill="#475569">5</text><rect x="40" y="160" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Rb</text><rect x="70" y="160" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Sr</text><rect x="100" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="115.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Y</text><rect x="130" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="145.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Zr</text><rect x="160" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="175.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Nb</text><rect x="190" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="205.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Mo</text><rect x="220" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="235.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Tc</text><rect x="250" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="265.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Ru</text><rect x="280" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="295.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Rh</text><rect x="310" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="325.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Pd</text><rect x="340" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="355.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Ag</text><rect x="370" y="160" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="385.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Cd</text><rect x="400" y="160" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="415.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">In</text><rect x="430" y="160" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="445.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Sn</text><rect x="460" y="160" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="475.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Sb</text><rect x="490" y="160" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="505.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Te</text><rect x="520" y="160" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">I</text><rect x="550" y="160" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="179.0" text-anchor="middle" font-size="10" fill="#1e293b">Xe</text><text x="28" y="209.0" text-anchor="middle" font-size="10" fill="#475569">6</text><rect x="40" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Cs</text><rect x="70" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Ba</text><rect x="100" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="115.0" y="209.0" text-anchor="middle" font-size="8" fill="#1e293b">La～</text><rect x="130" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="145.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Hf</text><rect x="160" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="175.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Ta</text><rect x="190" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="205.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">W</text><rect x="220" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="235.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Re</text><rect x="250" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="265.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Os</text><rect x="280" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="295.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Ir</text><rect x="310" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="325.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Pt</text><rect x="340" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="355.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Au</text><rect x="370" y="190" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="385.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Hg</text><rect x="400" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="415.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Tl</text><rect x="430" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="445.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Pb</text><rect x="460" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="475.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Bi</text><rect x="490" y="190" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="505.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Po</text><rect x="520" y="190" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">At</text><rect x="550" y="190" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="209.0" text-anchor="middle" font-size="10" fill="#1e293b">Rn</text><text x="28" y="239.0" text-anchor="middle" font-size="10" fill="#475569">7</text><rect x="40" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="55.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Fr</text><rect x="70" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="85.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Ra</text><rect x="100" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="115.0" y="239.0" text-anchor="middle" font-size="8" fill="#1e293b">Ac～</text><rect x="130" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="145.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Rf</text><rect x="160" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="175.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Db</text><rect x="190" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="205.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Sg</text><rect x="220" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="235.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Bh</text><rect x="250" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="265.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Hs</text><rect x="280" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="295.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Mt</text><rect x="310" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="325.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Ds</text><rect x="340" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="355.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Rg</text><rect x="370" y="220" width="29" height="29" fill="#fde68a" stroke="#fff"/><text x="385.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Cn</text><rect x="400" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="415.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Nh</text><rect x="430" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="445.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Fl</text><rect x="460" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="475.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Mc</text><rect x="490" y="220" width="29" height="29" fill="#fecaca" stroke="#fff"/><text x="505.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Lv</text><rect x="520" y="220" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="535.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Ts</text><rect x="550" y="220" width="29" height="29" fill="#bfdbfe" stroke="#fff"/><text x="565.0" y="239.0" text-anchor="middle" font-size="10" fill="#1e293b">Og</text><text x="310" y="16" text-anchor="middle" font-size="11" fill="#1e293b">族 →</text><rect x="40" y="270" width="16" height="16" fill="#fecaca"/><text x="62" y="283" font-size="12" fill="#1e293b">典型元素（金属）</text><rect x="210" y="270" width="16" height="16" fill="#bfdbfe"/><text x="232" y="283" font-size="12" fill="#1e293b">典型元素（非金属）</text><rect x="380" y="270" width="16" height="16" fill="#fde68a"/><text x="402" y="283" font-size="12" fill="#1e293b">遷移元素（3～12族・すべて金属）</text><text x="40" y="310" font-size="11" fill="#475569">1族（Hを除く）＝アルカリ金属　2族＝アルカリ土類金属　17族＝ハロゲン　18族＝貴ガス</text></svg><div class="cap">周期表（色分け）</div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】同じ族の元素のなかま（同族元素）</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>アルカリ金属</strong>：H を除く1族（Li, Na, K, Rb, Cs, Fr）。1価の陽イオンになりやすい。</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>アルカリ土類金属</strong>：2族（Be, Mg, Ca, Sr, Ba, Ra）。2価の陽イオンになりやすい。</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>ハロゲン</strong>：17族（F, Cl, Br, I, At）。1価の陰イオンになりやすい。</div></div><div class="rule-item"><span class="rule-num">4</span><div class="rule-body"><strong>貴ガス</strong>：18族（He, Ne, Ar, Kr, Xe, Rn）。ほかの物質とほとんど反応しない。</div></div></div></div>
+<div class="warn-box"><span class="label">⚠ 教科書の変更点（新課程）</span><br>以前の教科書では「アルカリ土類金属は Be と Mg を除く」「希ガス」「12族は典型元素」としていましたが、今の教科書（2022年度～）では<strong>2族すべてがアルカリ土類金属</strong>、<strong>貴ガス</strong>、<strong>12族は遷移元素</strong>です。古い問題集を使うときは気をつけましょう。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>周期表の縦の列を何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：周期</button>
+<button class="q4-c" data-v="b">イ：族</button>
+<button class="q4-c" data-v="c">ウ：殻</button>
+<button class="q4-c" data-v="d">エ：系列</button>
+</div><div class="q4-exp">正解は<strong>イ：族</strong>。<br>縦の列は<strong>族</strong>、横の行は周期です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>17族の元素をまとめて何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：アルカリ金属</button>
+<button class="q4-c" data-v="b">イ：貴ガス</button>
+<button class="q4-c" data-v="c">ウ：ハロゲン</button>
+<button class="q4-c" data-v="d">エ：アルカリ土類金属</button>
+</div><div class="q4-exp">正解は<strong>ウ：ハロゲン</strong>。<br>17族は<strong>ハロゲン</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>典型元素と遷移元素・金属と非金属</div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】典型元素と遷移元素</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>典型元素</strong>：1族・2族と13族～18族。価電子の数は族の番号の<strong>一の位</strong>と同じ（貴ガスは0）。同じ族どうしの性質がよく似ている。</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>遷移元素</strong>：3族～12族（第4周期以降）。<strong>すべて金属</strong>。価電子は1個か2個で、となりどうしの元素の性質も似ている。</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">第1～第3周期はすべて典型元素。遷移元素は第4周期の Sc（スカンジウム）から始まる。</div></div></div></div>
+<div class="read-box"><p>周期表の<strong>右上</strong>のほうにある元素（H をふくむ）が<strong>非金属元素</strong>、それ以外は<strong>金属元素</strong>です。典型元素には金属も非金属もありますが、遷移元素はすべて金属です。</p><p>遷移元素は、密度が大きく融点が高いものが多く、イオンや化合物には色のついたものが多い、という特徴もあります。</p></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 典型元素の価電子の数は族の番号と同じ</span><br><span class="mb-right">○ 族の番号の<strong>一の位</strong>と同じ（例：17族の Cl は7個）。貴ガスは0</span></div><div class="mb-row"><span class="mb-wrong">✕ 遷移元素にも非金属がある</span><br><span class="mb-right">○ 遷移元素は<strong>すべて金属</strong></span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>遷移元素について正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：金属元素と非金属元素がある</button>
+<button class="q4-c" data-v="b">イ：価電子の数は族の番号と同じ</button>
+<button class="q4-c" data-v="c">ウ：第2周期にもある</button>
+<button class="q4-c" data-v="d">エ：すべて金属元素である</button>
+</div><div class="q4-exp">正解は<strong>エ：すべて金属元素である</strong>。<br>遷移元素は<strong>すべて金属</strong>です。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>₁₇Cl の価電子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：7</button>
+<button class="q4-c" data-v="b">イ：17</button>
+<button class="q4-c" data-v="c">ウ：1</button>
+<button class="q4-c" data-v="d">エ：8</button>
+</div><div class="q4-exp">正解は<strong>ア：7</strong>。<br>17族なので一の位の<strong>7</strong>個です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>イオンのでき方</div>
+<div class="read-box"><p>ナトリウム ₁₁Na は価電子を1個もっています。この1個を手放すと、電子配置が貴ガスの<strong>ネオン Ne</strong> と同じになって安定します。こうしてできるのが<strong>ナトリウムイオン Na⁺</strong>です。</p><p>塩素 ₁₇Cl は価電子を7個もっています。電子を1個受け取ると、<strong>アルゴン Ar</strong> と同じ電子配置になって安定します。こうしてできるのが<strong>塩化物イオン Cl⁻</strong>です。</p></div>
+<div class="fig"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">11+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Na　K(2) L(8) M(1)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="41.5" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="33.5" r="4" fill="#2563eb"/><circle cx="75.0" cy="116.5" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="27.6" r="4" fill="#2563eb"/><circle cx="142.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="122.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="142.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="122.4" r="4" fill="#2563eb"/><circle cx="8.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="27.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">11+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Na⁺　K(2) L(8)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="127.4" cy="33.2" r="4" fill="#2563eb"/><circle cx="140.3" cy="89.9" r="4" fill="#2563eb"/><circle cx="104.1" cy="135.4" r="4" fill="#2563eb"/><circle cx="45.9" cy="135.4" r="4" fill="#2563eb"/><circle cx="9.7" cy="89.9" r="4" fill="#2563eb"/><circle cx="22.6" cy="33.2" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">17+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Cl　K(2) L(8) M(7)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="27.6" r="4" fill="#2563eb"/><circle cx="142.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="122.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="142.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="122.4" r="4" fill="#2563eb"/><circle cx="8.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="27.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">17+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Cl⁻　K(2) L(8) M(8)</text></svg></div><div class="cap">電子を出すと陽イオン、受け取ると陰イオン</div></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th></th><th>Na</th><th>Na⁺</th><th>Cl</th><th>Cl⁻</th></tr><tr><td>陽子の数</td><td>11</td><td>11</td><td>17</td><td>17</td></tr><tr><td>電子の数</td><td>11</td><td>10</td><td>17</td><td>18</td></tr><tr><td>全体の電気</td><td>中性</td><td>＋1</td><td>中性</td><td>－1</td></tr></table></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオンと貴ガスの電子配置</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">イオンは、原子番号の近い<strong>貴ガスと同じ電子配置</strong>になる。</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">Li⁺, Be²⁺ → He と同じ（電子2個）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">O²⁻, F⁻, Na⁺, Mg²⁺, Al³⁺ → <strong>Ne</strong> と同じ（電子10個）</div></div><div class="rule-item"><span class="rule-num">4</span><div class="rule-body">S²⁻, Cl⁻, K⁺, Ca²⁺ → <strong>Ar</strong> と同じ（電子18個）</div></div></div></div>
+<div class="read-box"><p>価電子が1～3個の原子は電子を出して<strong>陽イオン</strong>になりやすく、<strong>陽性元素</strong>といいます（金属に多い）。価電子が6～7個の原子は電子を受け取って<strong>陰イオン</strong>になりやすく、<strong>陰性元素</strong>といいます（非金属に多い）。周期表の<strong>左下ほど陽性が強く、右上ほど陰性が強い</strong>（貴ガスを除く）です。</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>名前</th><th>イオン式</th><th>価数</th></tr><tr><td>水素イオン</td><td>H⁺</td><td>1</td></tr><tr><td>ナトリウムイオン</td><td>Na⁺</td><td>1</td></tr><tr><td>アンモニウムイオン</td><td>NH₄⁺</td><td>1</td></tr><tr><td>銅(Ⅱ)イオン</td><td>Cu²⁺</td><td>2</td></tr><tr><td>カルシウムイオン</td><td>Ca²⁺</td><td>2</td></tr><tr><td>アルミニウムイオン</td><td>Al³⁺</td><td>3</td></tr><tr><td>塩化物イオン</td><td>Cl⁻</td><td>1</td></tr><tr><td>水酸化物イオン</td><td>OH⁻</td><td>1</td></tr><tr><td>硝酸イオン</td><td>NO₃⁻</td><td>1</td></tr><tr><td>酸化物イオン</td><td>O²⁻</td><td>2</td></tr><tr><td>硫酸イオン</td><td>SO₄²⁻</td><td>2</td></tr><tr><td>炭酸イオン</td><td>CO₃²⁻</td><td>2</td></tr><tr><td>リン酸イオン</td><td>PO₄³⁻</td><td>3</td></tr></table></div>
+<div class="point-box"><span class="label">★ イオンの名前のルール</span><ul><li>単原子の陽イオン：元素名＋「イオン」（Na⁺ ナトリウムイオン）</li><li>単原子の陰イオン：「～化物イオン」（Cl⁻ 塩化物イオン、S²⁻ 硫化物イオン、O²⁻ 酸化物イオン）</li><li>OH⁻ や SO₄²⁻ のように2個以上の原子からなるイオンを<strong>多原子イオン</strong>という</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>Mg²⁺ と同じ電子配置の貴ガスはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：He</button>
+<button class="q4-c" data-v="b">イ：Ne</button>
+<button class="q4-c" data-v="c">ウ：Ar</button>
+<button class="q4-c" data-v="d">エ：Kr</button>
+</div><div class="q4-exp">正解は<strong>イ：Ne</strong>。<br>Mg²⁺ は電子が 12－2＝10個。<strong>Ne</strong> と同じです。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>S²⁻ の名前はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：硫酸イオン</button>
+<button class="q4-c" data-v="b">イ：硫黄イオン</button>
+<button class="q4-c" data-v="c">ウ：硫化物イオン</button>
+<button class="q4-c" data-v="d">エ：亜硫酸イオン</button>
+</div><div class="q4-exp">正解は<strong>ウ：硫化物イオン</strong>。<br>単原子の陰イオンは「～化物イオン」。<strong>硫化物イオン</strong>です。SO₄²⁻ が硫酸イオン。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>原子半径とイオン半径</div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子の大きさのきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">同じ周期では、<strong>右へいくほど小さい</strong>（陽子が増えて電子を強く引きつけるから）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">同じ族では、<strong>下へいくほど大きい</strong>（電子殻の数が増えるから）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>同じ電子配置のイオン</strong>では、<strong>原子番号が大きいほど小さい</strong>：O²⁻ ＞ F⁻ ＞ Na⁺ ＞ Mg²⁺ ＞ Al³⁺</div></div></div></div>
+<div class="fig"><img src="images/atom_hankei.jpg" alt="原子半径の表" loading="lazy"><div class="cap">原子半径（×10⁻⁸cm）。右へ小さく、下へ大きくなる</div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題】(1) Na と Na⁺ (2) Cl と Cl⁻ では、それぞれどちらが大きいか。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>(1) Na⁺ は最外殻（M殻）の電子を失い、殻が1つ減るので小さくなる。Na（0.186nm）＞ Na⁺（0.116nm）</div><div>(2) Cl⁻ は電子が1個増え、電子どうしが反発して広がる。Cl（0.099nm）＜ Cl⁻（0.167nm）</div><div>答え　<span class="ans">(1) Na が大きい　(2) Cl⁻ が大きい</span></div></div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>陽子は電子を引っぱる「磁石」です。同じ電子の数なら、磁石（陽子）が多いほど強く引っぱられて、イオンは小さくまとまります。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>次のうち、イオン半径がいちばん大きいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：F⁻</button>
+<button class="q4-c" data-v="b">イ：Na⁺</button>
+<button class="q4-c" data-v="c">ウ：Mg²⁺</button>
+<button class="q4-c" data-v="d">エ：O²⁻</button>
+</div><div class="q4-exp">正解は<strong>エ：O²⁻</strong>。<br>どれも Ne 型。原子番号がいちばん小さい <strong>O²⁻</strong>（陽子8個）が最も大きい。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>K⁺ と Rb⁺ ではどちらが大きいか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Rb⁺</button>
+<button class="q4-c" data-v="b">イ：K⁺</button>
+<button class="q4-c" data-v="c">ウ：同じ</button>
+<button class="q4-c" data-v="d">エ：くらべられない</button>
+</div><div class="q4-exp">正解は<strong>ア：Rb⁺</strong>。<br>同じ族では下ほど大きい。<strong>Rb⁺</strong> のほうが大きい。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u5">
+<div class="unit-title"><span class="num">5</span>イオン化エネルギー・電子親和力・電気陰性度</div>
+<div class="read-box"><p>原子から電子を1個取り去って、1価の陽イオンにするのに必要なエネルギーを<strong>イオン化エネルギー</strong>（第一イオン化エネルギー）といいます。<strong>小さいほど陽イオンになりやすい</strong>原子です。</p></div>
+<div class="fig"><svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="320" fill="#fff"/><line x1="60" y1="250.0" x2="500" y2="250.0" stroke="#e2e8f0"/><text x="54" y="254.0" text-anchor="end" font-size="10" fill="#475569">0</text><line x1="60" y1="204.0" x2="500" y2="204.0" stroke="#e2e8f0"/><text x="54" y="208.0" text-anchor="end" font-size="10" fill="#475569">500</text><line x1="60" y1="158.0" x2="500" y2="158.0" stroke="#e2e8f0"/><text x="54" y="162.0" text-anchor="end" font-size="10" fill="#475569">1000</text><line x1="60" y1="112.0" x2="500" y2="112.0" stroke="#e2e8f0"/><text x="54" y="116.0" text-anchor="end" font-size="10" fill="#475569">1500</text><line x1="60" y1="66.0" x2="500" y2="66.0" stroke="#e2e8f0"/><text x="54" y="70.0" text-anchor="end" font-size="10" fill="#475569">2000</text><line x1="60" y1="20.0" x2="500" y2="20.0" stroke="#e2e8f0"/><text x="54" y="24.0" text-anchor="end" font-size="10" fill="#475569">2500</text><polyline fill="none" stroke="#2563eb" stroke-width="2" points="71.0,129.3 93.0,31.8 115.0,202.2 137.0,167.2 159.0,176.3 181.0,150.1 203.0,121.0 225.0,129.1 247.0,95.3 269.0,58.5 291.0,204.4 313.0,182.1 335.0,196.8 357.0,177.6 379.0,156.9 401.0,158.0 423.0,134.9 445.0,110.1 467.0,211.5 489.0,195.7"/><circle cx="71.0" cy="129.3" r="3.5" fill="#2563eb"/><text x="71.0" y="121.3" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">H</text><text x="71.0" y="264" text-anchor="middle" font-size="10" fill="#475569">1</text><circle cx="93.0" cy="31.8" r="3.5" fill="#dc2626"/><text x="93.0" y="23.8" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">He</text><circle cx="115.0" cy="202.2" r="3.5" fill="#16a34a"/><text x="115.0" y="218.2" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Li</text><circle cx="137.0" cy="167.2" r="3.5" fill="#2563eb"/><circle cx="159.0" cy="176.3" r="3.5" fill="#2563eb"/><text x="159.0" y="264" text-anchor="middle" font-size="10" fill="#475569">5</text><circle cx="181.0" cy="150.1" r="3.5" fill="#2563eb"/><circle cx="203.0" cy="121.0" r="3.5" fill="#2563eb"/><circle cx="225.0" cy="129.1" r="3.5" fill="#2563eb"/><circle cx="247.0" cy="95.3" r="3.5" fill="#2563eb"/><circle cx="269.0" cy="58.5" r="3.5" fill="#dc2626"/><text x="269.0" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Ne</text><text x="269.0" y="264" text-anchor="middle" font-size="10" fill="#475569">10</text><circle cx="291.0" cy="204.4" r="3.5" fill="#16a34a"/><text x="291.0" y="220.4" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Na</text><circle cx="313.0" cy="182.1" r="3.5" fill="#2563eb"/><circle cx="335.0" cy="196.8" r="3.5" fill="#2563eb"/><circle cx="357.0" cy="177.6" r="3.5" fill="#2563eb"/><circle cx="379.0" cy="156.9" r="3.5" fill="#2563eb"/><text x="379.0" y="264" text-anchor="middle" font-size="10" fill="#475569">15</text><circle cx="401.0" cy="158.0" r="3.5" fill="#2563eb"/><circle cx="423.0" cy="134.9" r="3.5" fill="#2563eb"/><circle cx="445.0" cy="110.1" r="3.5" fill="#dc2626"/><text x="445.0" y="102.1" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Ar</text><circle cx="467.0" cy="211.5" r="3.5" fill="#16a34a"/><text x="467.0" y="227.5" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">K</text><circle cx="489.0" cy="195.7" r="3.5" fill="#2563eb"/><text x="489.0" y="264" text-anchor="middle" font-size="10" fill="#475569">20</text><line x1="60" y1="250" x2="500" y2="250" stroke="#475569"/><line x1="60" y1="20" x2="60" y2="250" stroke="#475569"/><text x="280.0" y="282" text-anchor="middle" font-size="12" fill="#1e293b">原子番号</text><text x="16" y="135.0" text-anchor="middle" font-size="11" fill="#1e293b" transform="rotate(-90 16 135.0)">イオン化エネルギー〔kJ/mol〕</text><text x="496" y="32" text-anchor="end" font-size="11" fill="#dc2626">● 貴ガス（山）</text><text x="496" y="48" text-anchor="end" font-size="11" fill="#16a34a">● アルカリ金属（谷）</text></svg><div class="cap">イオン化エネルギーは貴ガスで山、アルカリ金属で谷になる</div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオン化エネルギー</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">小さいほど<strong>陽イオンになりやすい</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">同じ周期では<strong>右へいくほど大きい</strong>（陽子が増えて電子を強く引きつけるから）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">同じ族では<strong>下へいくほど小さい</strong>（最外殻電子が原子核から遠くなるから）</div></div><div class="rule-item"><span class="rule-num">4</span><div class="rule-body">最大は <strong>He</strong>。グラフの山は貴ガス、谷はアルカリ金属</div></div></div></div>
+<div class="read-box"><p>原子が電子を1個受け取って1価の陰イオンになるときに出すエネルギーを<strong>電子親和力</strong>といいます。<strong>大きいほど陰イオンになりやすい</strong>原子です。ハロゲンが大きく、最大は <strong>Cl</strong> です。</p><p>結合している2つの原子が、共有している電子のペア（<strong>共有電子対</strong>）を引きつける強さを<strong>電気陰性度</strong>といいます。周期表の<strong>右上ほど大きく</strong>、最大は <strong>F</strong>（フッ素）です。貴ガスは結合をつくらないので考えません。</p></div>
+<div class="tbl-wrap"><table class="t-table left"><tr><th>名前</th><th>意味</th><th>見方</th><th>最大の元素</th></tr><tr><td>イオン化エネルギー</td><td>電子を1個<strong>取り去る</strong>のに必要なエネルギー</td><td>小さいほど陽イオンになりやすい</td><td>He</td></tr><tr><td>電子親和力</td><td>電子を1個<strong>受け取る</strong>ときに出るエネルギー</td><td>大きいほど陰イオンになりやすい</td><td>Cl</td></tr><tr><td>電気陰性度</td><td>結合で共有電子対を<strong>引きつける強さ</strong></td><td>右上ほど大きい</td><td>F</td></tr></table></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>イオン化エネルギーは「電子を守る力」。貴ガスは守りがとても固く、アルカリ金属は守りが弱いので電子をすぐ手放します。</div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ イオン化エネルギーが大きいほど陽イオンになりやすい</span><br><span class="mb-right">○ <strong>小さい</strong>ほど陽イオンになりやすい</span></div><div class="mb-row"><span class="mb-wrong">✕ 電子親和力が最大なのは F</span><br><span class="mb-right">○ 電子親和力の最大は <strong>Cl</strong>。電気陰性度の最大が F</span></div></div></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>イオン化エネルギーが最大の元素はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：F</button>
+<button class="q4-c" data-v="b">イ：He</button>
+<button class="q4-c" data-v="c">ウ：Cl</button>
+<button class="q4-c" data-v="d">エ：Li</button>
+</div><div class="q4-exp">正解は<strong>イ：He</strong>。<br>イオン化エネルギーの最大は <strong>He</strong> です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>電気陰性度が最大の元素はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Cl</button>
+<button class="q4-c" data-v="b">イ：He</button>
+<button class="q4-c" data-v="c">ウ：F</button>
+<button class="q4-c" data-v="d">エ：O</button>
+</div><div class="q4-exp">正解は<strong>ウ：F</strong>。<br>電気陰性度は右上ほど大きく、最大は <strong>F</strong>。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>同じ周期で、イオン化エネルギーが最も小さいのはどの族か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2族</button>
+<button class="q4-c" data-v="b">イ：17族</button>
+<button class="q4-c" data-v="c">ウ：18族</button>
+<button class="q4-c" data-v="d">エ：1族（アルカリ金属）</button>
+</div><div class="q4-exp">正解は<strong>エ：1族（アルカリ金属）</strong>。<br>グラフの谷は<strong>アルカリ金属</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="chem_ion_practice.html">🎯 練習問題（18問）へ</a><a href="mol1_lesson.html" class="sub">➡ 次の単元：化学反応の法則と原子量</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+</body>
+</html>

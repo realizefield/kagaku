@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原子の構造と電子配置 | GAMBA化学</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f0f4ff;
+  --card:#fff;
+  --primary:#2563eb;
+  --primary-light:#dbeafe;
+  --primary-dark:#1e40af;
+  --accent:#dc2626;
+  --accent-light:#fee2e2;
+  --success:#16a34a;
+  --success-light:#dcfce7;
+  --warn:#d97706;
+  --warn-light:#fffbeb;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --text:#1e293b;
+  --text-sub:#64748b;
+  --border:#bfdbfe;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'BIZ UDPGothic','Meiryo',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;padding-bottom:60px;
+}
+
+/* ── TOPNAV ── */
+.topnav{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+  color:#fff;flex-wrap:wrap;
+}
+.topnav .brand{font-weight:700;font-size:.9em;}
+.topnav .sep{opacity:.4;}
+.topnav a{color:#bfdbfe;text-decoration:none;font-size:.82em;}
+.topnav a:hover{color:#fff;text-decoration:underline;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e40af 0%,#4f46e5 60%,#7c3aed 100%);
+  color:#fff;padding:26px 20px 24px;
+}
+.hero .crumb{font-size:.75em;opacity:.7;margin-bottom:6px;letter-spacing:.05em;}
+.hero h1{font-size:clamp(1.4em,4vw,2em);font-weight:800;margin-bottom:8px;}
+.hero .sub{font-size:.87em;opacity:.9;line-height:1.8;max-width:680px;}
+.hero .level-badge{
+  display:inline-block;margin-top:10px;
+  background:rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:20px;padding:4px 14px;
+  font-size:.78em;font-weight:700;
+}
+
+.wrap{max-width:860px;margin:0 auto;}
+main{padding:20px 14px 0;}
+
+/* ── UNIT ── */
+.unit{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);margin-bottom:28px;overflow:hidden;
+}
+.unit-title{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,var(--primary-light),#f8faff);
+  padding:13px 16px;font-weight:700;font-size:1.05em;
+  border-bottom:1.5px solid var(--border);
+}
+.unit-title .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;
+  background:var(--primary);color:#fff;
+  border-radius:8px;font-size:.88em;flex-shrink:0;
+}
+
+/* ── READ BOX ── */
+.read-box{
+  padding:16px;background:#f8faff;
+  border:1px solid var(--border);border-radius:10px;
+  margin:14px 16px 0;line-height:1.9;font-size:.93em;
+}
+.read-box p{margin-bottom:10px;}
+.read-box p:last-child{margin-bottom:0;}
+
+/* ── INDUCTION BOX（具体例から導く） ── */
+.induction{
+  margin:14px 16px 0;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.ind-title{
+  background:linear-gradient(90deg,var(--purple-light),#f5f3ff);
+  padding:10px 14px;font-weight:700;font-size:.88em;
+  color:var(--purple);border-bottom:1px solid #ddd6fe;
+}
+.ind-body{padding:14px;}
+.ind-row{
+  display:flex;align-items:center;gap:10px;
+  background:#f8faff;border-radius:8px;padding:10px 14px;
+  margin-bottom:8px;font-size:.9em;line-height:1.6;
+}
+.ind-row:last-child{margin-bottom:0;}
+.ind-arrow{
+  font-size:1.4em;color:#94a3b8;
+  flex-shrink:0;
+}
+.ind-label{
+  display:inline-block;font-size:.75em;font-weight:700;
+  padding:2px 8px;border-radius:12px;margin-left:6px;
+  background:var(--primary-light);color:var(--primary-dark);
+}
+.ind-notice{
+  margin-top:10px;padding:10px 14px;
+  background:var(--purple-light);border-radius:8px;
+  font-size:.88em;color:#4c1d95;font-weight:600;line-height:1.7;
+}
+
+/* ── RULE BOX ── */
+.rule-box{
+  margin:14px 16px 0;
+  border:2px solid var(--primary);
+  border-radius:10px;overflow:hidden;
+}
+.rule-box-title{
+  background:var(--primary);color:#fff;
+  padding:9px 14px;font-weight:700;font-size:.88em;
+  display:flex;align-items:center;gap:8px;
+}
+.rule-box-body{padding:14px;background:#fff;}
+.rule-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px dashed #e2e8f0;
+  font-size:.9em;line-height:1.75;
+}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:.82em;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+.rule-body{flex:1;}
+.rule-body strong{color:var(--primary-dark);}
+.rule-ex{
+  margin-top:4px;font-size:.84em;
+  color:var(--text-sub);background:#f8faff;
+  border-radius:6px;padding:4px 10px;
+  display:inline-block;
+}
+
+/* ── STEP-CALC（計算手順） ── */
+.step-calc{
+  margin:14px 16px 0;
+  background:#fffbeb;border:1.5px solid #fcd34d;
+  border-radius:10px;overflow:hidden;
+}
+.sc-title{
+  background:#fef3c7;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#92400e;
+  border-bottom:1px solid #fde68a;
+}
+.sc-body{padding:12px 14px;}
+.sc-step{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px dashed #fde68a;
+  font-size:.9em;line-height:1.7;
+}
+.sc-step:last-child{border-bottom:none;}
+.sc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--warn);color:#fff;
+  font-size:.8em;font-weight:700;flex-shrink:0;margin-top:3px;
+}
+.sc-eq{
+  display:block;font-weight:700;color:var(--primary-dark);
+  font-size:.96em;margin:4px 0;
+  background:#fff;border-radius:6px;
+  padding:5px 12px;border:1px solid #fde68a;
+  text-align:center;
+}
+.sc-ans{color:var(--accent);font-weight:700;}
+
+/* ── EXCEPTION BOX ── */
+.exc-box{
+  margin:14px 16px 0;
+  background:var(--accent-light);border:2px solid #fca5a5;
+  border-radius:10px;overflow:hidden;
+}
+.exc-title{
+  background:#fca5a5;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7f1d1d;
+  display:flex;align-items:center;gap:6px;
+}
+.exc-body{padding:14px;font-size:.9em;line-height:1.8;}
+.exc-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;border-bottom:1px dashed #fca5a5;
+}
+.exc-row:last-child{border-bottom:none;}
+.exc-formula{font-weight:700;min-width:80px;color:var(--accent);}
+.exc-val{
+  background:#fff;border-radius:6px;padding:3px 10px;
+  font-weight:700;font-size:.9em;border:1px solid #fca5a5;
+}
+.exc-reason{font-size:.84em;color:#7f1d1d;margin-left:4px;}
+
+/* ── POINT BOX ── */
+.point-box{
+  margin:14px 16px 14px;
+  background:var(--success-light);border:2px solid #86efac;
+  border-radius:10px;padding:12px 14px;
+}
+.point-box .label{
+  display:inline-block;background:var(--success);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:8px;
+}
+.point-box ul{margin:0 0 0 18px;font-size:.9em;line-height:1.9;}
+.point-box li{margin-bottom:3px;}
+
+/* ── WARN BOX ── */
+.warn-box{
+  margin:10px 16px;
+  background:var(--warn-light);border:2px solid #fde68a;
+  border-radius:10px;padding:12px 14px;
+  font-size:.88em;line-height:1.8;color:#78350f;
+}
+.warn-box .label{
+  display:inline-block;background:var(--warn);color:#fff;
+  font-size:.78em;font-weight:700;
+  padding:2px 10px;border-radius:20px;margin-bottom:6px;
+}
+
+/* ── MISTAKE BOX（よくある間違い） ── */
+.mistake-box{
+  margin:14px 16px 0;
+  border:2px solid #fb923c;border-radius:10px;overflow:hidden;
+}
+.mb-title{
+  background:#fed7aa;padding:9px 14px;
+  font-weight:700;font-size:.88em;color:#7c2d12;
+  display:flex;align-items:center;gap:6px;
+}
+.mb-body{padding:14px;background:#fff7ed;}
+.mb-row{
+  background:#fff;border-radius:8px;
+  border:1px solid #fed7aa;padding:10px 14px;
+  margin-bottom:8px;font-size:.88em;line-height:1.75;
+}
+.mb-row:last-child{margin-bottom:0;}
+.mb-wrong{color:var(--accent);font-weight:700;}
+.mb-right{color:var(--success);font-weight:700;}
+
+/* ── MINITEST ── */
+.minitest-wrap{
+  padding:14px 16px;
+  border-top:1.5px solid var(--border);
+  background:#fafafa;
+}
+.mt-title{
+  font-weight:700;font-size:.9em;color:var(--primary-dark);
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.q4{margin-bottom:18px;}
+.q4:last-of-type{margin-bottom:0;}
+.q4-stem{
+  font-size:.92em;font-weight:600;
+  margin-bottom:9px;line-height:1.65;
+}
+.q4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--primary);color:#fff;
+  font-size:.74em;padding:2px 8px;
+  border-radius:5px;margin-right:6px;font-weight:700;
+}
+.q4-choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:6px;
+}
+.q4-c{
+  font-family:inherit;padding:10px 12px;
+  border-radius:8px;border:2px solid #cbd5e1;
+  background:#fff;font-size:.85em;font-weight:600;
+  cursor:pointer;text-align:left;
+  transition:border-color .12s,background .12s;
+  line-height:1.4;-webkit-tap-highlight-color:transparent;
+}
+.q4-c:hover{border-color:var(--primary);background:var(--primary-light);}
+.q4-c.correct{background:var(--success);border-color:var(--success);color:#fff;}
+.q4-c.wrong  {background:var(--accent);border-color:var(--accent);color:#fff;}
+.q4-c.disabled{cursor:default;}
+.q4-exp{
+  display:none;font-size:.84em;
+  background:#f0fdf4;border-left:4px solid var(--success);
+  padding:10px 14px;border-radius:0 8px 8px 0;
+  line-height:1.75;margin-top:5px;
+}
+.q4-exp.show{display:block;}
+.mt-result{
+  font-weight:700;text-align:center;
+  margin:12px 0 6px;font-size:.95em;color:var(--primary);
+}
+.mt-reset{
+  display:block;margin:0 auto;
+  font-family:inherit;background:var(--primary-light);
+  color:var(--primary-dark);border:1.5px solid var(--border);
+  padding:8px 22px;border-radius:50px;cursor:pointer;
+  font-size:.82em;font-weight:700;transition:.2s;
+}
+.mt-reset:hover{background:var(--border);}
+
+/* ── NEXT ACTIONS ── */
+.next-actions{
+  background:linear-gradient(135deg,#eff6ff,#f0fdf4);
+  border:2px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin:24px 0 0;text-align:center;
+}
+.next-actions h3{color:var(--primary-dark);margin-bottom:8px;font-size:1.1em;}
+.next-actions p{font-size:.87em;color:var(--text-sub);margin-bottom:14px;}
+.next-actions .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.next-actions a{
+  text-decoration:none;padding:11px 20px;
+  border-radius:8px;font-size:.88em;font-weight:700;
+  background:var(--primary);color:#fff;transition:.15s;
+}
+.next-actions a:hover{background:var(--primary-dark);}
+.next-actions a.sub{
+  background:#fff;color:var(--primary);
+  border:1.5px solid var(--border);
+}
+
+/* ── 花吹雪 ── */
+@keyframes confettiFall{
+  0%  {transform:translateY(0) rotate(0deg);opacity:1;}
+  80% {opacity:1;}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:520px){
+  .q4-choices{grid-template-columns:1fr;}
+  .ind-row{flex-direction:column;gap:6px;}
+}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* ── 中和の章で足したもの ── */
+.katex{font-size:1.05em;}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.4em 0;}
+.sc-eq .katex-display{margin:0;}
+.tatoe{margin:14px 16px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#701a75;}
+.tatoe .label,.mega .label,.betsu .label{display:inline-block;color:#fff;font-size:.78em;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:6px;}
+.tatoe .label{background:#c026d3;}
+.mega{margin:14px 16px 0;background:#ecfeff;border:2px solid #67e8f9;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#164e63;}
+.mega .label{background:#0891b2;}
+.betsu{margin:10px 16px 0;background:#f0fdf4;border:2px dashed #4ade80;border-radius:10px;padding:12px 14px;font-size:.9em;line-height:1.85;color:#14532d;}
+.betsu .label{background:#16a34a;}
+.pat-table,.t-table{width:calc(100% - 32px);margin:14px 16px 0;border-collapse:collapse;font-size:.86em;line-height:1.6;background:#fff;}
+.pat-table th,.t-table th{background:#1e40af;color:#fff;padding:7px 8px;font-weight:700;}
+.pat-table td,.t-table td{border:1px solid #bfdbfe;padding:7px 8px;vertical-align:top;}
+.t-table td{text-align:center;vertical-align:middle;}
+.pat-table tr:nth-child(even) td,.t-table tr:nth-child(even) td{background:#f0f7ff;}
+.pat-table td:first-child{font-weight:800;color:#1e40af;white-space:nowrap;}
+.tbl-wrap{overflow-x:auto;}
+.fig{margin:14px 16px 0;text-align:center;}
+.fig svg{width:100%;max-width:520px;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig.small svg{max-width:330px;}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0;}
+.fig-row .fig{margin:0;}
+.fig figcaption,.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.ex-box{margin:14px 16px 0;border:2px solid #93c5fd;border-radius:10px;overflow:hidden;}
+.ex-title{background:#dbeafe;padding:9px 14px;font-weight:700;font-size:.9em;color:#1e3a8a;}
+.ex-q{padding:12px 14px 4px;font-size:.92em;line-height:1.8;}
+.ex-ans{padding:0 14px 12px;font-size:.9em;line-height:1.8;}
+.ex-ans .ans{color:var(--accent);font-weight:800;}
+.red{color:var(--accent);font-weight:700;}
+.blue{color:var(--primary-dark);font-weight:700;}
+@media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
+</style>
+<style>
+.fig{margin:14px 16px 0;text-align:center;}
+.fig img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;}
+.fig .cap{font-size:.8em;color:#64748b;margin-top:4px;}
+.rule-box[data-juyo] .rule-box-title::after{content:"";}
+.ex-toggle{display:block;margin:6px 14px 12px;font-family:inherit;font-size:.85em;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #93c5fd;background:#eff6ff;color:#1e40af;cursor:pointer;}
+.ex-box.hide-ans .ex-ans{display:none;}
+.ex-box.hide-ans .ex-toggle{display:block;}
+.ex-box:not(.hide-ans) .ex-toggle{display:none;}
+.sub-s{font-size:.85em;color:#64748b;}
+.big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
+.t-table.left td{text-align:left;}
+</style>
+</head>
+<body>
+<nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="chem_atom_practice.html">🎯 練習問題へ</a></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎 / 原子の構造 / 1</div>
+  <h1>原子の構造と電子配置</h1>
+  <p class="sub">原子の中には何が入っているのか、そして電子がどのように並んでいるのかを学びます。ここは化学のすべての土台です。あせらず1つずつ進みましょう。</p>
+  <span class="level-badge">🔰 初学者向け　丁寧解説</span>
+</header>
+<main>
+<div class="unit" id="u1">
+<div class="unit-title"><span class="num">1</span>原子と元素</div>
+<div class="read-box"><p>身のまわりのすべての物質は、とても小さな粒が集まってできています。この粒を<strong>原子</strong>といいます。</p><p>そして、原子の<strong>種類</strong>のことを<strong>元素</strong>といいます。「水素」「酸素」「炭素」などは元素の名前です。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子と元素</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>原子</strong>＝物質をつくっている基本的な<strong>粒</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>元素</strong>＝物質をつくっている基本的な<strong>成分</strong>（原子の<strong>種類</strong>）</div></div></div></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>教室に生徒が30人いても、「男子」「女子」のように<strong>種類</strong>で分けることができますね。<br>1人1人が「原子」、「男子・女子」のような分け方が「元素」です。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>原子の<strong>種類</strong>を表すことばはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：原子</button>
+<button class="q4-c" data-v="b">イ：元素</button>
+<button class="q4-c" data-v="c">ウ：分子</button>
+<button class="q4-c" data-v="d">エ：電子</button>
+</div><div class="q4-exp">正解は<strong>イ：元素</strong>。<br>原子の種類のことを<strong>元素</strong>といいます。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>物質をつくっている基本的な<strong>粒</strong>はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：元素</button>
+<button class="q4-c" data-v="b">イ：単体</button>
+<button class="q4-c" data-v="c">ウ：原子</button>
+<button class="q4-c" data-v="d">エ：化合物</button>
+</div><div class="q4-exp">正解は<strong>ウ：原子</strong>。<br>物質をつくる基本の粒は<strong>原子</strong>です。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u2">
+<div class="unit-title"><span class="num">2</span>原子の中身（原子核・陽子・中性子・電子）</div>
+<div class="read-box"><p>原子の大きさは直径約<strong>10⁻¹⁰m</strong>（1億分の1cm）です。原子の中心には、さらに小さな<strong>原子核</strong>があり、そのまわりを<strong>電子</strong>が動いています。</p><p>原子核は、＋の電気をもつ<strong>陽子</strong>と、電気をもたない<strong>中性子</strong>からできています。電子は－の電気をもっています。</p></div>
+<div class="fig"><svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="520" height="300" fill="#f8fafc"/>
+<circle cx="200" cy="150" r="120" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="6 4"/>
+<circle cx="200" cy="150" r="80" fill="none" stroke="#94a3b8"/>
+<circle cx="120" cy="150" r="9" fill="#2563eb"/><text x="120" y="154" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">－</text>
+<circle cx="280" cy="150" r="9" fill="#2563eb"/><text x="280" y="154" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">－</text>
+<circle cx="192" cy="142" r="10" fill="#ef4444"/><text x="192" y="146" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">＋</text>
+<circle cx="208" cy="158" r="10" fill="#ef4444"/><text x="208" y="162" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">＋</text>
+<circle cx="208" cy="142" r="10" fill="#a3a3a3"/><circle cx="192" cy="158" r="10" fill="#a3a3a3"/>
+<line x1="215" y1="135" x2="350" y2="70" stroke="#475569"/><text x="355" y="62" font-size="14" font-weight="700" fill="#1e293b">原子核</text><text x="355" y="80" font-size="12" fill="#475569">陽子2個＋中性子2個</text>
+<circle cx="360" cy="110" r="8" fill="#ef4444"/><text x="374" y="115" font-size="13" fill="#1e293b">陽子（＋の電気）</text>
+<circle cx="360" cy="140" r="8" fill="#a3a3a3"/><text x="374" y="145" font-size="13" fill="#1e293b">中性子（電気なし）</text>
+<circle cx="360" cy="170" r="7" fill="#2563eb"/><text x="374" y="175" font-size="13" fill="#1e293b">電子（－の電気）</text>
+<text x="360" y="215" font-size="12" fill="#475569">原子の直径：約10⁻¹⁰m</text>
+<text x="360" y="235" font-size="12" fill="#475569">原子核の直径：約10⁻¹⁵～10⁻¹⁴m</text>
+<text x="360" y="258" font-size="12" fill="#475569">（すき間は何もない空間）</text>
+<text x="200" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">ヘリウム原子 ⁴₂He のモデル</text>
+</svg></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子のつくり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">原子 ＝ <strong>原子核</strong>（＋）＋ <strong>電子</strong>（－）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">原子核 ＝ <strong>陽子</strong>（＋の電気）＋ <strong>中性子</strong>（電気をもたない）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">原子の中では <strong>陽子の数 ＝ 電子の数</strong>。だから原子全体は電気的に<strong>中性</strong>になる。</div></div></div></div>
+<div class="read-box"><p>電子1個がもつ電気の量は 1.602×10⁻¹⁹C（クーロン）で、これより小さい電気の量はありません。これを<strong>電気素量</strong>といいます。</p><p>電子の質量は陽子の約<strong>1840分の1</strong>ととても小さいので、原子の質量はほとんど原子核（陽子と中性子）で決まります。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>原子を東京ドームの大きさにすると、原子核はグラウンドの真ん中に置いた<strong>1円玉</strong>くらい。原子のほとんどは何もない空間なのです。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>電気をもたない粒子はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：陽子</button>
+<button class="q4-c" data-v="b">イ：電子</button>
+<button class="q4-c" data-v="c">ウ：原子核</button>
+<button class="q4-c" data-v="d">エ：中性子</button>
+</div><div class="q4-exp">正解は<strong>エ：中性子</strong>。<br>中性子は電気をもちません。陽子は＋、電子は－です。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>原子が電気的に中性なのはなぜか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：陽子の数と電子の数が等しいから</button>
+<button class="q4-c" data-v="b">イ：陽子の数と中性子の数が等しいから</button>
+<button class="q4-c" data-v="c">ウ：中性子が電気を打ち消すから</button>
+<button class="q4-c" data-v="d">エ：電子が電気をもたないから</button>
+</div><div class="q4-exp">正解は<strong>ア：陽子の数と電子の数が等しいから</strong>。<br>陽子（＋）と電子（－）の数が同じなので、全体で電気が0になります。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u3">
+<div class="unit-title"><span class="num">3</span>原子番号と質量数</div>
+<div class="read-box"><p>原子の種類（元素）は、<strong>陽子の数</strong>で決まります。陽子の数を<strong>原子番号</strong>といいます。</p><p>陽子と中性子は質量がほぼ同じなので、<strong>陽子の数＋中性子の数</strong>で原子の重さの目安を表します。これを<strong>質量数</strong>といいます。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子番号と質量数</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>原子番号 ＝ 陽子の数 ＝ 電子の数</strong>（原子のとき）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>質量数 ＝ 陽子の数 ＋ 中性子の数</strong></div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>中性子の数 ＝ 質量数 － 原子番号</strong></div></div><div class="rule-item"><span class="rule-num">4</span><div class="rule-body">書き方：元素記号の<strong>左上に質量数</strong>、<strong>左下に原子番号</strong>（例：¹²₆C）</div></div></div></div>
+<div class="ex-box hide-ans"><div class="ex-title">【例題1】カリウム ³⁹₁₉K の (1)陽子 (2)電子 (3)中性子 の数を求めよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>(1) 陽子の数＝原子番号＝<strong>19</strong></div><div>(2) 原子では電子の数＝陽子の数＝<strong>19</strong></div><div>(3) 中性子の数＝質量数－原子番号＝39－19＝<strong>20</strong></div><div>答え　<span class="ans">(1)19個　(2)19個　(3)20個</span></div></div></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>原子</th><th>原子番号</th><th>質量数</th><th>陽子</th><th>電子</th><th>中性子</th></tr><tr><td>¹²₆C</td><td>6</td><td>12</td><td>6</td><td>6</td><td>6</td></tr><tr><td>¹⁶₈O</td><td>8</td><td>16</td><td>8</td><td>8</td><td>8</td></tr><tr><td>²³₁₁Na</td><td>11</td><td>23</td><td>11</td><td>11</td><td>12</td></tr><tr><td>¹₁H</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+<div class="warn-box"><span class="label">⚠ ふつうの水素には中性子がない</span><br>¹H（ふつうの水素）は、陽子1個と電子1個だけでできています。中性子は<strong>0個</strong>です。</div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>²³₁₁Na の中性子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：11</button>
+<button class="q4-c" data-v="b">イ：12</button>
+<button class="q4-c" data-v="c">ウ：23</button>
+<button class="q4-c" data-v="d">エ：34</button>
+</div><div class="q4-exp">正解は<strong>イ：12</strong>。<br>中性子の数＝質量数－原子番号＝23－11＝<strong>12</strong></div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>原子番号が表しているのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：中性子の数</button>
+<button class="q4-c" data-v="b">イ：陽子と中性子の数の和</button>
+<button class="q4-c" data-v="c">ウ：陽子の数</button>
+<button class="q4-c" data-v="d">エ：電子と中性子の数の和</button>
+</div><div class="q4-exp">正解は<strong>ウ：陽子の数</strong>。<br>原子番号＝<strong>陽子の数</strong>です。和は質量数。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u4">
+<div class="unit-title"><span class="num">4</span>同位体と放射性同位体</div>
+<div class="read-box"><p>水素には、¹H（ふつうの水素）、²H（重水素）、³H（三重水素）の3種類があります。どれも陽子は1個ですが、中性子の数が0個・1個・2個とちがいます。</p><p>このように、<strong>原子番号が同じで、質量数（中性子の数）がちがう原子</strong>どうしを<strong>同位体</strong>（アイソトープ）といいます。同位体どうしの化学的な性質はほぼ同じです。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】同位体</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">原子番号（陽子の数）が<strong>同じ</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">質量数（中性子の数）が<strong>ちがう</strong></div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">例：¹H・²H・³H、¹²C・¹³C・¹⁴C、¹⁶O・¹⁷O・¹⁸O</div></div></div></div>
+<div class="read-box"><p>同位体の中には、原子核が不安定で、自然にこわれて放射線を出すものがあります。これを<strong>放射性同位体</strong>（ラジオアイソトープ）といいます。例：³H、¹⁴C、Ra（ラジウム）。¹⁴C は半分に減るまでに約5730年かかる（<strong>半減期</strong>）ので、遺跡の年代を調べるのに使われます。</p></div>
+<div class="tbl-wrap"><table class="t-table left"><tr><th>こわれ方</th><th>出すもの</th><th>原子番号</th><th>質量数</th></tr><tr><td>α壊変</td><td>α線（<strong>ヘリウム</strong>の原子核＝陽子2個＋中性子2個）を出す</td><td>2 減る</td><td>4 減る</td></tr><tr><td>β壊変</td><td>β線（<strong>電子</strong>）を出す。中性子が<strong>陽子</strong>に変わる</td><td>1 増える</td><td>変わらない</td></tr><tr><td>γ壊変</td><td>γ線（波長の短い電磁波）を出す</td><td>変わらない</td><td>変わらない</td></tr></table></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ ダイヤモンドと黒鉛は「同位体」</span><br><span class="mb-right">○ ダイヤモンドと黒鉛は同じ元素の単体で性質がちがう「<strong>同素体</strong>」。同位体は「原子」どうしの話</span></div><div class="mb-row"><span class="mb-wrong">✕ 同位体は化学的な性質もまったくちがう</span><br><span class="mb-right">○ 同位体は電子の数が同じなので、化学的な性質は<strong>ほぼ同じ</strong></span></div></div></div>
+<div class="point-box"><span class="label">★ 同素体（SCOP）もいっしょに覚えよう</span><ul><li>S：斜方硫黄・単斜硫黄・ゴム状硫黄</li><li>C：ダイヤモンド・黒鉛・フラーレン</li><li>O：酸素 O₂・オゾン O₃</li><li>P：黄リン・赤リン</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>同位体の説明として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：同じ元素の単体で、性質がちがうものどうし</button>
+<button class="q4-c" data-v="b">イ：質量数が同じで、原子番号がちがう原子どうし</button>
+<button class="q4-c" data-v="c">ウ：電子の数だけがちがう原子どうし</button>
+<button class="q4-c" data-v="d">エ：原子番号が同じで、質量数がちがう原子どうし</button>
+</div><div class="q4-exp">正解は<strong>エ：原子番号が同じで、質量数がちがう原子どうし</strong>。<br>同位体は<strong>陽子の数が同じで中性子の数がちがう</strong>原子です。</div></div>
+<div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>β壊変が1回起こると、原子番号はどうなるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1増える</button>
+<button class="q4-c" data-v="b">イ：1減る</button>
+<button class="q4-c" data-v="c">ウ：2減る</button>
+<button class="q4-c" data-v="d">エ：変わらない</button>
+</div><div class="q4-exp">正解は<strong>ア：1増える</strong>。<br>中性子が陽子に変わって電子を出すので、原子番号が<strong>1増えます</strong>。質量数は変わりません。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+<div class="unit" id="u5">
+<div class="unit-title"><span class="num">5</span>電子殻と電子配置</div>
+<div class="read-box"><p>電子は原子核のまわりを、いくつかの層に分かれて動いています。この層を<strong>電子殻</strong>といい、内側から<strong>K殻・L殻・M殻・N殻</strong>…と名前がついています。</p><p>電子は、エネルギーの低い<strong>内側の殻から順に</strong>入っていきます。n番目の殻に入れる電子の数は最大<strong>2n²</strong>個です。</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>電子殻</th><th>n</th><th>最大の数（2n²）</th></tr><tr><td>K殻</td><td>1</td><td>2個</td></tr><tr><td>L殻</td><td>2</td><td>8個</td></tr><tr><td>M殻</td><td>3</td><td>18個</td></tr><tr><td>N殻</td><td>4</td><td>32個</td></tr></table></div>
+<div class="fig"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="41.5" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="33.5" r="4" fill="#2563eb"/><circle cx="75.0" cy="116.5" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="142.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="142.0" r="4" fill="#2563eb"/><circle cx="8.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">6+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">₆C　K(2) L(4)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">11+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">₁₁Na　K(2) L(8) M(1)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="127.4" cy="33.2" r="4" fill="#2563eb"/><circle cx="140.3" cy="89.9" r="4" fill="#2563eb"/><circle cx="104.1" cy="135.4" r="4" fill="#2563eb"/><circle cx="45.9" cy="135.4" r="4" fill="#2563eb"/><circle cx="9.7" cy="89.9" r="4" fill="#2563eb"/><circle cx="22.6" cy="33.2" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">17+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">₁₇Cl　K(2) L(8) M(7)</text></svg><svg viewBox="0 0 150 172" width="150" xmlns="http://www.w3.org/2000/svg" style="max-width:150px;border:none"><circle cx="75.0" cy="75.0" r="33.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="42.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="108.0" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="50.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="25.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="39.6" r="4" fill="#2563eb"/><circle cx="125.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="110.4" cy="110.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="125.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="110.4" r="4" fill="#2563eb"/><circle cx="25.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="39.6" cy="39.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="67.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="75.0" cy="8.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="27.6" r="4" fill="#2563eb"/><circle cx="142.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="122.4" cy="122.4" r="4" fill="#2563eb"/><circle cx="75.0" cy="142.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="122.4" r="4" fill="#2563eb"/><circle cx="8.0" cy="75.0" r="4" fill="#2563eb"/><circle cx="27.6" cy="27.6" r="4" fill="#2563eb"/><circle cx="75.0" cy="75.0" r="16" fill="#fca5a5" stroke="#dc2626"/><text x="75.0" y="79.0" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">18+</text><text x="75.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">₁₈Ar　K(2) L(8) M(8)</text></svg></div><div class="cap">電子配置の例（赤い円が原子核、青い点が電子）</div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】電子配置</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">電子は順に K殻に<strong>2</strong>個、L殻に<strong>8</strong>個、M殻に<strong>8</strong>個入る（原子番号20まで）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>₁₉K と ₂₀Ca に注意</strong>：M殻に8個入ったあと、<strong>N殻</strong>に1個・2個入る。K：K(2)L(8)M(8)N(1)、Ca：K(2)L(8)M(8)N(2)</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">いちばん外側の殻の電子（<strong>最外殻電子</strong>）が、化学反応にかかわる<strong>価電子</strong>。価電子の数が同じ元素は性質が似ている。</div></div></div></div>
+<div class="read-box"><p>ヘリウム He、ネオン Ne、アルゴン Ar などの<strong>貴ガス</strong>（希ガス）は、電子配置がとても安定していて、ほかの原子とほとんど結びつきません。このような安定した電子配置を<strong>閉殻</strong>といい、貴ガスの<strong>価電子の数は0</strong>とします。（最外殻電子の数は He が2個、ほかは8個）</p></div>
+<div class="tbl-wrap"><table class="t-table"><tr><th>貴ガス</th><th>電子配置</th></tr><tr><td>₂He</td><td>K(2)</td></tr><tr><td>₁₀Ne</td><td>K(2)L(8)</td></tr><tr><td>₁₈Ar</td><td>K(2)L(8)M(8)</td></tr><tr><td>₃₆Kr</td><td>K(2)L(8)M(18)N(8)</td></tr></table></div>
+<div class="point-box"><span class="label">★ 原子番号1～20の覚え方</span><ul><li><strong>水兵リーベぼくの船</strong>：H He Li Be B C N O F Ne</li><li><strong>七曲がりシップスクラークか</strong>：Na Mg Al Si P S Cl Ar K Ca</li></ul></div>
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>₁₇Cl の電子配置として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：K(2)L(7)M(8)</button>
+<button class="q4-c" data-v="b">イ：K(2)L(8)M(7)</button>
+<button class="q4-c" data-v="c">ウ：K(2)L(8)M(8)</button>
+<button class="q4-c" data-v="d">エ：K(8)L(8)M(1)</button>
+</div><div class="q4-exp">正解は<strong>イ：K(2)L(8)M(7)</strong>。<br>内側から 2→8→残り7。<strong>K(2)L(8)M(7)</strong>です。</div></div>
+<div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>₂₀Ca の電子配置として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：K(2)L(8)M(10)</button>
+<button class="q4-c" data-v="b">イ：K(2)L(8)M(9)N(1)</button>
+<button class="q4-c" data-v="c">ウ：K(2)L(8)M(8)N(2)</button>
+<button class="q4-c" data-v="d">エ：K(2)L(18)</button>
+</div><div class="q4-exp">正解は<strong>ウ：K(2)L(8)M(8)N(2)</strong>。<br>Ca は M殻に8個入ったあと N殻に2個。<strong>K(2)L(8)M(8)N(2)</strong>。</div></div>
+<div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>ネオン Ne の価電子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2</button>
+<button class="q4-c" data-v="b">イ：8</button>
+<button class="q4-c" data-v="c">ウ：10</button>
+<button class="q4-c" data-v="d">エ：0</button>
+</div><div class="q4-exp">正解は<strong>エ：0</strong>。<br>貴ガスは安定で結びつかないので、価電子は<strong>0</strong>とします。</div></div>
+<div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
+</div>
+
+<div class="next-actions">
+  <h3>🎉 レッスンお疲れさまでした</h3>
+  <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
+  <div class="links"><a href="chem_atom_practice.html">🎯 練習問題（16問）へ</a><a href="chem_ion.html" class="sub">➡ 次の単元：周期表とイオン</a><a href="index.html" class="sub">📊 単元表へ</a></div>
+</div>
+</main>
+</div>
+<script>
+/* ── 花吹雪 ── */
+function launchConfetti(){
+  const C=['#f472b6','#facc15','#34d399','#60a5fa','#f87171','#a78bfa','#fb923c','#2dd4bf'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6,left=Math.random()*100;
+    const delay=Math.random()*.6,dur=Math.random()*1.2+1.2;
+    const color=C[Math.floor(Math.random()*C.length)];
+    const shape=Math.random()>.5?'50%':'2px';
+    el.style.cssText=`position:fixed;top:-20px;left:${left}vw;width:${size}px;height:${size}px;background:${color};border-radius:${shape};opacity:1;pointer-events:none;z-index:9999;animation:confettiFall ${dur}s ${delay}s ease-in forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(dur+delay)*1000+200);
+  }
+}
+
+/* ── 問題ロジック ── */
+document.addEventListener('DOMContentLoaded',()=>{
+
+  document.querySelectorAll('.q4').forEach(q=>{
+    const correct=q.dataset.correct;
+    const exp=q.querySelector('.q4-exp');
+    q.querySelectorAll('.q4-c').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.classList.contains('disabled')) return;
+        q.querySelectorAll('.q4-c').forEach(b=>b.classList.add('disabled'));
+        if(btn.dataset.v===correct){
+          btn.classList.add('correct');
+          launchConfetti();
+        } else {
+          btn.classList.add('wrong');
+          q.querySelectorAll('.q4-c').forEach(b=>{
+            if(b.dataset.v===correct) b.classList.add('correct');
+          });
+        }
+        exp.classList.add('show');
+        updateResult(q.closest('.minitest-wrap'));
+      });
+    });
+  });
+
+  function updateResult(wrap){
+    if(!wrap) return;
+    const qs=[...wrap.querySelectorAll('.q4')];
+    if(qs.some(q=>!q.querySelector('.q4-c.correct,.q4-c.wrong'))) return;
+    const ok=qs.filter(q=>!q.querySelector('.q4-c.wrong')).length;
+    const res=wrap.querySelector('.mt-result');
+    if(res) res.textContent=`結果：${ok} / ${qs.length} 正解`;
+  }
+
+  /* リセット */
+  document.querySelectorAll('.mt-reset').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const wrap=btn.closest('.minitest-wrap');
+      wrap.querySelectorAll('.q4-c').forEach(b=>
+        b.classList.remove('correct','wrong','disabled'));
+      wrap.querySelectorAll('.q4-exp').forEach(e=>
+        e.classList.remove('show'));
+      const res=wrap.querySelector('.mt-result');
+      if(res) res.textContent='';
+    });
+  });
+});
+
+/* リセットボタン用（onclick 属性から呼ぶ） */
+function resetBlock(btn){
+  const wrap=btn.closest('.minitest-wrap');
+  wrap.querySelectorAll('.q4-c').forEach(b=>
+    b.classList.remove('correct','wrong','disabled'));
+  wrap.querySelectorAll('.q4-exp').forEach(e=>
+    e.classList.remove('show'));
+  const res=wrap.querySelector('.mt-result');
+  if(res) res.textContent='';
+}
+
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
+  }
+});
+</script>
+
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+</body>
+</html>
