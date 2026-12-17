@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab7_nidan_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,14 +430,20 @@ main{padding:20px 14px 0;}
   <p class="sub">炭酸ナトリウム Na₂CO₃ を塩酸で滴定すると、中和点が <strong>2回</strong> あらわれます。「1回目まで」「2回目まで」の体積を図で整理すれば、NaOH との混合物の問題もパターンで解けます。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>潮解と風解</div>
 <div class="tbl-wrap"><table class="t-table"><tr><th></th><th>潮解（ちょうかい）</th><th>風解（ふうかい）</th></tr>
-<tr><td>どうなる？</td><td>結晶が空気中の<strong>水分を吸って溶ける</strong>（ベトベト）</td><td>水和物の結晶が<strong>水和水を失って</strong>くずれる（カラカラ）</td></tr>
+<tr><td>どうなる？</td><td>結晶が空気中の<strong class="rs">水分を吸って溶ける</strong>（ベトベト）</td><td>水和物の結晶が<strong class="rs">水和水を失って</strong>くずれる（カラカラ）</td></tr>
 <tr><td>例</td><td>NaOH、KOH、MgCl₂、P₄O₁₀</td><td>Na₂CO₃・10H₂O → Na₂CO₃・H₂O</td></tr>
 </table></div>
-<div class="read-box"><p>固体の NaOH は空気中の水分を吸収するので、質量を正確にはかるのはむずかしいです。さらに放置すると、空気中の CO₂ も吸収して、表面が<strong>炭酸ナトリウム Na₂CO₃</strong> に変わります。</p><p>\[\mathrm{2NaOH + CO_2 \longrightarrow Na_2CO_3 + H_2O}\]</p><p>だから「空気中に放置した NaOH」は、NaOH と Na₂CO₃ の<strong>混合物</strong>になっています。これを調べるのが二段滴定です。</p></div>
+<div class="read-box"><p>固体の NaOH は空気中の水分を吸収するので、質量を正確にはかるのはむずかしいです。さらに放置すると、空気中の CO₂ も吸収して、表面が<strong>炭酸ナトリウム Na₂CO₃</strong> に変わります。</p><p>\[\mathrm{2NaOH + CO_2 \longrightarrow Na_2CO_3 + H_2O}\]</p><p>だから「空気中に放置した NaOH」は、NaOH と Na₂CO₃ の<strong class="rs">混合物</strong>になっています。これを調べるのが二段滴定です。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>潮解は「<strong>潮（しお）＝水で、ぬれて溶ける</strong>」、風解は「<strong>風にふかれて、かわいてくずれる</strong>」とイメージしましょう。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>潮解する物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaCl</button>
@@ -425,11 +460,11 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>炭酸ナトリウムの二段階中和</div>
 <div class="rule-box"><div class="rule-box-title">【重要】Na₂CO₃ を塩酸で中和すると2段階で進む</div><div class="rule-box-body">
-<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>第一段階　Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong><br>終わり（第一中和点）は弱い塩基性 → <strong>フェノールフタレイン</strong>（赤 → 無色）</div></div>
-<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>第二段階　NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong><br>終わり（第二中和点）は弱い酸性（CO₂ が溶けている）→ <strong>メチルオレンジ</strong>（黄 → 赤）</div></div>
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>第一段階　Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong><br>終わり（第一中和点）は弱い塩基性 → <strong class="rs">フェノールフタレイン</strong>（赤 → 無色）</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>第二段階　NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong><br>終わり（第二中和点）は弱い酸性（CO₂ が溶けている）→ <strong class="rs">メチルオレンジ</strong>（黄 → 赤）</div></div>
 </div></div>
-<div class="read-box"><p>第一段階と第二段階は<strong>同時には起こりません</strong>。CO₃²⁻ のほうが HCO₃⁻ より H⁺ を受け取る力が強いので、CO₃²⁻ が残っている間は、HCl は CO₃²⁻ とだけ反応します。</p></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br><strong>2段の階段</strong>です。1段目（CO₃²⁻ → HCO₃⁻）をのぼりきるまで、2段目（HCO₃⁻ → CO₂）には進めません。<br>しかも Na₂CO₃ 1個から NaHCO₃ が1個できるので、<strong>1段目と2段目の高さ（HCl の体積）は同じ</strong>です。</div>
+<div class="read-box"><p>第一段階と第二段階は<strong class="rs">同時には起こりません</strong>。CO₃²⁻ のほうが HCO₃⁻ より H⁺ を受け取る力が強いので、CO₃²⁻ が残っている間は、HCl は CO₃²⁻ とだけ反応します。</p></div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br><strong class="rs">2段の階段</strong>です。1段目（CO₃²⁻ → HCO₃⁻）をのぼりきるまで、2段目（HCO₃⁻ → CO₂）には進めません。<br>しかも Na₂CO₃ 1個から NaHCO₃ が1個できるので、<strong>1段目と2段目の高さ（HCl の体積）は同じ</strong>です。</div>
 <figure class="fig"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="340" height="250" fill="#fff"/>
 <line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -474,7 +509,7 @@ main{padding:20px 14px 0;}
 <circle cx="270.4" cy="162.9" r="4" fill="#1d4ed8"/>
 <text x="275.4" y="155.9" font-size="10" fill="#1d4ed8" font-weight="700">第二中和点</text>
 </svg><figcaption>第一中和点までの体積 V₁ と、第一→第二中和点の体積 V₂ は等しい（V₁＝V₂＝10mL）</figcaption></figure>
-<div class="point-box"><span class="label">★ ポイント</span><ul><li>Na₂CO₃ だけのとき、<strong>V₁＝V₂</strong>（第一中和点までと、そこから第二中和点までの HCl の体積が同じ）。</li><li>Na₂CO₃ 1mol を全部中和するのに HCl は <strong>2mol</strong>（2価の塩基としてはたらく）。</li></ul></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>Na₂CO₃ だけのとき、<strong class="rs">V₁＝V₂</strong>（第一中和点までと、そこから第二中和点までの HCl の体積が同じ）。</li><li>Na₂CO₃ 1mol を全部中和するのに HCl は <strong class="rs">2mol</strong>（2価の塩基としてはたらく）。</li></ul></div>
 <div class="ex-box"><div class="ex-title">【例題1】0.20mol/L 炭酸ナトリウム水溶液 10.0mL に 0.10mol/L 塩酸を滴下すると、2つの中和点 A、B がみられた。(1) 中和点 A、B を確認する指示薬と色の変化は？　(2) A までに加えた塩酸は何 mL か。　(3) B までに加えた塩酸は何 mL か。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="340" height="250" fill="#fff"/>
 <line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -540,11 +575,11 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>二段滴定は3つのパターン</div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>第一中和点までの体積を <strong>a</strong>、第一中和点から第二中和点までに<strong>さらに</strong>加えた体積を <strong>b</strong> とします。<br><strong>b の部分は、いつも NaHCO₃ → CO₂ の反応だけ</strong>。だから a と b の大小で中身がわかります。<br>⚠ 問題文が「<strong>さらに</strong> ○mL」なのか「<strong>通算で（全体で）</strong> ○mL」なのかを必ず確認！ 通算なら b ＝ 通算 － a。</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>第一中和点までの体積を <strong class="rs">a</strong>、第一中和点から第二中和点までに<strong class="rs">さらに</strong>加えた体積を <strong class="rs">b</strong> とします。<br><strong>b の部分は、いつも NaHCO₃ → CO₂ の反応だけ</strong>。だから a と b の大小で中身がわかります。<br>⚠ 問題文が「<strong class="rs">さらに</strong> ○mL」なのか「<strong class="rs">通算で（全体で）</strong> ○mL」なのかを必ず確認！ 通算なら b ＝ 通算 － a。</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>a と b</th><th>第一中和点まで（a）</th><th>さらに（b）</th><th>求め方</th></tr>
 <tr><td>① Na₂CO₃ だけ</td><td>a ＝ b</td><td>Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ a（＝b）</td></tr>
-<tr><td>② NaOH ＋ Na₂CO₃</td><td>a ＞ b</td><td>NaOH の中和 ＋ Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ <strong>b</strong>、NaOH の分 ＝ <strong>a－b</strong></td></tr>
-<tr><td>③ Na₂CO₃ ＋ NaHCO₃</td><td>a ＜ b</td><td>Na₂CO₃ → NaHCO₃</td><td>（Na₂CO₃ からの NaHCO₃ ＋ もとの NaHCO₃）→ CO₂</td><td>Na₂CO₃ の分 ＝ <strong>a</strong>、NaHCO₃ の分 ＝ <strong>b－a</strong></td></tr>
+<tr><td>② NaOH ＋ Na₂CO₃</td><td>a ＞ b</td><td>NaOH の中和 ＋ Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ <strong class="rs">b</strong>、NaOH の分 ＝ <strong class="rs">a－b</strong></td></tr>
+<tr><td>③ Na₂CO₃ ＋ NaHCO₃</td><td>a ＜ b</td><td>Na₂CO₃ → NaHCO₃</td><td>（Na₂CO₃ からの NaHCO₃ ＋ もとの NaHCO₃）→ CO₂</td><td>Na₂CO₃ の分 ＝ <strong class="rs">a</strong>、NaHCO₃ の分 ＝ <strong class="rs">b－a</strong></td></tr>
 </table></div>
 <figure class="fig"><svg viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect width="520" height="132" fill="#fff"/>
@@ -568,7 +603,7 @@ main{padding:20px 14px 0;}
 <rect x="378.7" y="68" width="129.3" height="34" rx="5" fill="#ea580c" stroke="#fff" stroke-width="2"/>
 <text x="443.3" y="89" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">Na₂CO₃ から</text>
 </svg><figcaption>Na₂CO₃＋NaHCO₃ のとき：b のほうが長い → もとからあった NaHCO₃ の分＝b－a</figcaption></figure>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>Na₂CO₃ は「<strong>2回ノックされないとドアを開けない</strong>」お客さんです。1回目のノック（第一中和点まで）と2回目のノック（さらに b）で、<strong>同じ回数（体積）</strong>だけ HCl を使います。<br>NaOH は1回目で全部中和され、もとからの NaHCO₃ は2回目のほうにだけ顔を出します。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>Na₂CO₃ は「<strong>2回ノックされないとドアを開けない</strong>」お客さんです。1回目のノック（第一中和点まで）と2回目のノック（さらに b）で、<strong class="rs">同じ回数（体積）</strong>だけ HCl を使います。<br>NaOH は1回目で全部中和され、もとからの NaHCO₃ は2回目のほうにだけ顔を出します。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を二段滴定したら、a＝30mL、b＝10mL だった。NaOH の中和に使われた HCl は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
 <button class="q4-c" data-v="b">イ：20mL</button>
@@ -583,7 +618,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>パターン②：NaOH ＋ Na₂CO₃</div>
-<div class="ex-box"><div class="ex-title">【例題2】炭酸ナトリウムと水酸化ナトリウムの混合溶液 20mL にフェノールフタレインを加え、0.10mol/L の塩酸で滴定したところ、終点までに 30mL を要した。次にメチルオレンジを加えて滴定を続けたところ、<strong>さらに</strong> 10mL を要した。Na₂CO₃ と NaOH のモル濃度を求めよ。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
+<div class="ex-box"><div class="ex-title">【例題2】炭酸ナトリウムと水酸化ナトリウムの混合溶液 20mL にフェノールフタレインを加え、0.10mol/L の塩酸で滴定したところ、終点までに 30mL を要した。次にメチルオレンジを加えて滴定を続けたところ、<strong class="rs">さらに</strong> 10mL を要した。Na₂CO₃ と NaOH のモル濃度を求めよ。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="340" height="250" fill="#fff"/>
 <line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="34" y="220.0" font-size="11" text-anchor="end" fill="#475569">0</text>
@@ -630,11 +665,11 @@ main{padding:20px 14px 0;}
 <div class="ex-ans">答え　<span class="ans">Na₂CO₃ 0.050mol/L、NaOH 0.10mol/L</span></div>
 </div>
 
-<div class="ex-box"><div class="ex-title">【例題3】空気中に放置した NaOH 水溶液 20.0mL を、フェノールフタレインを加えて 0.10mol/L 塩酸で滴定すると 30.0mL を要した。さらにメチルオレンジを加えて続けると、<strong>全体で</strong> 40.0mL で終点になった。NaOH と Na₂CO₃ の物質量比は？</div><div class="ex-q"></div>
+<div class="ex-box"><div class="ex-title">【例題3】空気中に放置した NaOH 水溶液 20.0mL を、フェノールフタレインを加えて 0.10mol/L 塩酸で滴定すると 30.0mL を要した。さらにメチルオレンジを加えて続けると、<strong class="rs">全体で</strong> 40.0mL で終点になった。NaOH と Na₂CO₃ の物質量比は？</div><div class="ex-q"></div>
 <div class="ex-ans"><div>「全体で」40.0mL なので b＝40.0－30.0＝10.0mL → Na₂CO₃ の分は 10.0mL</div><div>NaOH の分は a－b＝30.0－10.0＝20.0mL</div>\[\mathrm{NaOH:Na_2CO_3}=0.10\times\frac{20.0}{1000}:0.10\times\frac{10.0}{1000}=2:1\]</div>
 <div class="ex-ans">答え　<span class="ans">2：1</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br>同じ濃度の塩酸を使っているので、物質量の比は <strong>HCl の体積の比</strong>と同じです。20.0：10.0＝2：1 と、計算せずに出せます。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>同じ濃度の塩酸を使っているので、物質量の比は <strong class="rs">HCl の体積の比</strong>と同じです。20.0：10.0＝2：1 と、計算せずに出せます。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を 0.10mol/L 塩酸で二段滴定すると、a＝20.0mL、さらに b＝5.0mL だった。Na₂CO₃ の物質量は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0×10⁻⁴ mol</button>
 <button class="q4-c" data-v="b">イ：1.5×10⁻³ mol</button>
@@ -657,6 +692,18 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：3.00×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>ア：6.00×10⁻⁴ mol</strong>。<br>NaHCO₃ の分＝b－a＝18.0－12.0＝6.0mL。\(0.100\times\dfrac{6.0}{1000}=\) <strong>6.00×10⁻⁴ mol</strong>。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li><span class="rs">潮解</span>：空気中の水分を吸って溶ける（NaOH）　／　<span class="rs">風解</span>：水和水を失って崩れる（Na₂CO₃・10H₂O）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>第一段階：Na₂CO₃ ＋ HCl → NaCl ＋ <span class="rs">NaHCO₃</span>（指示薬は<span class="rs">フェノールフタレイン</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>第二段階：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ <span class="rs">CO₂</span>（指示薬は<span class="rs">メチルオレンジ</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>第一中和点までの体積 a、そこからの体積 b。b はいつも <span class="rs">NaHCO₃</span> の反応だけ<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>Na₂CO₃ だけ → a <span class="rs">＝</span> b　／　NaOH ＋ Na₂CO₃ → a <span class="rs">＞</span> b　／　Na₂CO₃ ＋ NaHCO₃ → a <span class="rs">＜</span> b<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>「さらに ○mL」と「<span class="rs">通算</span>で ○mL」の読み違いに注意<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -745,6 +792,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

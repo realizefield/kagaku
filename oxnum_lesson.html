@@ -355,8 +355,37 @@ main{padding:20px 14px 0;}
 .frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
 .frac .fd{padding:0 3px;}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 
 <nav class="topnav">
   <span class="brand">⚗️ GAMBA 化学</span>
@@ -371,6 +400,12 @@ main{padding:20px 14px 0;}
   <p class="sub">「酸化数ってなんだろう？」というところから始めます。ルールを覚えるのではなく、まず<strong>具体例を見て感覚をつかむ</strong>ことが大切です。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 
 <main>
 
@@ -383,9 +418,9 @@ main{padding:20px 14px 0;}
   </div>
 
   <div class="read-box">
-    <p>化学の反応を学んでいると「<strong>酸化</strong>」「<strong>還元</strong>」という言葉が出てきます。<br>
-    「鉄が酸化された」「銅が還元された」—— でも、これを<strong>数値で正確に表す方法</strong>はないでしょうか？</p>
-    <p>そこで生まれたのが <strong>酸化数（さんかすう）</strong> というルールです。</p>
+    <p>化学の反応を学んでいると「<strong class="rs">酸化</strong>」「<strong class="rs">還元</strong>」という言葉が出てきます。<br>
+    「鉄が酸化された」「銅が還元された」—— でも、これを<strong class="rs">数値で正確に表す方法</strong>はないでしょうか？</p>
+    <p>そこで生まれたのが <strong class="rs">酸化数（さんかすう）</strong> というルールです。</p>
     <p>酸化数とは、<strong>「その原子がどれだけ電子を失っているか（または得ているか）を示す数」</strong>です。<br>
     電子を失うほど酸化数は大きく（プラスに）、電子を得るほど小さく（マイナスに）なります。</p>
   </div>
@@ -402,12 +437,12 @@ main{padding:20px 14px 0;}
       <div class="ind-row">
         <div>酸化鉄（Fe₂O₃）の中の Fe</div>
         <div class="ind-arrow">→</div>
-        <div>O に電子を 3個奪われた → 酸化数 <strong>+3</strong><span class="ind-label">酸化された</span></div>
+        <div>O に電子を 3個奪われた → 酸化数 <strong class="rs">+3</strong><span class="ind-label">酸化された</span></div>
       </div>
       <div class="ind-row">
         <div>塩化鉄（FeCl₂）の中の Fe</div>
         <div class="ind-arrow">→</div>
-        <div>Cl に電子を 2個奪われた → 酸化数 <strong>+2</strong><span class="ind-label">酸化された</span></div>
+        <div>Cl に電子を 2個奪われた → 酸化数 <strong class="rs">+2</strong><span class="ind-label">酸化された</span></div>
       </div>
       <div class="ind-notice">
         📌 酸化数が大きい（プラスが大きい）ほど、「より多く酸化されている」状態です。<br>
@@ -419,8 +454,8 @@ main{padding:20px 14px 0;}
   <div class="point-box" style="margin-top:14px;">
     <span class="label">★ 酸化数のポイント</span>
     <ul>
-      <li>酸化数は <strong>整数</strong>（…−3, −2, −1, 0, +1, +2, +3…）で表す</li>
-      <li><strong>プラス</strong> の符号は省略せず必ず書く（例：+2, +3）</li>
+      <li>酸化数は <strong class="rs">整数</strong>（…−3, −2, −1, 0, +1, +2, +3…）で表す</li>
+      <li><strong class="rs">プラス</strong> の符号は省略せず必ず書く（例：+2, +3）</li>
       <li>単体（1種類の元素だけ）の酸化数は必ず <strong>0</strong></li>
       <li>酸化数は「原子1個あたり」の数値</li>
     </ul>
@@ -590,7 +625,7 @@ main{padding:20px 14px 0;}
         <div class="sc-num">④</div>
         <div>
           x = 0 − 3 = <span class="sc-ans">−3</span><br>
-          → N の酸化数は <strong>−3</strong>
+          → N の酸化数は <strong class="rs">−3</strong>
         </div>
       </div>
     </div>
@@ -620,7 +655,7 @@ main{padding:20px 14px 0;}
         <div class="sc-num">④</div>
         <div>
           x = 8 − 2 = <span class="sc-ans">+6</span><br>
-          → S の酸化数は <strong>+6</strong>
+          → S の酸化数は <strong class="rs">+6</strong>
         </div>
       </div>
     </div>
@@ -632,7 +667,7 @@ main{padding:20px 14px 0;}
     <div class="sc-body">
       <div class="sc-step">
         <div class="sc-num">①</div>
-        <div>MnO₄⁻ は多原子イオン（電荷 −1）なので、酸化数の合計 = <strong>−1</strong>（ルール⑤）</div>
+        <div>MnO₄⁻ は多原子イオン（電荷 −1）なので、酸化数の合計 = <strong class="rs">−1</strong>（ルール⑤）</div>
       </div>
       <div class="sc-step">
         <div class="sc-num">②</div>
@@ -650,7 +685,7 @@ main{padding:20px 14px 0;}
         <div class="sc-num">④</div>
         <div>
           x = −1 + 8 = <span class="sc-ans">+7</span><br>
-          → Mn の酸化数は <strong>+7</strong>
+          → Mn の酸化数は <strong class="rs">+7</strong>
         </div>
       </div>
     </div>
@@ -662,7 +697,7 @@ main{padding:20px 14px 0;}
     <div class="sc-body">
       <div class="sc-step">
         <div class="sc-num">①</div>
-        <div>Cr₂O₇²⁻ は多原子イオン（電荷 −2）なので、酸化数の合計 = <strong>−2</strong></div>
+        <div>Cr₂O₇²⁻ は多原子イオン（電荷 −2）なので、酸化数の合計 = <strong class="rs">−2</strong></div>
       </div>
       <div class="sc-step">
         <div class="sc-num">②</div>
@@ -671,7 +706,7 @@ main{padding:20px 14px 0;}
       <div class="sc-step">
         <div class="sc-num">③</div>
         <div>
-          式を立てる（Cr が <strong>2個</strong>、O が 7個）：<br>
+          式を立てる（Cr が <strong class="rs">2個</strong>、O が 7個）：<br>
           <span class="sc-eq"><strong>2</strong>x + (−2) × 7 = −2</span>
           <span class="sc-eq">2x − 14 = −2</span>
         </div>
@@ -680,7 +715,7 @@ main{padding:20px 14px 0;}
         <div class="sc-num">④</div>
         <div>
           2x = 12 → x = <span class="sc-ans">+6</span><br>
-          → Cr の酸化数は <strong>+6</strong>
+          → Cr の酸化数は <strong class="rs">+6</strong>
         </div>
       </div>
     </div>
@@ -780,7 +815,7 @@ main{padding:20px 14px 0;}
         <div class="exc-reason">（通常の −2 ではない！）</div>
       </div>
       <div style="font-size:.84em;color:#7f1d1d;padding:4px 0 10px 0;border-bottom:1px dashed #fca5a5;">
-        確認：(+1)×2 + x×2 = 0 → x = <strong>−1</strong>。O−O 結合があるため酸化数が上がります。
+        確認：(+1)×2 + x×2 = 0 → x = <strong class="rs">−1</strong>。O−O 結合があるため酸化数が上がります。
       </div>
 
       <div class="exc-row" style="margin-top:10px;">
@@ -790,8 +825,8 @@ main{padding:20px 14px 0;}
         <div class="exc-reason">（通常の +1 ではない！）</div>
       </div>
       <div style="font-size:.84em;color:#7f1d1d;padding:4px 0 10px 0;border-bottom:1px dashed #fca5a5;">
-        <strong>金属水素化物</strong>では、Na より H の方が電気陰性度が大きいため、H が電子を引き寄せて −1 になります。<br>
-        確認（NaH）：(+1) + x = 0 → x = <strong>−1</strong>。
+        <strong class="rs">金属水素化物</strong>では、Na より H の方が電気陰性度が大きいため、H が電子を引き寄せて −1 になります。<br>
+        確認（NaH）：(+1) + x = 0 → x = <strong class="rs">−1</strong>。
       </div>
 
       <div class="exc-row" style="margin-top:10px;">
@@ -802,7 +837,7 @@ main{padding:20px 14px 0;}
       </div>
       <div style="font-size:.84em;color:#7f1d1d;padding:4px 0 0 0;">
         F（フッ素）は全元素中で最も電気陰性度が大きいため、OF₂ では O が電子を奪われてプラスになります。<br>
-        確認：x + (−1)×2 = 0 → x = <strong>+2</strong>。（F は常に −1）
+        確認：x + (−1)×2 = 0 → x = <strong class="rs">+2</strong>。（F は常に −1）
       </div>
 
     </div>
@@ -880,27 +915,27 @@ main{padding:20px 14px 0;}
 
       <div class="mb-row">
         <div><span class="mb-wrong">✗ 間違い①</span>：「Cl₂ の Cl は −1 だ」</div>
-        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：Cl₂ は<strong>単体</strong>なのでルール①より <strong>0</strong>。HCl の Cl が −1 なのと混同している。</div>
+        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：Cl₂ は<strong class="rs">単体</strong>なのでルール①より <strong>0</strong>。HCl の Cl が −1 なのと混同している。</div>
       </div>
 
       <div class="mb-row">
         <div><span class="mb-wrong">✗ 間違い②</span>：「SO₄²⁻ の合計は 0 だ」</div>
-        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：SO₄²⁻ はイオン（電荷 −2）なので合計 = <strong>−2</strong>（ルール⑤）。合計が 0 になるのは化合物のみ。</div>
+        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：SO₄²⁻ はイオン（電荷 −2）なので合計 = <strong class="rs">−2</strong>（ルール⑤）。合計が 0 になるのは化合物のみ。</div>
       </div>
 
       <div class="mb-row">
         <div><span class="mb-wrong">✗ 間違い③</span>：「Cr₂O₇²⁻ で 2x + (−2)×7 = −2 → 2x = 12 → x = 12」</div>
-        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：2x = 12 までは正しい。次に <strong>x = 6</strong> と計算する（2 で割るのを忘れない！）。</div>
+        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：2x = 12 までは正しい。次に <strong class="rs">x = 6</strong> と計算する（2 で割るのを忘れない！）。</div>
       </div>
 
       <div class="mb-row">
         <div><span class="mb-wrong">✗ 間違い④</span>：「H₂O₂ の O は −2 だ」</div>
-        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：H₂O₂ の O は例外で <strong>−1</strong>。x をおいて計算すれば確実に確認できる。</div>
+        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：H₂O₂ の O は例外で <strong class="rs">−1</strong>。x をおいて計算すれば確実に確認できる。</div>
       </div>
 
       <div class="mb-row">
         <div><span class="mb-wrong">✗ 間違い⑤</span>：「酸化数にプラス符号を書かなかった」</div>
-        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：酸化数がプラスのときは <strong>+2、+6</strong> のように <strong>+ 符号を必ず書く</strong>。「2」だけでは不正確。</div>
+        <div style="margin-top:6px;"><span class="mb-right">✓ 正解</span>：酸化数がプラスのときは <strong class="rs">+2、+6</strong> のように <strong class="rs">+ 符号を必ず書く</strong>。「2」だけでは不正確。</div>
       </div>
 
     </div>
@@ -950,6 +985,21 @@ main{padding:20px 14px 0;}
 
 
 <!-- 次のアクション -->
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li><span class="rs">酸化数</span>：原子がどれだけ電子を失ったか（得たか）を表す数<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>電子を失うほど酸化数は<span class="rs">大きく</span>、得るほど<span class="rs">小さく</span>なる<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>① 単体中の原子の酸化数は <span class="rs">0</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>② 単原子イオンの酸化数 ＝ イオンの<span class="rs">電荷</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>③ 化合物中の H ＝ <span class="rs">+1</span>、O ＝ <span class="rs">−2</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>④ 化合物中の酸化数の合計 ＝ <span class="rs">0</span>　／　⑤ 多原子イオン中の合計 ＝ イオンの<span class="rs">電荷</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>求めたい元素を <span class="rs">x</span> とおいて方程式を立てる（例：H₂SO₄ の S ＝ <span class="rs">+6</span>、MnO₄⁻ の Mn ＝ <span class="rs">+7</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>例外：H₂O₂ の O ＝ <span class="rs">−1</span>、NaH の H ＝ <span class="rs">−1</span>、OF₂ の O ＝ <span class="rs">+2</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>プラスのときも <span class="rs">+</span> の符号を必ず書く<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスン完了！</h3>
   <p>練習問題でさらに定着させましょう！</p>
@@ -1038,5 +1088,98 @@ function resetBlock(btn){
 }
 </script>
 
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
 </body>
 </html>

@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab4_calc_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,16 +430,22 @@ main{padding:20px 14px 0;}
   <p class="sub">中和の計算は「<strong>H⁺ の物質量 ＝ OH⁻ の物質量</strong>」の1本の式だけで解けます。溶液・固体・気体のどれが出てきても、まず「mol」にそろえるのがコツです。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和の量的関係の基本</div>
-<div class="read-box"><p>中和反応では、酸の H⁺ と塩基の OH⁻ が <strong>1個ずつペア</strong>になって水になります。</p><p>\[\mathrm{H^+ + OH^- \longrightarrow H_2O}\]</p><p>だから、ちょうど中和したとき（<strong>中和点</strong>）では、酸が出した H⁺ の物質量と、塩基が出した OH⁻ の物質量が<strong>等しく</strong>なります。</p></div>
+<div class="read-box"><p>中和反応では、酸の H⁺ と塩基の OH⁻ が <strong class="rs">1個ずつペア</strong>になって水になります。</p><p>\[\mathrm{H^+ + OH^- \longrightarrow H_2O}\]</p><p>だから、ちょうど中和したとき（<strong class="rs">中和点</strong>）では、酸が出した H⁺ の物質量と、塩基が出した OH⁻ の物質量が<strong class="rs">等しく</strong>なります。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】中和の量的関係</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>（酸が出す H⁺ の物質量）＝（塩基が出す OH⁻ の物質量）</strong></div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>\(n\times C\times\frac{V}{1000}=n^{\prime}\times C^{\prime}\times\frac{V^{\prime}}{1000}\)</strong><br>酸：価数 n、濃度 C〔mol/L〕、体積 V〔mL〕　塩基：価数 n′、濃度 C′〔mol/L〕、体積 V′〔mL〕<br>mL を L に直すために 1000 でわります。</div></div>
 </div></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>H⁺ と OH⁻ の<strong>フォークダンス</strong>を思いうかべてください。H⁺ 1人に OH⁻ 1人が必ずペアになります。<br>全員がペアになって、だれもあまらない瞬間が「中和点」です。<br>硫酸 H₂SO₄ は1つで H⁺ を2人連れてくるので、<strong>価数 2 をかける</strong>のを忘れずに。</div>
-<div class="warn-box"><span class="label">⚠【重要】弱酸・弱塩基も全部中和する</span><br>酢酸のような<strong>弱酸</strong>や、アンモニアのような<strong>弱塩基</strong>でも、中和では<strong>すべて</strong>反応します。<br>（中和で H⁺ が使われると、残っていた酢酸が次々に電離するからです。）<br>だから中和の計算では<strong>電離度 α は使いません</strong>。0.10mol/L 酢酸 10mL と 0.10mol/L 塩酸 10mL に必要な NaOH の量は同じです。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>H⁺ と OH⁻ の<strong class="rs">フォークダンス</strong>を思いうかべてください。H⁺ 1人に OH⁻ 1人が必ずペアになります。<br>全員がペアになって、だれもあまらない瞬間が「中和点」です。<br>硫酸 H₂SO₄ は1つで H⁺ を2人連れてくるので、<strong class="rs">価数 2 をかける</strong>のを忘れずに。</div>
+<div class="warn-box"><span class="label">⚠【重要】弱酸・弱塩基も全部中和する</span><br>酢酸のような<strong class="rs">弱酸</strong>や、アンモニアのような<strong class="rs">弱塩基</strong>でも、中和では<strong class="rs">すべて</strong>反応します。<br>（中和で H⁺ が使われると、残っていた酢酸が次々に電離するからです。）<br>だから中和の計算では<strong>電離度 α は使いません</strong>。0.10mol/L 酢酸 10mL と 0.10mol/L 塩酸 10mL に必要な NaOH の量は同じです。</div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
 <div class="mb-row"><span class="mb-wrong">✕ 2×0.10×10 ＝ 1×0.10×V のとき、価数をかけ忘れて V＝10mL</span><br><span class="mb-right">○ 硫酸は2価。2×0.10×10＝1×0.10×V → V＝20mL</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 酢酸は弱酸だから、中和の計算でも電離度 0.01 をかける</span><br><span class="mb-right">○ 中和ではすべて反応する。pH の計算とちがい、電離度はかけない</span></div>
@@ -429,7 +464,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>中和の計算は「mol にそろえる」4パターン</div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>① まず「H⁺ を出す側（酸）」と「OH⁻ を出す側（塩基）」に分ける。<br>② それぞれ、問題に書いてある量（濃度と体積・質量・気体の体積）から<strong>物質量 mol</strong> を出す。<br>③ <strong>価数をかけて</strong>、H⁺ の mol と OH⁻ の mol を ＝ で結ぶ。</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>① まず「H⁺ を出す側（酸）」と「OH⁻ を出す側（塩基）」に分ける。<br>② それぞれ、問題に書いてある量（濃度と体積・質量・気体の体積）から<strong class="rs">物質量 mol</strong> を出す。<br>③ <strong class="rs">価数をかけて</strong>、H⁺ の mol と OH⁻ の mol を ＝ で結ぶ。</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>問題に出てくる量</th><th>H⁺（OH⁻）の物質量の出し方</th></tr>
 <tr><td>① 溶液</td><td>濃度 C〔mol/L〕と体積 V〔mL〕</td><td>\(n\times C\times\dfrac{V}{1000}\)</td></tr>
 <tr><td>② 固体</td><td>質量〔g〕（NaOH、Ca(OH)₂ など）</td><td>\(n\times\dfrac{\text{質量〔g〕}}{\text{モル質量〔g/mol〕}}\)</td></tr>
@@ -455,7 +490,7 @@ main{padding:20px 14px 0;}
 <div class="ex-ans"><div>硫酸は <strong>2価</strong> の酸、NaOH は1価の塩基。（H⁺ の物質量）＝（OH⁻ の物質量）</div>\[2\times0.10\times\frac{10.0}{1000}=1\times0.10\times\frac{V}{1000}\]<div>両辺に 1000 をかけて</div>\[2.0=0.10\times V\]<div></div>\[V=\frac{2.0}{0.10}=20\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">V＝20mL</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br><strong>反応式で考える方法</strong>：H₂SO₄ ＋ 2NaOH → Na₂SO₄ ＋ 2H₂O より、H₂SO₄ 1mol と NaOH <strong>2mol</strong> が反応します。<br>H₂SO₄ は \(0.10\times\dfrac{10.0}{1000}=1.0\times10^{-3}\) mol なので、NaOH は \(2.0\times10^{-3}\) mol 必要。\(0.10\times\dfrac{V}{1000}=2.0\times10^{-3}\) より V＝20mL。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br><strong class="rs">反応式で考える方法</strong>：H₂SO₄ ＋ 2NaOH → Na₂SO₄ ＋ 2H₂O より、H₂SO₄ 1mol と NaOH <strong class="rs">2mol</strong> が反応します。<br>H₂SO₄ は \(0.10\times\dfrac{10.0}{1000}=1.0\times10^{-3}\) mol なので、NaOH は \(2.0\times10^{-3}\) mol 必要。\(0.10\times\dfrac{V}{1000}=2.0\times10^{-3}\) より V＝20mL。</div>
 <div class="ex-box"><div class="ex-title">【例題2】0.020mol/L の硫酸 20mL を中和するには、0.010mol/L の水酸化カルシウム水溶液が何 mL 必要か。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>H₂SO₄ も Ca(OH)₂ も <strong>2価</strong></div>\[2\times0.020\times\frac{20}{1000}=2\times0.010\times\frac{V}{1000}\]<div></div>\[V=\frac{2\times0.020\times20}{2\times0.010}=40\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">40mL</span></div>
@@ -490,7 +525,7 @@ main{padding:20px 14px 0;}
 <div class="ex-ans"><div>Ba(OH)₂ は2価。OH⁻ の物質量は</div>\[2\times0.10\times\frac{200}{1000}=4.0\times10^{-2}\ \mathrm{mol}\]<div>HCl は1価なので、HCl も 4.0×10⁻² mol 必要。気体の体積は 1mol＝22400mL</div>\[22400\times4.0\times10^{-2}=896\fallingdotseq9.0\times10^{2}\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">9.0×10² mL</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br>反応式 Ba(OH)₂ ＋ 2HCl → BaCl₂ ＋ 2H₂O から、Ba(OH)₂ 2.0×10⁻² mol に対して HCl はその <strong>2倍</strong> の 4.0×10⁻² mol、と考えても同じです。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>反応式 Ba(OH)₂ ＋ 2HCl → BaCl₂ ＋ 2H₂O から、Ba(OH)₂ 2.0×10⁻² mol に対して HCl はその <strong class="rs">2倍</strong> の 4.0×10⁻² mol、と考えても同じです。</div>
 <div class="ex-box"><div class="ex-title">【例題6】標準状態で 1.12L のアンモニアの中和に必要な 0.10mol/L 硫酸は何 mL か。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>NH₃（1価の塩基）の物質量</div>\[1\times\frac{1.12}{22.4}=0.050\ \mathrm{mol}\]<div>硫酸は2価</div>\[2\times0.10\times\frac{V}{1000}=0.050\]<div></div>\[V=250\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">250mL</span></div>
@@ -515,7 +550,7 @@ main{padding:20px 14px 0;}
 <div class="ex-ans">答え　<span class="ans">V＝50mL</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>先に濃度を出す方法：0.050mol が 100mL（0.100L）に溶けているので、アンモニア水の濃度は 0.050÷0.100＝0.50mol/L。<br>\(1\times0.10\times\dfrac{V}{1000}=1\times0.50\times\dfrac{10}{1000}\) → V＝50mL。</div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>ジュース 100mL に砂糖が 5g 溶けているとき、10mL だけコップに注げば、そのコップの砂糖は <strong>10分の1</strong> の 0.5g です。<br>「全体を作ってから一部をとる」問題では、<strong>とった割合</strong>をかけ忘れないようにしましょう。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>ジュース 100mL に砂糖が 5g 溶けているとき、10mL だけコップに注げば、そのコップの砂糖は <strong class="rs">10分の1</strong> の 0.5g です。<br>「全体を作ってから一部をとる」問題では、<strong class="rs">とった割合</strong>をかけ忘れないようにしましょう。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH 4.0g を水に溶かして 500mL にした。このうち 20mL を中和するのに必要な 0.10mol/L 硫酸は？（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
 <button class="q4-c" data-v="b">イ：20mL</button>
@@ -523,6 +558,19 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：100mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>NaOH は 0.10mol。20mL 中は \(0.10\times\dfrac{20}{500}=0.0040\) mol。\(2\times0.10\times\dfrac{V}{1000}=0.0040\) → V＝<strong>20mL</strong>。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>中和点では、酸の出す <span class="rs">H⁺</span> の物質量 ＝ 塩基の出す <span class="rs">OH⁻</span> の物質量<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>n × C × V/1000 ＝ n′ × C′ × V′/1000（n は<span class="rs">価数</span>、V は mL）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強い・弱い（<span class="rs">電離度</span>）は中和の量的関係に関係しない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>固体：mol ＝ 質量 ÷ <span class="rs">モル質量</span>　（NaOH ＝ <span class="rs">40</span>、Ca(OH)₂ ＝ <span class="rs">74</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>気体：mol ＝ 標準状態の体積 ÷ <span class="rs">22.4</span>L/mol<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>「○mL のうち △mL を取った」→ 全体の物質量 × <span class="rs">△/○</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>硫酸・Ca(OH)₂・Ba(OH)₂ は <span class="rs">2</span> 価。価数の掛け忘れに注意<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -611,6 +659,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

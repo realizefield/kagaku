@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab3_salt_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,10 +430,16 @@ main{padding:20px 14px 0;}
   <p class="sub">酸と塩基を混ぜると、たがいの性質を打ち消し合って「<strong>塩（えん）</strong>」と水ができます。塩の水溶液が酸性・中性・塩基性のどれになるかは、「<strong>親（もとの酸と塩基）の強さ</strong>」で決まります。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和反応と中和反応式</div>
-<div class="read-box"><p>酸と塩基が反応すると、水と塩ができます。この反応を <strong>中和反応</strong> といいます。酸の H⁺ と塩基の OH⁻ が結びついて H₂O ができ、残りの<strong>酸の陰イオン</strong>と<strong>塩基の陽イオン</strong>が結びついたものが <strong>塩</strong> です。</p></div>
+<div class="read-box"><p>酸と塩基が反応すると、水と塩ができます。この反応を <strong class="rs">中和反応</strong> といいます。酸の H⁺ と塩基の OH⁻ が結びついて H₂O ができ、残りの<strong class="rs">酸の陰イオン</strong>と<strong class="rs">塩基の陽イオン</strong>が結びついたものが <strong class="rs">塩</strong> です。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】中和反応</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＋ 塩基 → 塩 ＋ 水</strong><br>\(\mathrm{H^+ + OH^- \longrightarrow H_2O}\)</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>H⁺ と OH⁻ の数がそろうように、酸と塩基の係数をあわせる</strong></div></div>
@@ -414,7 +449,7 @@ main{padding:20px 14px 0;}
 <div class="sc-step"><span class="sc-num">2</span><div style="flex:1">H⁺ と OH⁻ の数をそろえる：H⁺ 2個 には OH⁻ 2個 → NaOH を<strong>2</strong>つ</div></div>
 <div class="sc-step"><span class="sc-num">3</span><div style="flex:1">塩は「塩基の陽イオン＋酸の陰イオン」：Na⁺ 2個 と SO₄²⁻ → Na₂SO₄。水は 2個<span class="sc-eq">\[\mathrm{H_2SO_4 + 2NaOH \longrightarrow Na_2SO_4 + 2H_2O}\]</span></div></div>
 </div></div>
-<div class="warn-box"><span class="label">⚠ 水ができない中和もある</span><br>アンモニアと塩酸の中和では<strong>水ができません</strong>：HCl ＋ NH₃ → NH₄Cl</div>
+<div class="warn-box"><span class="label">⚠ 水ができない中和もある</span><br>アンモニアと塩酸の中和では<strong class="rs">水ができません</strong>：HCl ＋ NH₃ → NH₄Cl</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>塩酸と水酸化カルシウムの中和反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：HCl ＋ Ca(OH)₂ → CaCl ＋ H₂O</button>
 <button class="q4-c" data-v="b">イ：2HCl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O</button>
@@ -430,11 +465,11 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>塩の分類（酸性塩・正塩・塩基性塩）</div>
 <div class="tbl-wrap"><table class="t-table"><tr><th>分類</th><th>どんな塩？</th><th>例</th></tr>
-<tr><td>酸性塩</td><td>酸の H が<strong>残っている</strong>塩</td><td>NaHCO₃、NaHSO₄</td></tr>
-<tr><td>正塩（中性塩）</td><td>H も OH も<strong>残っていない</strong>塩</td><td>NaCl、Na₂SO₄、Na₂CO₃、CH₃COONa</td></tr>
-<tr><td>塩基性塩</td><td>塩基の OH が<strong>残っている</strong>塩</td><td>Cu(OH)Cl、MgCl(OH)</td></tr>
+<tr><td>酸性塩</td><td>酸の H が<strong class="rs">残っている</strong>塩</td><td>NaHCO₃、NaHSO₄</td></tr>
+<tr><td>正塩（中性塩）</td><td>H も OH も<strong class="rs">残っていない</strong>塩</td><td>NaCl、Na₂SO₄、Na₂CO₃、CH₃COONa</td></tr>
+<tr><td>塩基性塩</td><td>塩基の OH が<strong class="rs">残っている</strong>塩</td><td>Cu(OH)Cl、MgCl(OH)</td></tr>
 </table></div>
-<div class="warn-box"><span class="label">⚠ 名前と液性は別もの</span><br>この分類は「<strong>形（H や OH が残っているか）</strong>」による分け方です。水溶液が酸性か塩基性か（液性）とは<strong>関係ありません</strong>。<br>たとえば NaHCO₃ は「酸性塩」ですが、水溶液は<strong>塩基性</strong>です。</div>
+<div class="warn-box"><span class="label">⚠ 名前と液性は別もの</span><br>この分類は「<strong>形（H や OH が残っているか）</strong>」による分け方です。水溶液が酸性か塩基性か（液性）とは<strong class="rs">関係ありません</strong>。<br>たとえば NaHCO₃ は「酸性塩」ですが、水溶液は<strong class="rs">塩基性</strong>です。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaHCO₃ は塩の分類のどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：正塩</button>
 <button class="q4-c" data-v="b">イ：酸性塩</button>
@@ -450,24 +485,24 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>塩の水溶液の性質（液性）</div>
 <div class="read-box"><p>塩の水溶液の性質は、その塩が<strong>どの酸とどの塩基からできたか</strong>（親）を考えるとわかります。</p></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>塩の液性は、酸と塩基の<strong>綱引き</strong>です。<strong>強いほうが勝ちます</strong>。<br>・強酸と弱塩基 → 酸の勝ち → <span class="red">酸性</span><br>・弱酸と強塩基 → 塩基の勝ち → <span class="blue">塩基性</span><br>・強酸と強塩基 → 引き分け → 中性</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>塩の液性は、酸と塩基の<strong class="rs">綱引き</strong>です。<strong class="rs">強いほうが勝ちます</strong>。<br>・強酸と弱塩基 → 酸の勝ち → <span class="red rs">酸性</span><br>・弱酸と強塩基 → 塩基の勝ち → <span class="blue rs">塩基性</span><br>・強酸と強塩基 → 引き分け → 中性</div>
 <div class="step-calc"><div class="sc-title">📝 塩の液性を判断する手順</div><div class="sc-body">
 <div class="sc-step"><span class="sc-num">1</span><div style="flex:1">塩を「陽イオン」と「陰イオン」に分ける（例：CH₃COONa → Na⁺ と CH₃COO⁻）</div></div>
 <div class="sc-step"><span class="sc-num">2</span><div style="flex:1">親の塩基（陽イオン ＋ OH）と、親の酸（陰イオン ＋ H）を考える（NaOH と CH₃COOH）</div></div>
-<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">強い・弱いを判断し、強いほうの性質になる（強塩基 ＋ 弱酸 → <strong>塩基性</strong>）</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">強い・弱いを判断し、強いほうの性質になる（強塩基 ＋ 弱酸 → <strong class="rs">塩基性</strong>）</div></div>
 </div></div>
 <div class="tbl-wrap"><table class="t-table"><tr><th>塩の親</th><th>例</th><th>水溶液の性質</th></tr>
 <tr><td>強酸 ＋ 強塩基 の正塩</td><td>NaCl、K₂SO₄、KNO₃</td><td>中性</td></tr>
-<tr><td>強酸 ＋ 弱塩基</td><td>NH₄Cl、CuSO₄、NH₄NO₃</td><td><span class="red">酸性</span></td></tr>
-<tr><td>弱酸 ＋ 強塩基</td><td>CH₃COONa、Na₂CO₃</td><td><span class="blue">塩基性</span></td></tr>
-<tr><td>強酸 ＋ 強塩基 の<strong>酸性塩</strong></td><td>NaHSO₄、KHSO₄</td><td><span class="red">酸性</span>（例外として覚える）</td></tr>
-<tr><td>弱酸 ＋ 強塩基 の酸性塩</td><td>NaHCO₃、KHCO₃</td><td><span class="blue">弱い塩基性</span></td></tr>
+<tr><td>強酸 ＋ 弱塩基</td><td>NH₄Cl、CuSO₄、NH₄NO₃</td><td><span class="red rs">酸性</span></td></tr>
+<tr><td>弱酸 ＋ 強塩基</td><td>CH₃COONa、Na₂CO₃</td><td><span class="blue rs">塩基性</span></td></tr>
+<tr><td>強酸 ＋ 強塩基 の<strong class="rs">酸性塩</strong></td><td>NaHSO₄、KHSO₄</td><td><span class="red rs">酸性</span>（例外として覚える）</td></tr>
+<tr><td>弱酸 ＋ 強塩基 の酸性塩</td><td>NaHCO₃、KHCO₃</td><td><span class="blue rs">弱い塩基性</span></td></tr>
 </table></div>
 <div class="rule-box"><div class="rule-box-title">【重要】注意すべき酸性塩</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>NaHCO₃ 炭酸水素ナトリウム → 塩基性</strong><br>\(\mathrm{NaHCO_3 \longrightarrow Na^+ + HCO_3^-}\)　\(\mathrm{HCO_3^- + H_2O \rightleftarrows H_2CO_3 + OH^-}\)</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>NaHSO₄ 硫酸水素ナトリウム → 酸性</strong><br>\(\mathrm{NaHSO_4 \longrightarrow Na^+ + HSO_4^-}\)　\(\mathrm{HSO_4^- \rightleftarrows H^+ + SO_4^{2-}}\)</div></div>
 </div></div>
-<div class="read-box"><p><strong>加水分解</strong>：弱酸からできた陰イオン（CH₃COO⁻ など）や弱塩基からできた陽イオン（NH₄⁺ など）は、一部が水と反応してもとの弱酸・弱塩基にもどり、OH⁻ や H⁺ を生じます。これを<strong>塩の加水分解</strong>といいます。</p><p>\[\mathrm{CH_3COO^- + H_2O \rightleftarrows CH_3COOH + OH^-}\quad(塩基性になる)\]</p><p>\[\mathrm{NH_4^+ + H_2O \rightleftarrows NH_3 + H_3O^+}\quad(酸性になる)\]</p><p>強酸と強塩基からなる正塩（NaCl など）は加水分解しません。</p></div>
+<div class="read-box"><p><strong class="rs">加水分解</strong>：弱酸からできた陰イオン（CH₃COO⁻ など）や弱塩基からできた陽イオン（NH₄⁺ など）は、一部が水と反応してもとの弱酸・弱塩基にもどり、OH⁻ や H⁺ を生じます。これを<strong class="rs">塩の加水分解</strong>といいます。</p><p>\[\mathrm{CH_3COO^- + H_2O \rightleftarrows CH_3COOH + OH^-}\quad(塩基性になる)\]</p><p>\[\mathrm{NH_4^+ + H_2O \rightleftarrows NH_3 + H_3O^+}\quad(酸性になる)\]</p><p>強酸と強塩基からなる正塩（NaCl など）は加水分解しません。</p></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NH₄Cl の水溶液の性質は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸性</button>
 <button class="q4-c" data-v="b">イ：中性</button>
@@ -509,6 +544,21 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：N₂</button></div><div class="q4-exp">正解は<strong>ア：NH₃</strong>。<br>強塩基が弱塩基を追い出す：NH₄Cl ＋ NaOH → NaCl ＋ H₂O ＋ <strong>NH₃</strong>。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>酸 ＋ 塩基 → <span class="rs">塩</span> ＋ <span class="rs">水</span>（H⁺ ＋ OH⁻ → H₂O）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>塩 ＝ 塩基の<span class="rs">陽イオン</span> ＋ 酸の<span class="rs">陰イオン</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">酸性塩</span>：酸の H が残る（NaHCO₃）　／　<span class="rs">正塩</span>：H も OH も残らない　／　<span class="rs">塩基性塩</span>：OH が残る<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>塩の分類（形）と水溶液の性質（液性）は<span class="rs">別もの</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸 ＋ 強塩基の正塩 → <span class="rs">中性</span>　（NaCl・K₂SO₄）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸 ＋ 弱塩基の塩 → <span class="rs">酸性</span>　（NH₄Cl・CuSO₄）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>弱酸 ＋ 強塩基の塩 → <span class="rs">塩基性</span>　（CH₃COONa・Na₂CO₃）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>NaHSO₄ は<span class="rs">酸性</span>、NaHCO₃ は弱い<span class="rs">塩基性</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>弱酸の塩 ＋ 強酸 → 強酸の塩 ＋ <span class="rs">弱酸</span>（弱酸の遊離）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -597,6 +647,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

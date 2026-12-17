@@ -177,8 +177,37 @@ main{padding:20px 14px 0;}
 @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}80%{opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:0;}}
 @media(max-width:520px){.q4-choices{grid-template-columns:1fr;}.hrp-row{flex-direction:column;align-items:flex-start;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 
 <nav class="topnav">
   <span class="brand">⚗️ GAMBA 化学</span>
@@ -195,6 +224,12 @@ main{padding:20px 14px 0;}
   電子（e⁻）の数を揃えることがポイントです。</p>
   <span class="level-badge">⚗️ 第4章　入試頻出6例</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 
 <main>
 
@@ -205,7 +240,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num">0</span>イオン反応式を作る4ステップ</div>
   <div class="stage">
     <div class="read-box">
-      <p>酸化剤と還元剤が反応するとき、<strong>酸化剤が受け取るe⁻の数</strong>と<strong>還元剤が渡すe⁻の数</strong>は必ず等しくなります。この関係を使って2つの半反応式を組み合わせ、イオン反応式を作ります。</p>
+      <p>酸化剤と還元剤が反応するとき、<strong>酸化剤が受け取るe⁻の数</strong>と<strong class="rs">還元剤が渡すe⁻の数</strong>は必ず等しくなります。この関係を使って2つの半反応式を組み合わせ、イオン反応式を作ります。</p>
     </div>
 
     <div class="step-flow">
@@ -234,8 +269,8 @@ main{padding:20px 14px 0;}
 
     <div class="warn-box">
       <div class="label">⚠️ 注意</div>
-      両辺に同じ物質が現れる場合は<strong>消去</strong>します（例：H⁺・H₂O・共通イオン）。<br>
-      また、イオン反応式から<strong>化学反応式</strong>に直すときはイオンを元の物質に戻します。
+      両辺に同じ物質が現れる場合は<strong class="rs">消去</strong>します（例：H⁺・H₂O・共通イオン）。<br>
+      また、イオン反応式から<strong class="rs">化学反応式</strong>に直すときはイオンを元の物質に戻します。
     </div>
   </div>
 </div>
@@ -248,7 +283,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num">1</span><span class="c-purple">KMnO₄</span>（酸化剤）＋ H₂O₂（還元剤）　酸性条件</div>
   <div class="stage">
     <div class="read-box">
-      <p>過マンガン酸カリウムと過酸化水素の反応。KMnO₄ が酸化剤、H₂O₂ が還元剤としてはたらきます。H₂O₂ は酸化剤にも還元剤にもなる<strong>二面性の試薬</strong>なので、相手によって役割が変わります。</p>
+      <p>過マンガン酸カリウムと過酸化水素の反応。KMnO₄ が酸化剤、H₂O₂ が還元剤としてはたらきます。H₂O₂ は酸化剤にも還元剤にもなる<strong class="rs">二面性の試薬</strong>なので、相手によって役割が変わります。</p>
     </div>
   </div>
 
@@ -279,7 +314,7 @@ main{padding:20px 14px 0;}
         <div class="explain-box">
           酸化剤 MnO₄⁻ は <span class="hl-e" style="font-weight:700;color:var(--purple);">e⁻ 5個</span> を受け取ります。<br>
           還元剤 H₂O₂ は <span class="hl-e" style="font-weight:700;color:var(--purple);">e⁻ 2個</span> を渡します。<br>
-          → このままでは e⁻ の数が合わない → <strong>係数を調整</strong>します。
+          → このままでは e⁻ の数が合わない → <strong class="rs">係数を調整</strong>します。
         </div>
       </div>
 
@@ -288,7 +323,7 @@ main{padding:20px 14px 0;}
         <div class="e-match">
           <div class="em-title">🔢 最小公倍数で揃える</div>
           <div class="em-row"><span class="e-dot"></span>酸化剤のe⁻：5個　還元剤のe⁻：2個</div>
-          <div class="em-row"><span class="e-dot"></span>最小公倍数 = <strong>10</strong></div>
+          <div class="em-row"><span class="e-dot"></span>最小公倍数 = <strong class="rs">10</strong></div>
           <div class="em-row"><span class="e-dot"></span>酸化剤の式 × <span class="hrp-coef">2</span>　（5e⁻ × 2 = 10e⁻）</div>
           <div class="em-row"><span class="e-dot"></span>還元剤の式 × <span class="hrp-coef rd">5</span>　（2e⁻ × 5 = 10e⁻）</div>
         </div>
@@ -321,10 +356,10 @@ main{padding:20px 14px 0;}
         <span class="panel-tag tag-s3">Step 3：共通項を整理（H⁺ を消去）</span>
         <div class="addition-box">
           <div class="ab-title">両辺の H⁺ を整理（左辺 16H⁺ − 右辺 10H⁺ = 6H⁺ が左辺に残る）</div>
-          <div class="ab-result">2MnO₄⁻ + <strong>6H⁺</strong> + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂</div>
+          <div class="ab-result">2MnO₄⁻ + <strong class="rs">6H⁺</strong> + 5H₂O₂ → 2Mn²⁺ + 8H₂O + 5O₂</div>
         </div>
         <div class="explain-box">
-          左辺の H⁺（16個）から右辺の H⁺（10個）を引いて <strong>6H⁺</strong> が左辺に残ります。<br>
+          左辺の H⁺（16個）から右辺の H⁺（10個）を引いて <strong class="rs">6H⁺</strong> が左辺に残ります。<br>
           H₂O はそのまま（左右で消えるものはない）。
         </div>
       </div>
@@ -457,7 +492,7 @@ main{padding:20px 14px 0;}
         <div class="explain-box">
           <ul>
             <li>KMnO₄ 2mol と (COOH)₂ 5mol が過不足なく反応（<strong>2:5 の mol 比</strong>）</li>
-            <li>この反応は<strong>加熱しながら行う</strong>（シュウ酸との反応は低温では遅い）</li>
+            <li>この反応は<strong class="rs">加熱しながら行う</strong>（シュウ酸との反応は低温では遅い）</li>
             <li>終点：<span class="c-purple">赤紫色（KMnO₄）</span>が消えて薄い桃色が残る</li>
           </ul>
         </div>
@@ -498,7 +533,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num">3</span><span class="c-purple">KMnO₄</span>（酸化剤）＋ FeSO₄（還元剤）　酸性条件</div>
   <div class="stage">
     <div class="read-box">
-      <p>FeSO₄（硫酸鉄(II)）は1mol で e⁻ を1mol 渡す還元剤です。e⁻ の最小公倍数が5になるため、<strong>係数がシンプル</strong>な入試頻出の反応です。</p>
+      <p>FeSO₄（硫酸鉄(II)）は1mol で e⁻ を1mol 渡す還元剤です。e⁻ の最小公倍数が5になるため、<strong class="rs">係数がシンプル</strong>な入試頻出の反応です。</p>
     </div>
   </div>
 
@@ -526,7 +561,7 @@ main{padding:20px 14px 0;}
           </div>
         </div>
         <div class="explain-box">
-          FeSO₄ の Fe²⁺ は e⁻ <strong>1個</strong>を渡す。e⁻ の最小公倍数 = 5 → 還元剤を5倍。
+          FeSO₄ の Fe²⁺ は e⁻ <strong class="rs">1個</strong>を渡す。e⁻ の最小公倍数 = 5 → 還元剤を5倍。
         </div>
       </div>
 
@@ -603,7 +638,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num">4</span><span class="c-orange">K₂Cr₂O₇</span>（酸化剤）＋ FeSO₄（還元剤）　酸性条件</div>
   <div class="stage">
     <div class="read-box">
-      <p>ニクロム酸カリウムと硫酸鉄(II)の反応。Cr₂O₇²⁻ は e⁻ 6個を受け取る（Cr が2個で各3個）。FeSO₄ は e⁻ 1個を渡すため、<strong>還元剤を6倍</strong>します。</p>
+      <p>ニクロム酸カリウムと硫酸鉄(II)の反応。Cr₂O₇²⁻ は e⁻ 6個を受け取る（Cr が2個で各3個）。FeSO₄ は e⁻ 1個を渡すため、<strong class="rs">還元剤を6倍</strong>します。</p>
     </div>
   </div>
 
@@ -631,7 +666,7 @@ main{padding:20px 14px 0;}
           </div>
         </div>
         <div class="explain-box">
-          Cr₂O₇²⁻ は e⁻ <strong>6個</strong>を受け取る。e⁻ の最小公倍数 = 6 → 還元剤を6倍。
+          Cr₂O₇²⁻ は e⁻ <strong class="rs">6個</strong>を受け取る。e⁻ の最小公倍数 = 6 → 還元剤を6倍。
         </div>
       </div>
 
@@ -708,7 +743,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num">5</span><span class="c-lime">Cl₂</span>（酸化剤）＋ FeSO₄（還元剤）</div>
   <div class="stage">
     <div class="read-box">
-      <p>塩素は e⁻ 2個を受け取る酸化剤、FeSO₄ は e⁻ 1個を渡す還元剤。<strong>最小公倍数が2</strong>のシンプルな反応です。H₂O も H⁺ も関係しない点が特徴です。</p>
+      <p>塩素は e⁻ 2個を受け取る酸化剤、FeSO₄ は e⁻ 1個を渡す還元剤。<strong class="rs">最小公倍数が2</strong>のシンプルな反応です。H₂O も H⁺ も関係しない点が特徴です。</p>
     </div>
   </div>
 
@@ -843,7 +878,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="explain-box">
           Cu（単体）は Cu²⁺ になる還元剤（Cu：0→+2、e⁻ 2個渡す）。<br>
-          e⁻ の最小公倍数：3と2 → <strong>最小公倍数 = 6</strong>。酸化剤×2、還元剤×3。
+          e⁻ の最小公倍数：3と2 → <strong class="rs">最小公倍数 = 6</strong>。酸化剤×2、還元剤×3。
         </div>
       </div>
 
@@ -890,7 +925,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="explain-box">
           <ul>
-            <li>NO は<strong>無色の気体</strong>。空気中で NO₂（赤褐色）に変化</li>
+            <li>NO は<strong class="rs">無色の気体</strong>。空気中で NO₂（赤褐色）に変化</li>
             <li>銅は希塩酸・希硫酸には溶けないが<strong>希硝酸・濃硝酸・熱濃硫酸には溶ける</strong></li>
             <li>化学反応式：8HNO₃（希）+ 3Cu → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O</li>
           </ul>
@@ -1003,7 +1038,7 @@ main{padding:20px 14px 0;}
     <div class="point-box">
       <span class="label">★ mol比の求め方</span>
       <ul>
-        <li>酸化剤の e⁻ : 還元剤の e⁻ の<strong>逆比</strong>が mol 比</li>
+        <li>酸化剤の e⁻ : 還元剤の e⁻ の<strong class="rs">逆比</strong>が mol 比</li>
         <li>例：KMnO₄（e⁻ 5個）vs FeSO₄（e⁻ 1個） → mol比 = 1:5（逆比）</li>
         <li>e⁻ の総数が等しくなるように揃える → 最小公倍数を使う</li>
       </ul>
@@ -1012,6 +1047,20 @@ main{padding:20px 14px 0;}
 </div>
 
 
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>① 酸化剤の半反応式（e⁻ は<span class="rs">左辺</span>）　② 還元剤の半反応式（e⁻ は<span class="rs">右辺</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>③ e⁻ の数を<span class="rs">最小公倍数</span>で揃える　④ 2つの式を<span class="rs">辺々加える</span>（e⁻ が消える）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>MnO₄⁻ ＋ 8H⁺ ＋ <span class="rs">5</span>e⁻ → Mn²⁺ ＋ 4H₂O<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>Cr₂O₇²⁻ ＋ 14H⁺ ＋ <span class="rs">6</span>e⁻ → 2Cr³⁺ ＋ 7H₂O<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>H₂O₂ → O₂ ＋ 2H⁺ ＋ <span class="rs">2</span>e⁻　／　Fe²⁺ → Fe³⁺ ＋ e⁻（e⁻ <span class="rs">1</span>個）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>KMnO₄ ： FeSO₄ ＝ <span class="rs">1 ： 5</span>（mol比）　／　K₂Cr₂O₇ ： FeSO₄ ＝ <span class="rs">1 ： 6</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>KMnO₄ ： H₂O₂（または (COOH)₂）＝ <span class="rs">2 ： 5</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>mol比は、e⁻ の数の<span class="rs">逆比</span>になる<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスン完了！</h3>
   <p>練習問題で組み合わせの計算をさらに定着させましょう！</p>
@@ -1138,6 +1187,99 @@ function resetMT(btn) {
   const res = wrap.querySelector('.mt-result');
   if (res) res.textContent = '';
 }
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

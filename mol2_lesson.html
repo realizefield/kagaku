@@ -404,8 +404,37 @@ main{padding:20px 14px 0;}
 .big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
 .t-table.left td{text-align:left;}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol2_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -414,12 +443,18 @@ main{padding:20px 14px 0;}
   <p class="sub">化学の計算でいちばん大切なのが「mol（モル）」です。個数・質量・気体の体積を、すべて mol を通して行き来できるようになりましょう。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit" id="u1">
 <div class="unit-title"><span class="num">1</span>アボガドロ数と物質量（mol）</div>
-<div class="read-box"><p>原子や分子はとても小さいので、1個ずつ数えるのは無理です。そこで、<strong>6.0×10²³個</strong>をひとまとめにして「<strong>1mol（モル）</strong>」と数えます。この 6.0×10²³ を<strong>アボガドロ数</strong>といいます。</p><p>なぜこんな数なのでしょう？ 炭素原子1個は 1.99×10⁻²³g なので、1.99×10⁻²³g × 6.02×10²³ ＝ <strong>12.0g</strong>。つまり 6.02×10²³個 集めると、ちょうど<strong>原子量に g をつけた質量</strong>になるのです。</p></div>
+<div class="read-box"><p>原子や分子はとても小さいので、1個ずつ数えるのは無理です。そこで、<strong class="rs">6.0×10²³個</strong>をひとまとめにして「<strong class="rs">1mol（モル）</strong>」と数えます。この 6.0×10²³ を<strong class="rs">アボガドロ数</strong>といいます。</p><p>なぜこんな数なのでしょう？ 炭素原子1個は 1.99×10⁻²³g なので、1.99×10⁻²³g × 6.02×10²³ ＝ <strong class="rs">12.0g</strong>。つまり 6.02×10²³個 集めると、ちょうど<strong>原子量に g をつけた質量</strong>になるのです。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>鉛筆は12本を「1ダース」と数えますね。化学では 6.0×10²³個 を「1mol」と数えます。1ダースの鉛筆と同じで、<strong>1mol はただの「まとめた数え方」</strong>です。</div>
-<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】アボガドロ数と物質量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">アボガドロ数 ＝ <strong>6.02×10²³</strong>（計算では 6.0×10²³ を使うことが多い）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">6.0×10²³個 の粒子の集まりを <strong>1mol</strong> とし、mol で表した量を<strong>物質量</strong>という</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">1mol あたりの質量を<strong>モル質量</strong>〔g/mol〕という。モル質量は原子量・分子量・式量に g/mol をつけたもの（例：N₂＝28 → 28g/mol）</div></div></div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】アボガドロ数と物質量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">アボガドロ数 ＝ <strong class="rs">6.02×10²³</strong>（計算では 6.0×10²³ を使うことが多い）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">6.0×10²³個 の粒子の集まりを <strong class="rs">1mol</strong> とし、mol で表した量を<strong class="rs">物質量</strong>という</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">1mol あたりの質量を<strong class="rs">モル質量</strong>〔g/mol〕という。モル質量は原子量・分子量・式量に g/mol をつけたもの（例：N₂＝28 → 28g/mol）</div></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>1mol にふくまれる粒子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10²³個</button>
 <button class="q4-c" data-v="b">イ：22.4個</button>
@@ -435,7 +470,7 @@ main{padding:20px 14px 0;}
 </div>
 <div class="unit" id="u2">
 <div class="unit-title"><span class="num">2</span>「mol を通る」計算の地図</div>
-<div class="read-box"><p>物質量の計算は、<strong>粒子の数・質量・気体の体積</strong>のどれからでも、まず<strong>mol</strong>に直すのがコツです。下の地図を見ながら、かけるのか・わるのかを考えましょう。</p></div>
+<div class="read-box"><p>物質量の計算は、<strong>粒子の数・質量・気体の体積</strong>のどれからでも、まず<strong class="rs">mol</strong>に直すのがコツです。下の地図を見ながら、かけるのか・わるのかを考えましょう。</p></div>
 <div class="fig"><svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
 <rect width="560" height="330" fill="#f8fafc"/>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
@@ -454,7 +489,7 @@ main{padding:20px 14px 0;}
 <text x="280" y="75" text-anchor="middle" font-size="12" fill="#475569">モル体積＝22.4 L/mol（0℃、1.013×10⁵Pa の標準状態）</text>
 </svg></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】3つの公式（単位を見れば式がわかる）</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>物質量〔mol〕＝ 粒子の数〔個〕÷ 6.0×10²³〔個/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>物質量〔mol〕＝ 質量〔g〕÷ モル質量〔g/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>物質量〔mol〕＝ 気体の体積〔L〕÷ 22.4〔L/mol〕</strong>（標準状態）</div></div></div></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>単位を分数のように計算すると、式がまちがっていないか確かめられます。<br>例：g ÷ g/mol ＝ g × mol/g ＝ <strong>mol</strong>　　mol × g/mol ＝ <strong>g</strong></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>単位を分数のように計算すると、式がまちがっていないか確かめられます。<br>例：g ÷ g/mol ＝ g × mol/g ＝ <strong class="rs">mol</strong>　　mol × g/mol ＝ <strong class="rs">g</strong></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>質量から物質量を求めるときの計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：質量×モル質量</button>
 <button class="q4-c" data-v="b">イ：質量÷モル質量</button>
@@ -487,7 +522,7 @@ main{padding:20px 14px 0;}
 <div class="ex-box hide-ans"><div class="ex-title">【例題4】二酸化炭素 CO₂ 3mol の質量は何 g か。（C＝12, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CO₂＝44 → モル質量 44g/mol</div><div>44g/mol × 3mol ＝ 132g</div><div>答え　<span class="ans">132g</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題5】硫酸 H₂SO₄ 49g は何 mol か。（H＝1, S＝32, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>H₂SO₄＝1×2＋32＋16×4＝98 → 98g/mol</div><div>49g ÷ 98g/mol ＝ 0.50mol</div><div>答え　<span class="ans">0.50mol</span></div></div></div>
 <div class="betsu"><span class="label">🔀 別解</span><br>比で解く方法：1mol：98g ＝ x mol：49g → x＝0.50mol</div>
-<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 49g × 98g/mol で計算する</span><br><span class="mb-right">○ 単位が g²/mol になって変。g ÷ g/mol ＝ mol なので<strong>わり算</strong></span></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 49g × 98g/mol で計算する</span><br><span class="mb-right">○ 単位が g²/mol になって変。g ÷ g/mol ＝ mol なので<strong class="rs">わり算</strong></span></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>マグネシウム Mg 7.2g は何 mol か。（Mg＝24）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.30mol</button>
 <button class="q4-c" data-v="b">イ：3.3mol</button>
@@ -503,11 +538,11 @@ main{padding:20px 14px 0;}
 </div>
 <div class="unit" id="u5">
 <div class="unit-title"><span class="num">5</span>気体の体積 ⇔ 物質量</div>
-<div class="read-box"><p>0℃、1.013×10⁵Pa（1atm）の状態を<strong>標準状態</strong>といいます。</p><p>アボガドロの法則から、同じ温度・圧力なら、気体の種類に関係なく同じ数の分子は同じ体積になります。標準状態では、どんな気体も<strong>1mol で 22.4L</strong> です。これを<strong>モル体積</strong>（22.4L/mol）といいます。</p></div>
-<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】モル体積</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">標準状態（0℃、1.013×10⁵Pa）で、気体1mol の体積は種類に関係なく <strong>22.4L</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">モル体積 ＝ <strong>22.4L/mol</strong>（混合気体でも同じ）</div></div></div></div>
+<div class="read-box"><p>0℃、1.013×10⁵Pa（1atm）の状態を<strong class="rs">標準状態</strong>といいます。</p><p>アボガドロの法則から、同じ温度・圧力なら、気体の種類に関係なく同じ数の分子は同じ体積になります。標準状態では、どんな気体も<strong>1mol で 22.4L</strong> です。これを<strong class="rs">モル体積</strong>（22.4L/mol）といいます。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】モル体積</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">標準状態（0℃、1.013×10⁵Pa）で、気体1mol の体積は種類に関係なく <strong class="rs">22.4L</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">モル体積 ＝ <strong class="rs">22.4L/mol</strong>（混合気体でも同じ）</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題6】酸素 O₂ 3.00mol は標準状態で何 L か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>3.00mol × 22.4L/mol ＝ 67.2L</div><div>答え　<span class="ans">67.2L</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題7】標準状態で 67.2L の塩化水素 HCl は何 mol か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>67.2L ÷ 22.4L/mol ＝ 3.00mol</div><div>答え　<span class="ans">3.00mol</span></div></div></div>
-<div class="warn-box"><span class="label">⚠ 液体や固体には使えない</span><br>22.4L/mol は<strong>気体だけ</strong>、しかも<strong>標準状態</strong>のときだけ使えます。水（液体）には使えません。</div>
+<div class="warn-box"><span class="label">⚠ 液体や固体には使えない</span><br>22.4L/mol は<strong class="rs">気体だけ</strong>、しかも<strong class="rs">標準状態</strong>のときだけ使えます。水（液体）には使えません。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>標準状態で 2.24L の水素 H₂ は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.00mol</button>
 <button class="q4-c" data-v="b">イ：10.0mol</button>
@@ -528,7 +563,7 @@ main{padding:20px 14px 0;}
 <div class="ex-box hide-ans"><div class="ex-title">【例題9】ダイヤモンド C 1.2g にふくまれる炭素原子は何個か。（C＝12）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 1.2 ÷ 12 ＝ 0.10mol</div><div>② 0.10 × 6.0×10²³ ＝ 6.0×10²²個</div><div>答え　<span class="ans">6.0×10²²個</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題10】標準状態で 5.6L の酸素 O₂ は何 g か。（O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.6 ÷ 22.4 ＝ 0.25mol</div><div>② O₂＝32g/mol なので 0.25 × 32 ＝ 8.0g</div><div>答え　<span class="ans">8.0g</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題11】水素 H₂ 5.0g は標準状態で何 L か。（H＝1）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.0 ÷ 2 ＝ 2.5mol</div><div>② 2.5 × 22.4 ＝ 56L</div><div>答え　<span class="ans">56L</span></div></div></div>
-<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ ヘリウム He のモル質量を 2g/mol とする</span><br><span class="mb-right">○ He は原子1個で分子（単原子分子）。<strong>4.0g/mol</strong>。H₂ と混同しない</span></div></div></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ ヘリウム He のモル質量を 2g/mol とする</span><br><span class="mb-right">○ He は原子1個で分子（単原子分子）。<strong class="rs">4.0g/mol</strong>。H₂ と混同しない</span></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>鉄 Fe 2.8g にふくまれる鉄原子は何個か。（Fe＝56）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3.0×10²²個</button>
 <button class="q4-c" data-v="b">イ：3.0×10²³個</button>
@@ -548,6 +583,20 @@ main{padding:20px 14px 0;}
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li><span class="rs">アボガドロ数</span> ＝ 6.0×10²³。この数の粒子の集まりが <span class="rs">1mol</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>1mol あたりの質量 ＝ <span class="rs">モル質量</span>〔g/mol〕（原子量・分子量・式量に g/mol を付ける）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>物質量〔mol〕＝ 粒子の数 ÷ <span class="rs">6.0×10²³</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>物質量〔mol〕＝ 質量〔g〕÷ <span class="rs">モル質量</span>〔g/mol〕<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>物質量〔mol〕＝ 気体の体積〔L〕÷ <span class="rs">22.4</span>〔L/mol〕（標準状態）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>標準状態 ＝ <span class="rs">0</span>℃、1.013×10⁵Pa。気体1mol は種類に関係なく <span class="rs">22.4</span>L<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>22.4L/mol は<span class="rs">気体</span>だけに使う（液体・固体には使えない）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>どちらも mol でないときは、まず <span class="rs">mol</span> に直してから次へ進む<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -639,5 +688,98 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
 </body>
 </html>

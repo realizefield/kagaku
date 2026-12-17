@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab1_def_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,18 +430,24 @@ main{padding:20px 14px 0;}
   <p class="sub">レモンがすっぱいのも、石けんがぬるぬるするのも、正体は小さなイオンです。まず「<strong>酸＝H⁺</strong>」「<strong>塩基＝OH⁻</strong>」という感覚をつかみ、2つの定義と「強い・弱い」の決まり方を学びます。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">0</span>そもそも「酸」「塩基」って何？</div>
-<div class="read-box"><p>レモンや酢がすっぱいのは「<strong>酸</strong>」の性質です。石けん水が苦くて、手につけるとぬるぬるするのは「<strong>塩基</strong>」の性質です。</p><p>この2つの性質のもとになっているのが、水に溶けたときに出てくる小さなイオン、<span class="red">水素イオン H⁺</span> と <span class="blue">水酸化物イオン OH⁻</span> です。</p></div>
+<div class="read-box"><p>レモンや酢がすっぱいのは「<strong class="rs">酸</strong>」の性質です。石けん水が苦くて、手につけるとぬるぬるするのは「<strong class="rs">塩基</strong>」の性質です。</p><p>この2つの性質のもとになっているのが、水に溶けたときに出てくる小さなイオン、<span class="red rs">水素イオン H⁺</span> と <span class="blue">水酸化物イオン OH⁻</span> です。</p></div>
 <div class="tbl-wrap"><table class="t-table"><tr><th></th><th>酸（さん）</th><th>塩基（えんき）</th></tr>
-<tr><td>もとになるイオン</td><td><span class="red">水素イオン H⁺</span></td><td><span class="blue">水酸化物イオン OH⁻</span></td></tr>
+<tr><td>もとになるイオン</td><td><span class="red rs">水素イオン H⁺</span></td><td><span class="blue">水酸化物イオン OH⁻</span></td></tr>
 <tr><td>味（ごく薄い液）</td><td>すっぱい（酸味）</td><td>苦い</td></tr>
-<tr><td>リトマス紙</td><td><span class="blue">青</span> → <span class="red">赤</span></td><td><span class="red">赤</span> → <span class="blue">青</span></td></tr>
+<tr><td>リトマス紙</td><td><span class="blue rs">青</span> → <span class="red rs">赤</span></td><td><span class="red rs">赤</span> → <span class="blue rs">青</span></td></tr>
 <tr><td>その他</td><td>亜鉛などの金属と反応して H₂ が出る</td><td>手につけるとぬるぬるする</td></tr>
 </table></div>
 <div class="read-box"><p>水の中の H⁺ は、ひとりではいられず水分子とくっついて <strong>オキソニウムイオン H₃O⁺</strong> になっています。式ではふつう、省略して H⁺ と書きます。</p><p>\[\mathrm{H^+ + H_2O \longrightarrow H_3O^+}\]</p></div>
-<div class="read-box"><p>塩基のうち、水に溶けやすいものを特に <strong>アルカリ</strong> といいます（NaOH、KOH、Ca(OH)₂ など）。塩基の性質を <strong>塩基性</strong>（アルカリ性）といいます。</p></div>
+<div class="read-box"><p>塩基のうち、水に溶けやすいものを特に <strong class="rs">アルカリ</strong> といいます（NaOH、KOH、Ca(OH)₂ など）。塩基の性質を <strong class="rs">塩基性</strong>（アルカリ性）といいます。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>リトマス紙の色は「<strong>酸（さん）は赤（あか）</strong>」とセットで覚えましょう。<br>青いリトマス紙を赤くするのが酸、赤いリトマス紙を青くするのが塩基です。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>酸の性質のもとになるイオンはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：OH⁻</button>
@@ -441,7 +476,7 @@ main{padding:20px 14px 0;}
 <tr><td>I⁻</td><td>ヨウ化物イオン</td><td>NH₄⁺</td><td>アンモニウムイオン</td></tr>
 <tr><td>CH₃COO⁻</td><td>酢酸イオン</td><td>H₃O⁺</td><td>オキソニウムイオン</td></tr>
 </table></div>
-<div class="point-box"><span class="label">★ ポイント</span><ul><li>原子1個でできた陰イオンは「<strong>〇〇化物イオン</strong>」と呼びます（Cl⁻ 塩化物イオン、S²⁻ 硫化物イオン）。</li><li>原子がいくつか集まったイオン（NO₃⁻、SO₄²⁻ など）は「化物」をつけず「硝酸イオン」「硫酸イオン」と呼びます。</li></ul></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>原子1個でできた陰イオンは「<strong class="rs">〇〇化物イオン</strong>」と呼びます（Cl⁻ 塩化物イオン、S²⁻ 硫化物イオン）。</li><li>原子がいくつか集まったイオン（NO₃⁻、SO₄²⁻ など）は「化物」をつけず「硝酸イオン」「硫酸イオン」と呼びます。</li></ul></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>SO₄²⁻ の名前は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：硫化物イオン</button>
 <button class="q4-c" data-v="b">イ：硫酸イオン</button>
@@ -460,7 +495,7 @@ main{padding:20px 14px 0;}
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＝ 水に溶けて電離し、H⁺ を生じる物質</strong><br><span class="rule-ex">例）HCl → H⁺ ＋ Cl⁻</span></div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>塩基 ＝ 水に溶けて電離し、OH⁻ を生じる物質</strong><br><span class="rule-ex">例）NaOH → Na⁺ ＋ OH⁻</span></div></div>
 </div></div>
-<div class="read-box"><p>スウェーデンの化学者 <strong>アレニウス</strong> が考えた定義です。わかりやすいのですが、<strong>水に溶けたときのこと</strong>しか説明できないという限界があります。</p></div>
+<div class="read-box"><p>スウェーデンの化学者 <strong class="rs">アレニウス</strong> が考えた定義です。わかりやすいのですが、<strong class="rs">水に溶けたときのこと</strong>しか説明できないという限界があります。</p></div>
 <div class="warn-box"><span class="label">⚠ アレニウスの定義の限界</span><br>アンモニア NH₃ は OH を持っていないのに、水に溶かすと塩基性になります。アレニウスの定義では、これをうまく説明できません。そこで次の「ブレンステッド・ローリーの定義」が生まれました。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>アレニウスの定義で「酸」とはどんな物質か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：H⁺ を受け取る物質</button>
@@ -473,21 +508,21 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>酸と塩基の定義② ブレンステッド・ローリーの定義</div>
 <div class="rule-box"><div class="rule-box-title">【重要】ブレンステッド・ローリーの定義</div><div class="rule-box-body">
-<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＝ H⁺ を<span class="red">与える</span>物質</strong></div></div>
-<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>塩基 ＝ H⁺ を<span class="blue">受け取る</span>物質</strong></div></div>
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>酸 ＝ H⁺ を<span class="red rs">与える</span>物質</strong></div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>塩基 ＝ H⁺ を<span class="blue rs">受け取る</span>物質</strong></div></div>
 </div></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>H⁺ を「<strong>ボール</strong>」だと思ってください。<br>ボールを<strong>投げる人</strong>が「酸」、ボールを<strong>受け取る人</strong>が「塩基」です。<br>同じ水 H₂O でも、相手によって投げる側にも受け取る側にもなります。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>H⁺ を「<strong class="rs">ボール</strong>」だと思ってください。<br>ボールを<strong class="rs">投げる人</strong>が「酸」、ボールを<strong class="rs">受け取る人</strong>が「塩基」です。<br>同じ水 H₂O でも、相手によって投げる側にも受け取る側にもなります。</div>
 <div class="induction"><div class="ind-title">💡 アンモニアを水に溶かすと…</div><div class="ind-body">
-<div class="ind-row"><span>NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻</span><span class="ind-arrow">→</span><span>NH₃ は H₂O から H⁺ を<strong>受け取った</strong> → NH₃ は<span class="blue">塩基</span></span></div>
-<div class="ind-row"><span>同じ反応で H₂O を見ると</span><span class="ind-arrow">→</span><span>H₂O は H⁺ を<strong>与えた</strong>（OH⁻ になった） → H₂O は<span class="red">酸</span></span></div>
+<div class="ind-row"><span>NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻</span><span class="ind-arrow">→</span><span>NH₃ は H₂O から H⁺ を<strong class="rs">受け取った</strong> → NH₃ は<span class="blue rs">塩基</span></span></div>
+<div class="ind-row"><span>同じ反応で H₂O を見ると</span><span class="ind-arrow">→</span><span>H₂O は H⁺ を<strong class="rs">与えた</strong>（OH⁻ になった） → H₂O は<span class="red rs">酸</span></span></div>
 <div class="ind-notice">アレニウスの定義では説明できなかった NH₃ も、「H⁺ を受け取ったから塩基」と説明できます。</div>
 </div></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong>左辺の物質</strong>が、右辺で何になったかを見ます。<br>・H が<strong>1つ減った</strong>（H₂O → OH⁻、CH₃COOH → CH₃COO⁻） → H⁺ を与えた → <span class="red">酸</span><br>・H が<strong>1つ増えた</strong>（H₂O → H₃O⁺、NH₃ → NH₄⁺） → H⁺ を受け取った → <span class="blue">塩基</span></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong class="rs">左辺の物質</strong>が、右辺で何になったかを見ます。<br>・H が<strong class="rs">1つ減った</strong>（H₂O → OH⁻、CH₃COOH → CH₃COO⁻） → H⁺ を与えた → <span class="red rs">酸</span><br>・H が<strong class="rs">1つ増えた</strong>（H₂O → H₃O⁺、NH₃ → NH₄⁺） → H⁺ を受け取った → <span class="blue rs">塩基</span></div>
 <div class="ex-box"><div class="ex-title">【例題】下線の物質は酸・塩基のどちらか</div><div class="ex-q">ア）<u>CH₃COOH</u> ＋ <u>H₂O</u> → CH₃COO⁻ ＋ H₃O⁺<br>イ）<u>NH₃</u> ＋ <u>H₂O</u> → NH₄⁺ ＋ OH⁻<br>ウ）<u>CH₃COO⁻</u> ＋ <u>H₂O</u> → CH₃COOH ＋ OH⁻</div>
 <div class="ex-ans"><div>ア）CH₃COOH → CH₃COO⁻（H が減った）→ <span class="red">酸</span>、H₂O → H₃O⁺（H が増えた）→ <span class="blue">塩基</span></div><div>イ）NH₃ → NH₄⁺（増えた）→ <span class="blue">塩基</span>、H₂O → OH⁻（減った）→ <span class="red">酸</span></div><div>ウ）CH₃COO⁻ → CH₃COOH（増えた）→ <span class="blue">塩基</span>、H₂O → OH⁻（減った）→ <span class="red">酸</span></div></div>
 </div>
 
-<div class="point-box"><span class="label">★ ポイント</span><ul><li>水 H₂O は相手によって<strong>酸にも塩基にもなる</strong>。</li><li>相手が酸（HCl、CH₃COOH など）のとき → 水は塩基（H₃O⁺ になる）</li><li>相手が塩基（NH₃、CO₃²⁻、CH₃COO⁻ など）のとき → 水は酸（OH⁻ になる）</li></ul></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>水 H₂O は相手によって<strong class="rs">酸にも塩基にもなる</strong>。</li><li>相手が酸（HCl、CH₃COOH など）のとき → 水は塩基（H₃O⁺ になる）</li><li>相手が塩基（NH₃、CO₃²⁻、CH₃COO⁻ など）のとき → 水は酸（OH⁻ になる）</li></ul></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NH₃ ＋ H₂O → NH₄⁺ ＋ OH⁻ で、H₂O は何としてはたらいているか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸</button>
 <button class="q4-c" data-v="b">イ：塩基</button>
@@ -506,15 +541,15 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>価数・電離度と「強い」「弱い」</div>
-<div class="read-box"><p><strong>価数</strong>：酸や塩基1つが出すことのできる H⁺ や OH⁻ の数です。</p><p>\[\mathrm{HCl \longrightarrow H^+ + Cl^-}\quad(1\text{価の酸})\qquad \mathrm{H_2SO_4 \longrightarrow 2H^+ + SO_4^{2-}}\quad(2\text{価の酸})\]</p><p>\[\mathrm{NaOH \longrightarrow Na^+ + OH^-}\quad(1\text{価の塩基})\qquad \mathrm{Ca(OH)_2 \longrightarrow Ca^{2+} + 2OH^-}\quad(2\text{価の塩基})\]</p></div>
-<div class="read-box"><p><strong>電離度 α</strong>：溶かした酸（塩基）のうち、電離したものの割合です。</p><p>\[\alpha=\frac{\text{電離した酸（塩基）の物質量}}{\text{溶かした酸（塩基）の物質量}}\qquad(0<\alpha\leqq 1)\]</p><p>α がほぼ 1（ほとんど全部電離）のものを <strong>強酸・強塩基</strong>、α が 1 よりずっと小さいものを <strong>弱酸・弱塩基</strong> といいます。たとえば 0.1mol/L の酢酸の α は約 0.01 です（100個のうち1個しか電離しない）。</p></div>
+<div class="read-box"><p><strong class="rs">価数</strong>：酸や塩基1つが出すことのできる H⁺ や OH⁻ の数です。</p><p>\[\mathrm{HCl \longrightarrow H^+ + Cl^-}\quad(1\text{価の酸})\qquad \mathrm{H_2SO_4 \longrightarrow 2H^+ + SO_4^{2-}}\quad(2\text{価の酸})\]</p><p>\[\mathrm{NaOH \longrightarrow Na^+ + OH^-}\quad(1\text{価の塩基})\qquad \mathrm{Ca(OH)_2 \longrightarrow Ca^{2+} + 2OH^-}\quad(2\text{価の塩基})\]</p></div>
+<div class="read-box"><p><strong class="rs">電離度 α</strong>：溶かした酸（塩基）のうち、電離したものの割合です。</p><p>\[\alpha=\frac{\text{電離した酸（塩基）の物質量}}{\text{溶かした酸（塩基）の物質量}}\qquad(0<\alpha\leqq 1)\]</p><p>α がほぼ 1（ほとんど全部電離）のものを <strong class="rs">強酸・強塩基</strong>、α が 1 よりずっと小さいものを <strong class="rs">弱酸・弱塩基</strong> といいます。たとえば 0.1mol/L の酢酸の α は約 0.01 です（100個のうち1個しか電離しない）。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>電離度は「<strong>クラスで手をあげた人の割合</strong>」のようなものです。<br>強酸は「ほぼ全員が手をあげる（H⁺ を出す）」クラス、弱酸は「100人に1人しか手をあげない」クラスです。</div>
 <div class="tbl-wrap"><table class="t-table"><tr><th>価数</th><th>強酸</th><th>弱酸</th><th>強塩基</th><th>弱塩基</th></tr>
 <tr><td>1</td><td>HCl 塩酸<br>HNO₃ 硝酸</td><td>CH₃COOH 酢酸</td><td>NaOH<br>KOH</td><td>NH₃ アンモニア</td></tr>
 <tr><td>2</td><td>H₂SO₄ 硫酸</td><td>H₂C₂O₄ シュウ酸<br>H₂CO₃ 炭酸<br>H₂S 硫化水素</td><td>Ca(OH)₂<br>Ba(OH)₂</td><td>Cu(OH)₂<br>Zn(OH)₂</td></tr>
 <tr><td>3</td><td>―</td><td>H₃PO₄ リン酸</td><td>―</td><td>Al(OH)₃<br>Fe(OH)₃</td></tr>
 </table></div>
-<div class="point-box"><span class="label">★ 覚えましょう</span><ul><li>強酸は <strong>HCl・HNO₃・H₂SO₄</strong> の3つを覚えれば、ほかは弱酸と考えてよい。</li><li>強塩基は <strong>アルカリ金属（Na・K）とアルカリ土類金属（Ca・Ba）の水酸化物</strong>。それ以外の金属の水酸化物と NH₃ は弱塩基。</li><li>価数と強さは<strong>関係ない</strong>。リン酸 H₃PO₄ は3価でも弱酸、酢酸は1価で弱酸。</li></ul></div>
+<div class="point-box"><span class="label">★ 覚えましょう</span><ul><li>強酸は <strong>HCl・HNO₃・H₂SO₄</strong> の3つを覚えれば、ほかは弱酸と考えてよい。</li><li>強塩基は <strong>アルカリ金属（Na・K）とアルカリ土類金属（Ca・Ba）の水酸化物</strong>。それ以外の金属の水酸化物と NH₃ は弱塩基。</li><li>価数と強さは<strong class="rs">関係ない</strong>。リン酸 H₃PO₄ は3価でも弱酸、酢酸は1価で弱酸。</li></ul></div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body">
 <div class="mb-row"><span class="mb-wrong">✕ 2価の酸だから、1価の酸より強い</span><br><span class="mb-right">○ 強さは電離度で決まる。価数は「何個 H⁺ を出せるか」で、強さとは別</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ NH₃ は OH を持たないから塩基ではない</span><br><span class="mb-right">○ NH₃ は H⁺ を受け取る（水から）ので塩基。弱塩基です</span></div>
@@ -538,12 +573,12 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">5</span>酸性酸化物・塩基性酸化物・両性酸化物</div>
 <div class="tbl-wrap"><table class="t-table"><tr><th></th><th>酸性酸化物</th><th>塩基性酸化物</th><th>両性酸化物</th></tr>
-<tr><td>できている元素</td><td><strong>非金属</strong>の酸化物が多い</td><td><strong>金属</strong>の酸化物が多い</td><td>Al・Zn・Sn・Pb の酸化物</td></tr>
+<tr><td>できている元素</td><td><strong class="rs">非金属</strong>の酸化物が多い</td><td><strong class="rs">金属</strong>の酸化物が多い</td><td>Al・Zn・Sn・Pb の酸化物</td></tr>
 <tr><td>例</td><td>CO₂、SO₂、SO₃、NO₂、SiO₂</td><td>Na₂O、CaO、CuO、Fe₂O₃</td><td>Al₂O₃、ZnO</td></tr>
 <tr><td>水と反応</td><td>酸になる<br>CO₂ ＋ H₂O → H₂CO₃</td><td>塩基になる<br>CaO ＋ H₂O → Ca(OH)₂</td><td>―</td></tr>
-<tr><td>反応する相手</td><td><strong>塩基</strong>と反応<br>CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</td><td><strong>酸</strong>と反応<br>CaO ＋ 2HCl → CaCl₂ ＋ H₂O</td><td>酸とも強塩基とも反応</td></tr>
+<tr><td>反応する相手</td><td><strong class="rs">塩基</strong>と反応<br>CO₂ ＋ 2NaOH → Na₂CO₃ ＋ H₂O</td><td><strong class="rs">酸</strong>と反応<br>CaO ＋ 2HCl → CaCl₂ ＋ H₂O</td><td>酸とも強塩基とも反応</td></tr>
 </table></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>「<strong>非金属</strong>の酸化物 → 酸性」「<strong>金属</strong>の酸化物 → 塩基性」と元素を見て判断します。<br>反応する相手は「<strong>反対の性質のもの</strong>」（酸性酸化物 ↔ 塩基、塩基性酸化物 ↔ 酸）です。</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>「<strong class="rs">非金属</strong>の酸化物 → 酸性」「<strong class="rs">金属</strong>の酸化物 → 塩基性」と元素を見て判断します。<br>反応する相手は「<strong class="rs">反対の性質のもの</strong>」（酸性酸化物 ↔ 塩基、塩基性酸化物 ↔ 酸）です。</div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>アルミ（Al）・亜鉛（Zn）・スズ（Sn）・鉛（Pb）は「<strong>ああすんなり（Al・Zn・Sn・Pb）両方と反応</strong>」と覚えると、両性の元素を思い出せます。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>酸性酸化物はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：CaO</button>
@@ -556,6 +591,21 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：NH₃</button></div><div class="q4-exp">正解は<strong>イ：HCl</strong>。<br>CaO は塩基性酸化物なので<strong>酸</strong>と反応します。CaO ＋ 2HCl → CaCl₂ ＋ H₂O</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>酸の元 ＝ <span class="rs">H⁺</span>（水素イオン）、塩基の元 ＝ <span class="rs">OH⁻</span>（水酸化物イオン）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>酸は青色リトマス紙を<span class="rs">赤</span>に、塩基は赤色リトマス紙を<span class="rs">青</span>に変える<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>水中の H⁺ は水と結びついて <span class="rs">オキソニウムイオン</span> H₃O⁺ になっている<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>アレニウス：酸 ＝ 水に溶けて <span class="rs">H⁺</span> を出す、塩基 ＝ 水に溶けて <span class="rs">OH⁻</span> を出す<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>ブレンステッド・ローリー：酸 ＝ H⁺ を<span class="rs">与える</span>、塩基 ＝ H⁺ を<span class="rs">受け取る</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">価数</span>：1つの酸（塩基）が出せる H⁺（OH⁻）の数<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">電離度</span> α ＝ 電離した物質量 ÷ 溶かした物質量。ほぼ1なら<span class="rs">強酸</span>・強塩基<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>非金属の酸化物 → <span class="rs">酸性</span>酸化物、金属の酸化物 → <span class="rs">塩基性</span>酸化物<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>Al・Zn・Sn・Pb の酸化物は<span class="rs">両性</span>酸化物（「ああすんなり」）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -644,6 +694,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

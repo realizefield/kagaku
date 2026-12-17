@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab5_titr_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,14 +430,20 @@ main{padding:20px 14px 0;}
   <p class="sub">濃度がわからない酸や塩基の濃度を、中和を利用して求める実験が<strong>中和滴定</strong>です。使う器具の名前と洗い方、そして「どの指示薬を使うか」を滴定曲線から判断できるようになりましょう。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和滴定とは</div>
-<div class="read-box"><p><strong>中和滴定</strong>：濃度がわかっている酸（または塩基）の水溶液を使って、濃度がわからない塩基（または酸）の濃度を求める操作です。</p><p>中和の基準にする、濃度が正確にわかっている溶液を <strong>標準溶液</strong> といいます。</p></div>
+<div class="read-box"><p><strong class="rs">中和滴定</strong>：濃度がわかっている酸（または塩基）の水溶液を使って、濃度がわからない塩基（または酸）の濃度を求める操作です。</p><p>中和の基準にする、濃度が正確にわかっている溶液を <strong class="rs">標準溶液</strong> といいます。</p></div>
 <div class="step-calc"><div class="sc-title">📝 中和滴定の流れ（濃度未知の酢酸を、NaOH 水溶液で滴定する例）</div><div class="sc-body">
-<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">標準溶液をつくる：シュウ酸の結晶を正確にはかり、<strong>メスフラスコ</strong>に入れ、標線まで純水を入れる</div></div>
-<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">濃度未知の酢酸を <strong>ホールピペット</strong> で一定量（例 10.0mL）とり、<strong>コニカルビーカー</strong> に入れる。指示薬を加える</div></div>
-<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">NaOH 水溶液を <strong>ビュレット</strong> に入れ、少しずつ滴下する</div></div>
+<div class="sc-step"><span class="sc-num">1</span><div style="flex:1">標準溶液をつくる：シュウ酸の結晶を正確にはかり、<strong class="rs">メスフラスコ</strong>に入れ、標線まで純水を入れる</div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">濃度未知の酢酸を <strong class="rs">ホールピペット</strong> で一定量（例 10.0mL）とり、<strong class="rs">コニカルビーカー</strong> に入れる。指示薬を加える</div></div>
+<div class="sc-step"><span class="sc-num">3</span><div style="flex:1">NaOH 水溶液を <strong class="rs">ビュレット</strong> に入れ、少しずつ滴下する</div></div>
 <div class="sc-step"><span class="sc-num">4</span><div style="flex:1">指示薬の色が変わったところ（中和点）で止め、滴下した体積を読む → 中和の式で濃度を計算<span class="sc-eq">\[1\times c\times\frac{10.0}{1000}=1\times C^{\prime}\times\frac{V^{\prime}}{1000}\]</span></div></div>
 </div></div>
 <div class="point-box"><span class="label">★ ポイント</span><ul><li>シュウ酸 (COOH)₂ は結晶で正確に質量をはかることができ、空気中で変化しないので、標準溶液によく使われる。</li><li>NaOH は空気中の水分を吸ったり（潮解）、CO₂ を吸収したりするので、質量を正確にはかれない。そのため NaOH 水溶液の濃度は、シュウ酸の標準溶液で滴定して決める。</li><li>硫酸（吸湿性）・塩酸（HCl が揮発）・NaOH（CO₂ を吸収）は空気にふれると変化しやすいので、ふつうビュレットに入れて滴定する。</li></ul></div>
@@ -427,14 +462,14 @@ main{padding:20px 14px 0;}
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>器具の名前と洗い方</div>
 <div class="tbl-wrap"><table class="t-table"><tr><th>器具</th><th>使いみち</th><th>ぬれているとき</th><th>加熱して乾燥</th></tr>
-<tr><td>メスフラスコ</td><td>決まった体積（100mL、1L など）の溶液をつくる</td><td>純水でぬれたまま使ってよい</td><td><span class="red">×</span></td></tr>
-<tr><td>ホールピペット</td><td>決まった体積の溶液を正確にはかり取る</td><td><strong>共洗い</strong>してから使う</td><td><span class="red">×</span></td></tr>
-<tr><td>ビュレット</td><td>滴下した溶液の体積をはかる</td><td><strong>共洗い</strong>してから使う</td><td><span class="red">×</span></td></tr>
+<tr><td>メスフラスコ</td><td>決まった体積（100mL、1L など）の溶液をつくる</td><td>純水でぬれたまま使ってよい</td><td><span class="red rs">×</span></td></tr>
+<tr><td>ホールピペット</td><td>決まった体積の溶液を正確にはかり取る</td><td><strong class="rs">共洗い</strong>してから使う</td><td><span class="red rs">×</span></td></tr>
+<tr><td>ビュレット</td><td>滴下した溶液の体積をはかる</td><td><strong class="rs">共洗い</strong>してから使う</td><td><span class="red rs">×</span></td></tr>
 <tr><td>コニカルビーカー</td><td>中和反応をさせる容器</td><td>純水でぬれたまま使ってよい</td><td>○（してもよい）</td></tr>
 </table></div>
-<div class="read-box"><p><strong>共洗い</strong>：器具を、これから中に入れる溶液で数回すすぐことです。</p></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong>【暗記】上から落とすは「共洗い」、下に置くのは「純水」</strong><br>・溶液を<strong>上から落とす</strong>器具（ホールピペット・ビュレット）→ 中に水が残ると溶液がうすまり、濃度が変わってしまう → <span class="red">共洗い</span><br>・溶液を<strong>下で受ける</strong>器具（コニカルビーカー・メスフラスコ）→ 水滴が残っていても、入れた溶質の<strong>物質量は変わらない</strong> → <span class="blue">純水でぬれたままでよい</span>（メスフラスコはどうせ標線まで水を入れる）</div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>オレンジジュースの濃さを調べたいのに、<strong>水でぬれたコップでジュースを量る</strong>と、ジュースがうすまってしまいます。だから量るコップ（ホールピペット・ビュレット）は、先に<strong>同じジュースですすぐ</strong>のです。<br>でも、ジュースを注がれる側のお皿（コニカルビーカー）は、水でぬれていても<strong>ジュースの量そのもの</strong>は変わりません。</div>
+<div class="read-box"><p><strong class="rs">共洗い</strong>：器具を、これから中に入れる溶液で数回すすぐことです。</p></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br><strong>【暗記】上から落とすは「共洗い」、下に置くのは「純水」</strong><br>・溶液を<strong class="rs">上から落とす</strong>器具（ホールピペット・ビュレット）→ 中に水が残ると溶液がうすまり、濃度が変わってしまう → <span class="red rs">共洗い</span><br>・溶液を<strong class="rs">下で受ける</strong>器具（コニカルビーカー・メスフラスコ）→ 水滴が残っていても、入れた溶質の<strong class="rs">物質量は変わらない</strong> → <span class="blue">純水でぬれたままでよい</span>（メスフラスコはどうせ標線まで水を入れる）</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>オレンジジュースの濃さを調べたいのに、<strong>水でぬれたコップでジュースを量る</strong>と、ジュースがうすまってしまいます。だから量るコップ（ホールピペット・ビュレット）は、先に<strong class="rs">同じジュースですすぐ</strong>のです。<br>でも、ジュースを注がれる側のお皿（コニカルビーカー）は、水でぬれていても<strong class="rs">ジュースの量そのもの</strong>は変わりません。</div>
 <div class="warn-box"><span class="label">⚠ 目盛りのある器具は加熱しない</span><br>メスフラスコ・ホールピペット・ビュレットは、加熱すると<strong>ガラスがのびちぢみして目盛りがくるう</strong>ので、加熱して乾燥させてはいけません。</div>
 <div class="ex-box"><div class="ex-title">【例題】次の文の（ア）〜（キ）に適する語句を入れよ。</div><div class="ex-q">中和滴定などで標準溶液を調製する際に、一定体積まで希釈するのに（ア）を用いる。また、一定量の溶液を測り取るのに（イ）、溶液を徐々に滴下するのに（ウ）を用いる。滴定前に、（エ）、コニカルビーカーは純水で濡れていてもよいが、（オ）、（カ）は中に入れる溶液で数回すすぐ必要がある。これを（キ）という。</div>
 <div class="ex-ans"><div>（ア）メスフラスコ　（イ）ホールピペット　（ウ）ビュレット</div><div>「下に置く」のはメスフラスコとコニカルビーカー → （エ）メスフラスコ</div><div>「上から落とす」のはホールピペットとビュレット → （オ）ホールピペット　（カ）ビュレット　（キ）共洗い</div></div>
@@ -462,12 +497,12 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>指示薬</div>
-<div class="read-box"><p>中和点では見た目の変化がないので、<strong>pH によって色が変わる色素（指示薬）</strong>を少し加えて、中和点を知ります。色が変わる pH の範囲を <strong>変色域</strong> といいます。</p></div>
+<div class="read-box"><p>中和点では見た目の変化がないので、<strong>pH によって色が変わる色素（指示薬）</strong>を少し加えて、中和点を知ります。色が変わる pH の範囲を <strong class="rs">変色域</strong> といいます。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】2つの指示薬</div><div class="rule-box-body">
-<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>フェノールフタレイン　変色域 pH 8.0〜9.8</strong><br>酸性側 <strong>無色</strong> → 塩基性側 <span class="red">赤色</span>（塩基性側で変色）</div></div>
-<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>メチルオレンジ　変色域 pH 3.1〜4.4</strong><br>酸性側 <span class="red">赤色</span> → 塩基性側 <strong style="color:#ca8a04">黄色</strong>（酸性側で変色）</div></div>
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>フェノールフタレイン　変色域 pH 8.0〜9.8</strong><br>酸性側 <strong class="rs">無色</strong> → 塩基性側 <span class="red rs">赤色</span>（塩基性側で変色）</div></div>
+<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>メチルオレンジ　変色域 pH 3.1〜4.4</strong><br>酸性側 <span class="red rs">赤色</span> → 塩基性側 <strong style="color:#ca8a04">黄色</strong>（酸性側で変色）</div></div>
 </div></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>フェノールフタレインは<strong>塩基性になると赤くなる</strong>ので、「塩基が来たら<strong>顔が赤くなる</strong>」とイメージしましょう。<br>メチルオレンジは名前のとおりオレンジ色のなかまで、<strong>赤 → 黄</strong>（赤とオレンジと黄色）の間で変わります。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>フェノールフタレインは<strong>塩基性になると赤くなる</strong>ので、「塩基が来たら<strong class="rs">顔が赤くなる</strong>」とイメージしましょう。<br>メチルオレンジは名前のとおりオレンジ色のなかまで、<strong class="rs">赤 → 黄</strong>（赤とオレンジと黄色）の間で変わります。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>フェノールフタレインの、塩基性での色は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：無色</button>
 <button class="q4-c" data-v="b">イ：赤色</button>
@@ -482,7 +517,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>滴定曲線と指示薬の選び方</div>
-<div class="read-box"><p>滴下した量を横軸、混合液の pH を縦軸にとったグラフを <strong>滴定曲線</strong> といいます。中和点の近くで pH が<strong>急に大きく変わる</strong>（ほぼ垂直になる）ところがあります。</p></div>
+<div class="read-box"><p>滴下した量を横軸、混合液の pH を縦軸にとったグラフを <strong class="rs">滴定曲線</strong> といいます。中和点の近くで pH が<strong class="rs">急に大きく変わる</strong>（ほぼ垂直になる）ところがあります。</p></div>
 <div class="fig-row"><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="300" height="230" fill="#fff"/>
 <line x1="40" y1="196.0" x2="288" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -666,13 +701,13 @@ main{padding:20px 14px 0;}
 </svg><figcaption>酢酸をアンモニア水で滴定</figcaption></figure></div>
 <div class="read-box"><p>どの図も、0.1mol/L の酸 25mL に 0.1mol/L の塩基を加えたときの曲線です（色の帯は指示薬の変色域）。</p></div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>組み合わせ</th><th>中和点の液性</th><th>pH が急に変わる範囲</th><th>使える指示薬</th></tr>
-<tr><td>強酸＋強塩基</td><td>中性（pH 7）</td><td>酸性側〜塩基性側まで広い</td><td>フェノールフタレイン・メチルオレンジ<strong>どちらも可</strong></td></tr>
-<tr><td>弱酸＋強塩基</td><td><span class="blue">塩基性</span></td><td>塩基性側</td><td><strong>フェノールフタレイン</strong></td></tr>
-<tr><td>強酸＋弱塩基</td><td><span class="red">酸性</span></td><td>酸性側</td><td><strong>メチルオレンジ</strong></td></tr>
-<tr><td>弱酸＋弱塩基</td><td>ほぼ中性</td><td>急な変化がない</td><td>どちらも<strong>使えない</strong>（測定不能）</td></tr>
+<tr><td>強酸＋強塩基</td><td>中性（pH 7）</td><td>酸性側〜塩基性側まで広い</td><td>フェノールフタレイン・メチルオレンジ<strong class="rs">どちらも可</strong></td></tr>
+<tr><td>弱酸＋強塩基</td><td><span class="blue rs">塩基性</span></td><td>塩基性側</td><td><strong class="rs">フェノールフタレイン</strong></td></tr>
+<tr><td>強酸＋弱塩基</td><td><span class="red rs">酸性</span></td><td>酸性側</td><td><strong class="rs">メチルオレンジ</strong></td></tr>
+<tr><td>弱酸＋弱塩基</td><td>ほぼ中性</td><td>急な変化がない</td><td>どちらも<strong class="rs">使えない</strong>（測定不能）</td></tr>
 </table></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>中和点の液性は、<strong>できる塩の液性</strong>と同じです（単元3）。<br>・酢酸＋NaOH → CH₃COONa（弱酸＋強塩基の塩）→ 塩基性 → 塩基性側で変色する<strong>フェノールフタレイン</strong><br>・塩酸＋NH₃ → NH₄Cl（強酸＋弱塩基の塩）→ 酸性 → 酸性側で変色する<strong>メチルオレンジ</strong><br>指示薬は「<strong>強いほうの名前に合わせる</strong>」と覚えてもよい（強塩基 → フェノールフタレイン、強酸 → メチルオレンジ）。</div>
-<div class="point-box"><span class="label">👀 グラフの読み方</span><ul><li>グラフの<strong>スタートの pH</strong> を見る：低い（酸性）→ 酸に塩基を加えている。高い（塩基性）→ 塩基に酸を加えている。</li><li>スタートが pH 1 付近なら強酸、pH 3 付近なら弱酸。スタートが pH 13 付近なら強塩基、pH 11 付近なら弱塩基。</li><li><strong>中和点の体積</strong>は中和の式で計算する（2価の酸なら半分ですむ）。</li></ul></div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>中和点の液性は、<strong class="rs">できる塩の液性</strong>と同じです（単元3）。<br>・酢酸＋NaOH → CH₃COONa（弱酸＋強塩基の塩）→ 塩基性 → 塩基性側で変色する<strong class="rs">フェノールフタレイン</strong><br>・塩酸＋NH₃ → NH₄Cl（強酸＋弱塩基の塩）→ 酸性 → 酸性側で変色する<strong class="rs">メチルオレンジ</strong><br>指示薬は「<strong>強いほうの名前に合わせる</strong>」と覚えてもよい（強塩基 → フェノールフタレイン、強酸 → メチルオレンジ）。</div>
+<div class="point-box"><span class="label">👀 グラフの読み方</span><ul><li>グラフの<strong class="rs">スタートの pH</strong> を見る：低い（酸性）→ 酸に塩基を加えている。高い（塩基性）→ 塩基に酸を加えている。</li><li>スタートが pH 1 付近なら強酸、pH 3 付近なら弱酸。スタートが pH 13 付近なら強塩基、pH 11 付近なら弱塩基。</li><li><strong class="rs">中和点の体積</strong>は中和の式で計算する（2価の酸なら半分ですむ）。</li></ul></div>
 <div class="ex-box"><div class="ex-title">【例題】0.10mol/L のアンモニア水 10mL に 0.10mol/L の硫酸を滴下していった。このときの pH 変化を表すグラフとして最も適当なものを①〜④から選べ。</div><div class="ex-q"><div class="fig-row"><figure class="fig small"><svg viewBox="0 0 210 160" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="210" height="160" fill="#fff"/>
 <line x1="34" y1="128.0" x2="200" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -833,6 +868,21 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：どちらも使えない</button></div><div class="q4-exp">正解は<strong>ウ：どちらでもよい</strong>。<br>強酸＋強塩基は pH が大きく変わる範囲が広いので、<strong>どちらでもよい</strong>。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li><span class="rs">中和滴定</span>：濃度がわかっている溶液で、濃度のわからない酸・塩基の濃度を求める<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>濃度が正確にわかっている溶液 ＝ <span class="rs">標準溶液</span>（<span class="rs">シュウ酸</span>がよく使われる）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">メスフラスコ</span>：決まった体積の溶液を作る（濡れたままでよい）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">ホールピペット</span>：一定体積を正確に取る　／　<span class="rs">ビュレット</span>：滴下した体積を測る（どちらも<span class="rs">共洗い</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">コニカルビーカー</span>：中和させる容器（濡れたままでよい）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>フェノールフタレイン：変色域 pH <span class="rs">8.0〜9.8</span>、無色 → <span class="rs">赤</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>メチルオレンジ：変色域 pH <span class="rs">3.1〜4.4</span>、赤 → <span class="rs">黄</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>弱酸 ＋ 強塩基 → <span class="rs">フェノールフタレイン</span>　／　強酸 ＋ 弱塩基 → <span class="rs">メチルオレンジ</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸 ＋ 強塩基は<span class="rs">どちらも</span>使える。弱酸 ＋ 弱塩基は使えない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -921,6 +971,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>
