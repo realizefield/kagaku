@@ -105,6 +105,52 @@ body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic UI',Meir
 .modal-close{font-family:inherit;font-size:.9em;font-weight:700;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;border-radius:50px;padding:11px 32px;cursor:pointer}
 canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none}
 @media(max-width:480px){.unit-title{font-size:.9rem}.sec-grid{grid-template-columns:1fr}.sc-btn{font-size:.73rem;padding:7px 2px}}
+
+/* ===== 一覧スタイル（「化学基礎これだけは」と同じ見た目） ===== */
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--blue:#1a3a6b;--muted:#6b7a99;--border:#d8d3c8}
+body{background:var(--paper);color:var(--ink)}
+.top-header{background:var(--ink)}
+.summary-bar{background:rgba(255,255,255,.08)}
+.tab-nav{border-bottom-color:var(--border)}
+.tnav{border-color:var(--border)}
+.tnav.on{background:var(--blue);border-color:var(--blue)}
+.wrap{max-width:760px}
+.welcome-box,.how-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.welcome-box .wel-title,.how-box b{font-size:1rem;font-weight:800;color:var(--ink)}
+.welcome-box .wel-body{color:var(--muted);font-size:.88rem;line-height:1.8}
+.how-box ol{margin:8px 0 0 1.4em;font-size:.92rem;line-height:1.9}
+.progress-wrap{background:var(--card);border-color:var(--border)}
+.progress-lbl,.progress-pct{color:var(--blue)}
+.progress-bar-bg{background:#e8e3d8}
+.progress-bar-fill{background:linear-gradient(90deg,var(--gold),#f0c040)}
+.unit{background:transparent;border:none;box-shadow:none;border-radius:0;margin-bottom:8px;overflow:visible}
+.unit-hd,.unit-hd[class*="ch-"]{background:none!important;color:var(--blue);padding:4px 0 4px 10px;border-left:6px solid var(--gold);margin:18px 0 10px}
+.unit-num{background:none;padding:0;font-size:1.05rem;color:var(--blue)}
+.unit-title{font-size:1.05rem;color:var(--blue)}
+.unit-badge{display:none}
+.unit-body{padding:0}
+.group-label{display:none}
+.sec-grid{display:block;margin:0}
+.sec-card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.sec-card:hover{transform:none;box-shadow:none;border-color:var(--gold)}
+.row-hd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.r-no{font-size:1.5em;font-weight:700;color:var(--gold);min-width:2em;text-align:center}
+.r-body{flex:1;min-width:0}
+.r-t{font-weight:700;font-size:1rem;line-height:1.5}
+.r-s{font-size:.8em;color:var(--muted);line-height:1.5}
+.row-hd .sc-status{font-size:.75em;border-radius:20px;padding:2px 10px;border:none;background:#eee;color:var(--muted)}
+.row-hd .sc-status.done{background:#dcfce7;color:#15803d}
+.row-hd .sc-status.partial{background:#fef3c7;color:#92400e}
+.row-hd .sc-status.studying{background:#dbeafe;color:#1d4ed8}
+.r-arrow{color:var(--muted);font-size:.8em;transition:.2s}
+.sec-card.open .r-arrow{transform:rotate(180deg)}
+.row-open{display:none;border-top:1px dashed var(--border);padding-bottom:4px}
+.sec-card.open .row-open{display:block}
+.row-open .sc-meta{background:none;border:none;padding:8px 16px 0}
+.row-open .sc-btn-row,.row-open .abc-row{padding-left:16px;padding-right:16px}
+.sec-card.s-a{border-color:#16a34a}.sec-card.s-b{border-color:#d97706}.sec-card.s-c{border-color:#dc2626}
+.record-wrap{background:var(--card);border-color:var(--border)}
+@media(max-width:480px){.r-no{font-size:1.25em;min-width:1.6em}.row-hd{gap:8px;padding:12px}}
 </style>
 </head>
 <body>
@@ -128,12 +174,15 @@ canvas#cnf{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:
 
 <div class="tab-sec on" id="tab-units">
   <div class="welcome-box">
-    <div class="wel-title">🌱 化学基礎へようこそ</div>
-    <div class="wel-body">
-      焦らなくて大丈夫です。今日は「これだけやろう」と思える1つの単元から始めてみてください。<br>
-      各カードには「📖 学習」「🎯 演習」「🌱 発展」などのボタンがあります。学習後、下の「A・B・C」で理解度を記録すると、あなただけの学習の記録が残ります。
-    </div>
+    <div class="wel-title">化学基礎　単元表</div>
+    <div class="wel-body">焦らなくて大丈夫です。今日は「これだけやろう」と思える1つの単元から始めてみてください。単元をタップすると「学習」「演習」のボタンが出ます。学習のあと「A・B・C」で理解度を記録すると、あなただけの学習の記録が残ります。</div>
   </div>
+  <div class="how-box"><b>🔰 使い方</b><ol>
+    <li>単元をえらぶ（タップするとボタンが開きます）</li>
+    <li>📖 学習：【解説】を聞いて、🔴 赤シートで大事な言葉を覚える</li>
+    <li>✏️ 4択の確認テストに答える</li>
+    <li>🎯 演習で練習し、A・B・C で理解度を記録する</li>
+  </ol></div>
 
   <div class="progress-wrap">
     <div class="progress-lbl">📊 全体の習熟度</div>
@@ -775,31 +824,32 @@ function setGrade(id,g){
 function buildCards(){
   // 保存されたページに残っている古いカードを消してから作り直す（カードの重複を防ぐ）
   document.querySelectorAll('.sec-grid').forEach(g=>{g.innerHTML='';});
+  let no=0;
   UNITS.forEach(u=>{
     const grid=document.getElementById('grid-'+u.group);
     if(!grid){console.warn('grid not found:',u.group);return;}
+    const mark=(u.group==='hatten')?'🌱':String(++no);
     const el=document.createElement('div');
     el.className='sec-card'; el.dataset.id=u.id;
     const btnHtml=u.btns.map(b=>`<a href="${b.href}" class="sc-btn ${b.cls}" onclick="incCount('${u.id}')">${b.label}</a>`).join('');
     el.innerHTML=`
-      <div class="sc-hd">
-        <span class="sc-num">${u.num}</span>
-        <span class="sc-title">${u.title}</span>
-        <span class="sc-status" id="st-${u.id}">未学習</span>
+      <div class="row-hd" onclick="this.parentNode.classList.toggle('open')">
+        <span class="r-no">${mark}</span>
+        <div class="r-body"><div class="r-t">${u.title}</div><div class="r-s">${u.sub.join('・')}</div></div>
+        <span class="sc-status" id="st-${u.id}">未学習</span><span class="r-arrow">▼</span>
       </div>
-      <div class="sc-body">
-        <ul class="sc-topics">${u.sub.map(s=>`<li>${s}</li>`).join('')}</ul>
-      </div>
-      <div class="sc-meta">
-        <div class="sc-meta-item">📖 学習回数 <span class="sc-meta-val" id="cnt-${u.id}">0</span></div>
-        <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-${u.id}">─</span></div>
-      </div>
-      <div class="sc-btn-row">${btnHtml}</div>
-      <div class="abc-row">
-        <span class="abc-lbl">理解度:</span>
-        <button class="abc-btn abc-a" onclick="rate('${u.id}','a',this)">A 完璧</button>
-        <button class="abc-btn abc-b" onclick="rate('${u.id}','b',this)">B 良好</button>
-        <button class="abc-btn abc-c" onclick="rate('${u.id}','c',this)">C 要復習</button>
+      <div class="row-open">
+        <div class="sc-meta">
+          <div class="sc-meta-item">📖 学習回数 <span class="sc-meta-val" id="cnt-${u.id}">0</span></div>
+          <div class="sc-meta-item">📅 最終日 <span class="sc-meta-val" id="last-${u.id}">─</span></div>
+        </div>
+        <div class="sc-btn-row">${btnHtml}</div>
+        <div class="abc-row">
+          <span class="abc-lbl">理解度:</span>
+          <button class="abc-btn abc-a" onclick="rate('${u.id}','a',this)">A 完璧</button>
+          <button class="abc-btn abc-b" onclick="rate('${u.id}','b',this)">B 良好</button>
+          <button class="abc-btn abc-c" onclick="rate('${u.id}','c',this)">C 要復習</button>
+        </div>
       </div>`;
     grid.appendChild(el);
   });
