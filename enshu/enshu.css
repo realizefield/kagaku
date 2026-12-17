@@ -1,0 +1,42 @@
+/* 演習ページ：4択 ／ 赤シート 切りかえ */
+.es-bar{max-width:1050px;margin:0 auto;background:#fffefb;border:1.5px solid #d9cfb8;border-radius:12px;padding:10px 12px;box-shadow:0 2px 6px rgba(0,0,0,.06);font-family:'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;}
+.es-bar.es-sticky{position:sticky;top:0;z-index:900;margin-bottom:14px;}
+.es-modes{display:flex;gap:8px;}
+.es-mode{flex:1;padding:10px 6px;border-radius:10px;border:2px solid #c8c0ad;background:#f6f3ec;color:#555;font-weight:bold;font-size:1rem;cursor:pointer;font-family:inherit;}
+.es-mode.on.q{background:#1a3a6b;border-color:#1a3a6b;color:#fff;}
+.es-mode.on.r{background:#d32f2f;border-color:#d32f2f;color:#fff;}
+.es-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;font-size:.88rem;color:#444;}
+.es-score{font-weight:bold;}
+.es-score b{color:#1a3a6b;font-size:1.1em;}
+.es-acts{display:flex;gap:6px;flex-wrap:wrap;}
+.es-act{padding:6px 12px;border-radius:8px;border:1.5px solid #bbb;background:#fff;font-size:.85rem;font-weight:bold;cursor:pointer;font-family:inherit;color:#333;}
+.es-help{font-size:.8rem;color:#777;margin-top:6px;line-height:1.5;}
+.es-done{margin-top:8px;padding:8px 10px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-weight:bold;text-align:center;display:none;}
+.es-done.show{display:block;}
+
+/* 空欄 */
+.es-b{cursor:pointer !important;user-select:none;-webkit-user-select:none;position:relative;}
+.es-b.es-q{background:#fff9c4 !important;border:2px dashed #1a3a6b !important;color:#1a3a6b !important;}
+.es-b.es-q.es-open{background:#dbe7ff !important;border-style:solid !important;}
+.es-b.es-ok{background:#d4edda !important;border:2px solid #2e7d32 !important;color:#155724 !important;cursor:default !important;}
+.es-b.es-ok::after{content:" ✓";font-size:.8em;}
+.es-b.es-ng{animation:esShake .35s;}
+@keyframes esShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* 赤シート */
+.es-b.es-rs{background:#e53935 !important;color:#e53935 !important;border:2px solid #c62828 !important;}
+.es-b.es-rs.es-peek{background:#fff !important;color:#d32f2f !important;border:2px solid #e53935 !important;}
+.es-b.es-rs.es-maru{background:#fff !important;color:#d32f2f !important;border:2px solid #2e7d32 !important;}
+.es-b.es-rs.es-maru::after{content:" ○";color:#2e7d32;font-size:.8em;}
+.es-b.es-rs.es-batsu{background:#fff3e0 !important;color:#d32f2f !important;border:2px solid #ef6c00 !important;}
+.es-b.es-rs.es-batsu::after{content:" ×";color:#ef6c00;font-size:.8em;}
+
+/* 4択ポップ */
+.es-pop{position:absolute;z-index:10000;background:#fff;border:2px solid #1a3a6b;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(320px,92vw);font-family:'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;}
+.es-pop.r{border-color:#d32f2f;grid-template-columns:1fr 1fr;}
+.es-pop .es-ttl{grid-column:1/-1;font-size:.78rem;color:#666;text-align:center;}
+.es-c{padding:12px 6px;border-radius:9px;border:1.5px solid #9fb3d6;background:#f3f7ff;font-size:1rem;font-weight:bold;color:#1a3a6b;cursor:pointer;font-family:inherit;min-height:48px;word-break:break-all;}
+.es-c.ng{background:#fde2e2;border-color:#e57373;color:#b71c1c;text-decoration:line-through;cursor:default;}
+.es-c.maru{background:#e8f5e9;border-color:#66bb6a;color:#1b5e20;}
+.es-c.batsu{background:#fff3e0;border-color:#ffa726;color:#e65100;}
+.es-bar.es-used .es-help{display:none;}
