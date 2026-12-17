@@ -404,8 +404,37 @@ main{padding:20px 14px 0;}
 .big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
 .t-table.left td{text-align:left;}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol1_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -414,6 +443,12 @@ main{padding:20px 14px 0;}
   <p class="sub">原子1個はとても軽いので、化学では「比べた値」で重さを表します。原子量・分子量・式量は、このあとの物質量（mol）の計算に毎回使う大切な数です。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit" id="u1">
 <div class="unit-title"><span class="num">1</span>化学反応の法則</div>
@@ -437,7 +472,7 @@ main{padding:20px 14px 0;}
 </div>
 <div class="unit" id="u2">
 <div class="unit-title"><span class="num">2</span>相対質量と原子量</div>
-<div class="read-box"><p>原子1個の質量はとても小さい（炭素原子1個で 1.99×10⁻²³g）ので、そのままでは計算しにくいです。そこで、<strong>質量数12の炭素原子 ¹²C を「12」</strong>と決めて、ほかの原子の質量を比べた値で表します。これを<strong>相対質量</strong>といいます。比なので単位はありません。</p><p>自然界の元素には、いくつかの同位体が決まった割合でまざっています。それぞれの同位体の相対質量に存在する割合をかけて平均した値を<strong>原子量</strong>といいます。</p></div>
+<div class="read-box"><p>原子1個の質量はとても小さい（炭素原子1個で 1.99×10⁻²³g）ので、そのままでは計算しにくいです。そこで、<strong>質量数12の炭素原子 ¹²C を「12」</strong>と決めて、ほかの原子の質量を比べた値で表します。これを<strong class="rs">相対質量</strong>といいます。比なので単位はありません。</p><p>自然界の元素には、いくつかの同位体が決まった割合でまざっています。それぞれの同位体の相対質量に存在する割合をかけて平均した値を<strong class="rs">原子量</strong>といいます。</p></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子量の求め方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>原子量 ＝（同位体の相対質量 × 存在比）の合計</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">％のときは 100 でわって使う</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">原子量には単位がない</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題1】塩素には相対質量35.0の ³⁵Cl が75.0％、相対質量37.0の ³⁷Cl が25.0％ある。塩素の原子量を求めよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans">\[35.0\times\frac{75.0}{100}+37.0\times\frac{25.0}{100}=26.25+9.25=35.5\]<div>答え　<span class="ans">35.5</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題2】ホウ素は ¹⁰B（相対質量10.0）と ¹¹B（相対質量11.0）からなり、原子量は10.8である。¹⁰B の存在比（％）を求めよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>¹⁰B を x％ とすると、¹¹B は (100－x)％</div>\[10.0\times\frac{x}{100}+11.0\times\frac{100-x}{100}=10.8\]<div>両辺に100をかけて 10x＋1100－11x＝1080 → x＝20</div><div>答え　<span class="ans">20％</span></div></div></div>
@@ -457,13 +492,13 @@ main{padding:20px 14px 0;}
 </div>
 <div class="unit" id="u3">
 <div class="unit-title"><span class="num">3</span>分子量と式量</div>
-<div class="read-box"><p>分子をつくっている原子の原子量を全部たした値を<strong>分子量</strong>といいます。</p><p>塩化ナトリウム NaCl や金属の鉄 Fe のように、分子がない物質は<strong>組成式</strong>（元素の数の比で表した式）で表します。組成式やイオン式にふくまれる原子の原子量をたした値を<strong>式量</strong>といいます。</p></div>
+<div class="read-box"><p>分子をつくっている原子の原子量を全部たした値を<strong class="rs">分子量</strong>といいます。</p><p>塩化ナトリウム NaCl や金属の鉄 Fe のように、分子がない物質は<strong class="rs">組成式</strong>（元素の数の比で表した式）で表します。組成式やイオン式にふくまれる原子の原子量をたした値を<strong class="rs">式量</strong>といいます。</p></div>
 <div class="tbl-wrap"><table class="t-table"><tr><th>元素</th><th>原子量</th><th>元素</th><th>原子量</th><th>元素</th><th>原子量</th></tr><tr><td>H</td><td>1.0</td><td>Na</td><td>23</td><td>K</td><td>39</td></tr><tr><td>He</td><td>4.0</td><td>Mg</td><td>24</td><td>Ca</td><td>40</td></tr><tr><td>C</td><td>12</td><td>Al</td><td>27</td><td>Fe</td><td>56</td></tr><tr><td>N</td><td>14</td><td>P</td><td>31</td><td>Cu</td><td>63.5</td></tr><tr><td>O</td><td>16</td><td>S</td><td>32</td><td>Ag</td><td>108</td></tr><tr><td></td><td></td><td>Cl</td><td>35.5</td><td></td><td></td></tr></table></div>
-<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子量・分子量・式量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>原子量</strong>＝同位体の相対質量に存在比をかけた平均値</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>分子量</strong>＝分子をつくる原子の原子量の和（例：H₂O＝1×2＋16＝18）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>式量</strong>＝組成式やイオン式の原子量の和（例：NaCl＝23＋35.5＝58.5、イオンの電子の質量は無視してよい）</div></div></div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】原子量・分子量・式量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong class="rs">原子量</strong>＝同位体の相対質量に存在比をかけた平均値</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong class="rs">分子量</strong>＝分子をつくる原子の原子量の和（例：H₂O＝1×2＋16＝18）</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong class="rs">式量</strong>＝組成式やイオン式の原子量の和（例：NaCl＝23＋35.5＝58.5、イオンの電子の質量は無視してよい）</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題3】分子量・式量を求めよ。(1) 硫酸 H₂SO₄　(2) 硫酸ナトリウム Na₂SO₄</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>(1) H₂SO₄＝1×2＋32＋16×4＝<strong>98</strong></div><div>(2) Na₂SO₄＝23×2＋32＋16×4＝<strong>142</strong></div><div>答え　<span class="ans">(1) 98　(2) 142</span></div></div></div>
-<div class="read-box"><p>空気は窒素 N₂ が約80％、酸素 O₂ が約20％です。平均すると 28×0.80＋32×0.20＝28.8 ≒ <strong>29</strong>。これを<strong>空気の平均分子量</strong>といいます。分子量が29より大きい気体は空気より重く、小さい気体は軽いです。</p></div>
-<div class="point-box"><span class="label">★ 空気より重い？軽い？</span><ul><li>重い：CO₂（44）、Cl₂（71）、SO₂（64）</li><li>軽い：NH₃（17）、CH₄（16）、H₂（2）</li><li>覚え方：「空気は<strong>ふく</strong>（29）」</li></ul></div>
-<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ Cl₂ の分子量は 35.5</span><br><span class="mb-right">○ Cl₂ は原子2個なので 35.5×2＝<strong>71</strong></span></div><div class="mb-row"><span class="mb-wrong">✕ H₂SO₄＝1＋32＋16＝49</span><br><span class="mb-right">○ 小さい数字（個数）をかけ忘れない。1×2＋32＋16×4＝98</span></div></div></div>
+<div class="read-box"><p>空気は窒素 N₂ が約80％、酸素 O₂ が約20％です。平均すると 28×0.80＋32×0.20＝28.8 ≒ <strong class="rs">29</strong>。これを<strong class="rs">空気の平均分子量</strong>といいます。分子量が29より大きい気体は空気より重く、小さい気体は軽いです。</p></div>
+<div class="point-box"><span class="label">★ 空気より重い？軽い？</span><ul><li>重い：CO₂（44）、Cl₂（71）、SO₂（64）</li><li>軽い：NH₃（17）、CH₄（16）、H₂（2）</li><li>覚え方：「空気は<strong class="rs">ふく</strong>（29）」</li></ul></div>
+<div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ Cl₂ の分子量は 35.5</span><br><span class="mb-right">○ Cl₂ は原子2個なので 35.5×2＝<strong class="rs">71</strong></span></div><div class="mb-row"><span class="mb-wrong">✕ H₂SO₄＝1＋32＋16＝49</span><br><span class="mb-right">○ 小さい数字（個数）をかけ忘れない。1×2＋32＋16×4＝98</span></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>二酸化炭素 CO₂ の分子量はいくつか。（C＝12, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：28</button>
 <button class="q4-c" data-v="b">イ：44</button>
@@ -483,6 +518,20 @@ main{padding:20px 14px 0;}
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>質量保存の法則 ＝ <span class="rs">ラボアジエ</span>　／　定比例の法則 ＝ <span class="rs">プルースト</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>倍数比例の法則・原子説 ＝ <span class="rs">ドルトン</span>　／　気体反応の法則 ＝ <span class="rs">ゲーリュサック</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>同温・同圧・同体積の気体には同じ数の分子 ＝ <span class="rs">アボガドロ</span>の分子説<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>¹²C を <span class="rs">12</span> として比べた原子の質量 ＝ <span class="rs">相対質量</span>（単位なし）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">原子量</span> ＝（同位体の相対質量 × 存在比）の合計<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">分子量</span> ＝ 分子の原子量の和（例：H₂O ＝ <span class="rs">18</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">式量</span> ＝ 組成式・イオン式の原子量の和（例：NaCl ＝ <span class="rs">58.5</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>空気の平均分子量は約 <span class="rs">29</span>。これより大きい気体は空気より<span class="rs">重い</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -574,5 +623,98 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
 </body>
 </html>

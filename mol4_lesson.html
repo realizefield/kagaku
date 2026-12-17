@@ -404,8 +404,37 @@ main{padding:20px 14px 0;}
 .big-eq{display:block;text-align:center;font-weight:800;font-size:1.05em;color:#1e40af;background:#fff;border:1.5px dashed #93c5fd;border-radius:8px;padding:6px 10px;margin:6px 0;}
 .t-table.left td{text-align:left;}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol4_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -414,12 +443,18 @@ main{padding:20px 14px 0;}
   <p class="sub">化学反応式は「原子の数あわせ」です。目算法と未定係数法の2つのやり方を身につければ、どんな反応式も書けるようになります。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit" id="u1">
 <div class="unit-title"><span class="num">1</span>化学反応式とは</div>
-<div class="read-box"><p>化学変化を化学式を使って表した式を<strong>化学反応式</strong>（反応式）といいます。</p><p>反応の前後で原子がなくなったり、新しく生まれたりはしません（原子の組み合わせが変わるだけ）。だから、<strong>左辺と右辺で、それぞれの原子の数が等しく</strong>なるように係数をつけます。</p></div>
-<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】化学反応式の書き方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">左辺に<strong>反応する物質</strong>（反応物）、右辺に<strong>できる物質</strong>（生成物）の化学式を書き、→で結ぶ</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の原子の数が等しくなるように<strong>係数</strong>をつける</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">係数は<strong>いちばん簡単な整数</strong>にする。1は書かない</div></div></div></div>
-<div class="point-box"><span class="label">★ 係数の求め方は2通り</span><ul><li><strong>目算法</strong>：いちばん複雑な物質の係数を1として、順に合わせる（燃焼の式に便利）</li><li><strong>未定係数法</strong>：係数を a, b, c… とおいて連立方程式で解く（複雑な式に便利）</li></ul></div>
+<div class="read-box"><p>化学変化を化学式を使って表した式を<strong class="rs">化学反応式</strong>（反応式）といいます。</p><p>反応の前後で原子がなくなったり、新しく生まれたりはしません（原子の組み合わせが変わるだけ）。だから、<strong>左辺と右辺で、それぞれの原子の数が等しく</strong>なるように係数をつけます。</p></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】化学反応式の書き方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">左辺に<strong class="rs">反応する物質</strong>（反応物）、右辺に<strong class="rs">できる物質</strong>（生成物）の化学式を書き、→で結ぶ</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の原子の数が等しくなるように<strong class="rs">係数</strong>をつける</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">係数は<strong class="rs">いちばん簡単な整数</strong>にする。1は書かない</div></div></div></div>
+<div class="point-box"><span class="label">★ 係数の求め方は2通り</span><ul><li><strong class="rs">目算法</strong>：いちばん複雑な物質の係数を1として、順に合わせる（燃焼の式に便利）</li><li><strong class="rs">未定係数法</strong>：係数を a, b, c… とおいて連立方程式で解く（複雑な式に便利）</li></ul></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>化学反応式で、両辺で必ず等しくなるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：分子の数</button>
 <button class="q4-c" data-v="b">イ：それぞれの原子の数</button>
@@ -432,7 +467,7 @@ main{padding:20px 14px 0;}
 <div class="unit-title"><span class="num">2</span>目算法（燃焼の反応式）</div>
 <div class="read-box"><p>C・H（・O）でできた物質が完全燃焼すると、<strong>二酸化炭素 CO₂ と水 H₂O</strong> ができます。</p></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題1】エタン C₂H₆ の完全燃焼の化学反応式を書け。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 反応物と生成物を書く：C₂H₆ ＋ O₂ → CO₂ ＋ H₂O</div><div>② C₂H₆ の係数を1として、C と H を合わせる：C₂H₆ ＋ O₂ → <strong>2</strong>CO₂ ＋ <strong>3</strong>H₂O</div><div>③ 右辺の O は 2×2＋3＝7個。O₂ の係数は 7/2：C₂H₆ ＋ <strong>7/2</strong>O₂ → 2CO₂ ＋ 3H₂O</div><div>④ 分数をなくすため両辺を2倍：2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</div><div>答え　<span class="ans">2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</span></div></div></div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>燃焼の式は <strong>C → H → O</strong> の順に合わせます。O はいちばん最後。O₂ の係数が分数になったら、全体を2倍します。</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>燃焼の式は <strong class="rs">C → H → O</strong> の順に合わせます。O はいちばん最後。O₂ の係数が分数になったら、全体を2倍します。</div>
 <div class="tbl-wrap"><table class="t-table left"><tr><th>燃える物質</th><th>完全燃焼の化学反応式</th></tr><tr><td>メタン CH₄</td><td>CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</td></tr><tr><td>プロパン C₃H₈</td><td>C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O</td></tr><tr><td>エチレン C₂H₄</td><td>C₂H₄ ＋ 3O₂ → 2CO₂ ＋ 2H₂O</td></tr><tr><td>アセチレン C₂H₂</td><td>2C₂H₂ ＋ 5O₂ → 4CO₂ ＋ 2H₂O</td></tr><tr><td>エタノール C₂H₅OH</td><td>C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O</td></tr><tr><td>メタノール CH₃OH</td><td>2CH₃OH ＋ 3O₂ → 2CO₂ ＋ 4H₂O</td></tr></table></div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ エタノールの O を数え忘れる</span><br><span class="mb-right">○ C₂H₅OH の中にも O が1個ある。右辺の O（7個）から 1個引いて、O₂ は 3個</span></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
@@ -468,9 +503,9 @@ main{padding:20px 14px 0;}
 </div>
 <div class="unit" id="u4">
 <div class="unit-title"><span class="num">4</span>イオン反応式</div>
-<div class="read-box"><p>水溶液中のイオンが関係する反応では、<strong>反応にかかわらないイオンを除いて</strong>、かかわるイオンだけで表すことがあります。これを<strong>イオン反応式</strong>といいます。</p></div>
+<div class="read-box"><p>水溶液中のイオンが関係する反応では、<strong>反応にかかわらないイオンを除いて</strong>、かかわるイオンだけで表すことがあります。これを<strong class="rs">イオン反応式</strong>といいます。</p></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題4】AgNO₃ ＋ NaCl → AgCl↓ ＋ NaNO₃ をイオン反応式にせよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 水溶液中のイオンで書く：Ag⁺ ＋ NO₃⁻ ＋ Na⁺ ＋ Cl⁻ → AgCl ＋ Na⁺ ＋ NO₃⁻</div><div>② 両辺で変わらない Na⁺ と NO₃⁻ を消す</div><div>答え　<span class="ans">Ag⁺ ＋ Cl⁻ → AgCl</span></div></div></div>
-<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオン反応式のきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">両辺の<strong>原子の数</strong>が等しい</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の<strong>電荷の合計</strong>も等しい</div></div></div></div>
+<div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオン反応式のきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">両辺の<strong class="rs">原子の数</strong>が等しい</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の<strong class="rs">電荷の合計</strong>も等しい</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題5】a Cu ＋ b Ag⁺ → c Cu²⁺ ＋ d Ag を完成させよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>原子：a＝c、b＝d　電荷：b＝2c</div><div>c＝1 とすると a＝1, b＝2, d＝2</div><div>答え　<span class="ans">Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag</span></div></div></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>CuSO₄ ＋ BaCl₂ → BaSO₄↓ ＋ CuCl₂ のイオン反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Cu²⁺ ＋ 2Cl⁻ → CuCl₂</button>
@@ -486,6 +521,20 @@ main{padding:20px 14px 0;}
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>左辺に<span class="rs">反応物</span>、右辺に<span class="rs">生成物</span>を書き、両辺の原子の数を揃えるように<span class="rs">係数</span>を付ける<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>係数はいちばん簡単な<span class="rs">整数</span>にし、<span class="rs">1</span>は書かない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">目算法</span>：いちばん複雑な物質の係数を1として順に合わせる（燃焼の式）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>燃焼の式は <span class="rs">C</span> → <span class="rs">H</span> → <span class="rs">O</span> の順に合わせる。O₂ が分数になったら全体を2倍<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>C・H（・O）からなる物質が完全燃焼すると <span class="rs">CO₂</span> と <span class="rs">H₂O</span> ができる<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">未定係数法</span>：係数を a, b, c…とおき、原子ごとに式を立てて解く<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">イオン反応式</span>：反応にかかわるイオンだけで表した式<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>イオン反応式では、両辺の原子の数と<span class="rs">電荷</span>の合計を揃える<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -577,5 +626,98 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex-toggle');if(b){b.closest('.ex-box').classList.remove('hide-ans');}});</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+</script>
 </body>
 </html>

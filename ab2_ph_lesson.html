@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab2_ph_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,16 +430,22 @@ main{padding:20px 14px 0;}
   <p class="sub">pH は「水素イオンの濃さ」を 0〜14 の数で表したものです。計算は <strong>4つのパターン</strong> に分けると迷いません。途中式をひとつずつ確かめながら進みましょう。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">0</span>水のイオン積 Kw</div>
-<div class="read-box"><p>純粋な水も、ほんのわずかだけ電離しています。</p><p>\[\mathrm{H_2O \rightleftarrows H^+ + OH^-}\]</p><p>水溶液の中の <strong>[H⁺] と [OH⁻] をかけた値は、温度が同じならいつも一定</strong>です。これを <strong>水のイオン積 Kw</strong> といいます。</p></div>
+<div class="read-box"><p>純粋な水も、ほんのわずかだけ電離しています。</p><p>\[\mathrm{H_2O \rightleftarrows H^+ + OH^-}\]</p><p>水溶液の中の <strong>[H⁺] と [OH⁻] をかけた値は、温度が同じならいつも一定</strong>です。これを <strong class="rs">水のイオン積 Kw</strong> といいます。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】水のイオン積（25℃）</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\(K_\mathrm{w}=[\mathrm{H^+}][\mathrm{OH^-}]=1.0\times10^{-14}\ (\mathrm{mol/L})^2\)</strong><br>酸性・中性・塩基性のどの水溶液でも、温度が変わらなければ一定。</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>中性：[H⁺]＝[OH⁻]＝1.0×10⁻⁷ mol/L</strong></div></div>
 <div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>酸性：[H⁺] ＞ 1.0×10⁻⁷ ＞ [OH⁻]　　塩基性：[H⁺] ＜ 1.0×10⁻⁷ ＜ [OH⁻]</strong></div></div>
 </div></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>[H⁺] と [OH⁻] は<strong>シーソー</strong>のようなものです。かけ算の答えがいつも 10⁻¹⁴ なので、片方が10倍に上がると、もう片方は 1/10 に下がります。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>[H⁺] と [OH⁻] は<strong class="rs">シーソー</strong>のようなものです。かけ算の答えがいつも 10⁻¹⁴ なので、片方が10倍に上がると、もう片方は 1/10 に下がります。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>25℃で [H⁺]＝1.0×10⁻³ mol/L のとき、[OH⁻] は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10⁻³</button>
 <button class="q4-c" data-v="b">イ：1.0×10⁻⁷</button>
@@ -425,7 +460,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>pH（水素イオン指数）</div>
-<div class="read-box"><p>[H⁺] は 10⁻³ や 10⁻¹¹ のように小さな数になるので、<strong>指数の数字</strong>だけを取り出して表します。これが pH です。</p></div>
+<div class="read-box"><p>[H⁺] は 10⁻³ や 10⁻¹¹ のように小さな数になるので、<strong class="rs">指数の数字</strong>だけを取り出して表します。これが pH です。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】pH の定義</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\([\mathrm{H^+}]=10^{-n}\ \mathrm{mol/L}\ のとき\ \ \mathrm{pH}=n\)</strong><br>\(\mathrm{pH}=-\log_{10}[\mathrm{H^+}]\)</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>pH ＜ 7 → 酸性、pH ＝ 7 → 中性、pH ＞ 7 → 塩基性</strong><br>【暗記法】pH（ペーハー）さん（酸）は 7 より小さい</div></div>
@@ -470,12 +505,12 @@ main{padding:20px 14px 0;}
 <text x="540" y="76" font-size="11" fill="#475569" text-anchor="end">[H⁺]＝10⁻¹⁴</text>
 <text x="280.0" y="92" font-size="11" fill="#64748b" text-anchor="middle">pH が 1 小さくなると [H⁺] は 10 倍</text>
 </svg><figcaption>pH のものさし（25℃）</figcaption></figure>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>pH は「<strong>小数点の後ろにゼロがいくつ並ぶか</strong>」を数えているようなものです。<br>[H⁺]＝0.001＝10⁻³ なら pH 3。pH が 1 小さくなると、H⁺ は <strong>10倍</strong> 濃くなります。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>pH は「<strong>小数点の後ろにゼロがいくつ並ぶか</strong>」を数えているようなものです。<br>[H⁺]＝0.001＝10⁻³ なら pH 3。pH が 1 小さくなると、H⁺ は <strong class="rs">10倍</strong> 濃くなります。</div>
 <div class="ex-box"><div class="ex-title">【例題】pH2 の水溶液の [H⁺] は、pH5 の水溶液の [H⁺] の何倍か。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>pH2 → [H⁺]＝10⁻² mol/L、pH5 → [H⁺]＝10⁻⁵ mol/L</div>\[\frac{10^{-2}}{10^{-5}}=10^{-2-(-5)}=10^{3}\]</div>
 <div class="ex-ans">答え　<span class="ans">10³ 倍（1000倍）</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br>pH の差を見ると 5－2＝3。pH が 1 ちがうと 10 倍なので、3 ちがうと 10×10×10＝<strong>10³ 倍</strong>。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pH の差を見ると 5－2＝3。pH が 1 ちがうと 10 倍なので、3 ちがうと 10×10×10＝<strong class="rs">10³ 倍</strong>。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>[H⁺]＝1.0×10⁻⁴ mol/L の水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4</button>
 <button class="q4-c" data-v="b">イ：10</button>
@@ -490,7 +525,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>pH の計算は4つのパターン</div>
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>問題を見たら、まず次の3つをチェックします。<br>① <strong>酸か塩基か</strong>（塩基なら [OH⁻] から考える）<br>② <strong>価数</strong>（H₂SO₄、Ca(OH)₂、Ba(OH)₂ は2価）<br>③ <strong>電離度</strong>（強酸・強塩基は α＝1、弱酸・弱塩基は α が問題文にある）</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>問題を見たら、まず次の3つをチェックします。<br>① <strong class="rs">酸か塩基か</strong>（塩基なら [OH⁻] から考える）<br>② <strong class="rs">価数</strong>（H₂SO₄、Ca(OH)₂、Ba(OH)₂ は2価）<br>③ <strong class="rs">電離度</strong>（強酸・強塩基は α＝1、弱酸・弱塩基は α が問題文にある）</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>こんなとき</th><th>解き方</th></tr>
 <tr><td>① [H⁺] がわかる</td><td>[H⁺]＝10⁻ⁿ が問題にある</td><td>pH＝n</td></tr>
 <tr><td>② 酸の濃度がわかる</td><td>塩酸・硫酸・酢酸などの濃度 c</td><td>\([\mathrm{H^+}]=\text{価数}\times c\times\alpha\) → pH</td></tr>
@@ -548,12 +583,12 @@ main{padding:20px 14px 0;}
 <div class="ex-ans"><div>Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻ なので <strong>2価</strong> の強塩基</div>\[[\mathrm{OH^-}]=2\times5.0\times10^{-2}\times1=1.0\times10^{-1}\ \mathrm{mol/L}\]<div>水のイオン積から [H⁺] を求める</div>\[[\mathrm{H^+}]=\frac{K_\mathrm{w}}{[\mathrm{OH^-}]}=\frac{1.0\times10^{-14}}{1.0\times10^{-1}}=1.0\times10^{-13}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=13\]</div>
 <div class="ex-ans">答え　<span class="ans">pH＝13</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br><strong>pOH を使う方法</strong>：[OH⁻]＝10⁻ᵐ のとき pOH＝m、そして <strong>pH＋pOH＝14</strong>（25℃）。<br>[OH⁻]＝10⁻¹ → pOH＝1 → pH＝14－1＝<strong>13</strong>。かけ算・わり算が苦手な人はこちらが速いです。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br><strong class="rs">pOH を使う方法</strong>：[OH⁻]＝10⁻ᵐ のとき pOH＝m、そして <strong class="rs">pH＋pOH＝14</strong>（25℃）。<br>[OH⁻]＝10⁻¹ → pOH＝1 → pH＝14－1＝<strong class="rs">13</strong>。かけ算・わり算が苦手な人はこちらが速いです。</div>
 <div class="ex-box"><div class="ex-title">【例題5】0.010 mol/L のアンモニア水（電離度 0.040）の pH を求めよ。log₁₀2＝0.30〈神戸学院大〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>NH₃ は1価の弱塩基。α をかける</div>\[[\mathrm{OH^-}]=1\times0.010\times0.040=4.0\times10^{-4}\ \mathrm{mol/L}\]<div>[H⁺] を求める（4＝2² と書いておく）</div>\[[\mathrm{H^+}]=\frac{1.0\times10^{-14}}{4.0\times10^{-4}}=\frac{10^{-10}}{2^{2}}\ \mathrm{mol/L}\]<div>log の計算</div>\[\mathrm{pH}=-\log_{10}\frac{10^{-10}}{2^{2}}=-(\log_{10}10^{-10}-\log_{10}2^{2})=10+2\log_{10}2\]<div></div>\[=10+2\times0.30=10.6\]</div>
 <div class="ex-ans">答え　<span class="ans">pH＝10.6</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br>pOH で考えると、\(\mathrm{pOH}=-\log_{10}(4.0\times10^{-4})=4-2\log_{10}2=4-0.60=3.4\)。<br>pH＝14－3.4＝<strong>10.6</strong>。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pOH で考えると、\(\mathrm{pOH}=-\log_{10}(4.0\times10^{-4})=4-2\log_{10}2=4-0.60=3.4\)。<br>pH＝14－3.4＝<strong class="rs">10.6</strong>。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>1.0×10⁻³ mol/L の KOH 水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
 <button class="q4-c" data-v="b">イ：11</button>
@@ -568,12 +603,12 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">5</span>パターン④：うすめる（希釈）</div>
-<div class="read-box"><p>水を加えても、溶けている酸（H⁺）の<strong>物質量は変わりません</strong>。体積が10倍になれば濃度は 1/10 になり、強酸なら pH は 1 大きくなります。</p></div>
+<div class="read-box"><p>水を加えても、溶けている酸（H⁺）の<strong class="rs">物質量は変わりません</strong>。体積が10倍になれば濃度は 1/10 になり、強酸なら pH は 1 大きくなります。</p></div>
 <div class="ex-box"><div class="ex-title">【例題6】pH1.0 の塩酸 10 mL に水を加えて pH3.0 にした。水溶液の体積は何 mL か。〈センター〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>pH1.0 → [H⁺]＝1.0×10⁻¹、pH3.0 → [H⁺]＝1.0×10⁻³。H⁺ の物質量は変わらないので、体積を V〔mL〕とすると</div>\[1.0\times10^{-1}\times\frac{10}{1000}=1.0\times10^{-3}\times\frac{V}{1000}\]<div></div>\[V=\frac{1.0\times10^{-1}\times10}{1.0\times10^{-3}}=1000\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">1000 mL</span></div>
 </div>
-<div class="betsu"><span class="label">🔀 別解</span><br>pH が 1.0 → 3.0 と <strong>2</strong> 大きくなった ＝ 濃度が 1/10² ＝ 1/100。だから体積は 100 倍。10 mL × 100 ＝ <strong>1000 mL</strong>。</div>
+<div class="betsu"><span class="label">🔀 別解</span><br>pH が 1.0 → 3.0 と <strong>2</strong> 大きくなった ＝ 濃度が 1/10² ＝ 1/100。だから体積は 100 倍。10 mL × 100 ＝ <strong class="rs">1000 mL</strong>。</div>
 <div class="ex-box"><div class="ex-title">【例題7】0.020 mol/L の塩酸 5.0 mL を純水でうすめて 100 mL にした。pH は？〈センター〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>うすめる前の HCl の物質量 ÷ うすめた後の体積</div>\[c=\frac{0.020\times\dfrac{5.0}{1000}}{\dfrac{100}{1000}}=0.0010=1.0\times10^{-3}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=3\]</div>
 <div class="ex-ans">答え　<span class="ans">pH＝3</span></div>
@@ -591,6 +626,20 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：2</button></div><div class="q4-exp">正解は<strong>イ：約 7（7 より少し小さい）</strong>。<br>計算では 8 ですが、酸をうすめても塩基性にはなりません。pH は<strong>7 に近づく</strong>（7 より少し小さい）。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>水のイオン積 Kw ＝ [H⁺][OH⁻] ＝ <span class="rs">1.0×10⁻¹⁴</span>（mol/L）²（25℃）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>中性：[H⁺] ＝ [OH⁻] ＝ <span class="rs">1.0×10⁻⁷</span> mol/L<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>[H⁺] ＝ 10⁻ⁿ mol/L のとき pH ＝ <span class="rs">n</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>pH ＜ 7 → <span class="rs">酸性</span>、pH ＝ 7 → <span class="rs">中性</span>、pH ＞ 7 → <span class="rs">塩基性</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>pH が1小さくなると、[H⁺] は <span class="rs">10</span> 倍になる<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>[H⁺] ＝ <span class="rs">価数</span> × 濃度 × <span class="rs">電離度</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>塩基は [OH⁻] を出してから [H⁺] ＝ Kw ÷ [OH⁻]（または pH ＝ 14 － <span class="rs">pOH</span>）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>強酸を10倍に薄めると pH は <span class="rs">1</span> 大きくなる（H⁺ の物質量は変わらない）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -679,6 +728,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

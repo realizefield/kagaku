@@ -191,8 +191,37 @@ main{padding:20px 14px 0;}
 .frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
 .frac .fd{padding:0 3px;}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 
 <nav class="topnav">
   <span class="brand">⚗️ GAMBA 化学</span>
@@ -209,6 +238,12 @@ main{padding:20px 14px 0;}
   色の変化・条件・なぜその生成物になるかの理由まで、しっかり理解しましょう。</p>
   <span class="level-badge">⚗️ 第3章　色付き解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 
 <main>
 
@@ -226,28 +261,28 @@ main{padding:20px 14px 0;}
     <div class="def-grid">
       <div class="def-card ox">
         <span class="dc-label">酸化剤</span>
-        <div class="dc-body">相手から電子を<strong>受け取る</strong><br>→ 相手を酸化させる</div>
-        <div class="dc-sub">自分自身は<strong>還元される</strong><br>（酸化数が減る）</div>
+        <div class="dc-body">相手から電子を<strong class="rs">受け取る</strong><br>→ 相手を酸化させる</div>
+        <div class="dc-sub">自分自身は<strong class="rs">還元される</strong><br>（酸化数が減る）</div>
       </div>
       <div class="def-card rd">
         <span class="dc-label">還元剤</span>
-        <div class="dc-body">相手に電子を<strong>渡す</strong><br>→ 相手を還元させる</div>
-        <div class="dc-sub">自分自身は<strong>酸化される</strong><br>（酸化数が増える）</div>
+        <div class="dc-body">相手に電子を<strong class="rs">渡す</strong><br>→ 相手を還元させる</div>
+        <div class="dc-sub">自分自身は<strong class="rs">酸化される</strong><br>（酸化数が増える）</div>
       </div>
     </div>
 
     <div class="warn-box">
       <div class="label">⚠️ 名前と逆の変化に注意！</div>
-      「酸化剤」という名前なのに、<strong>自分自身は還元される</strong>（酸化数が減る）。<br>
-      「還元剤」という名前なのに、<strong>自分自身は酸化される</strong>（酸化数が増える）。<br>
+      「酸化剤」という名前なのに、<strong class="rs">自分自身は還元される</strong>（酸化数が減る）。<br>
+      「還元剤」という名前なのに、<strong class="rs">自分自身は酸化される</strong>（酸化数が増える）。<br>
       →「酸化剤は相手を酸化させる道具」であって、自分が酸化されるわけではありません。
     </div>
 
     <div class="point-box">
       <span class="label">★ セットで覚える</span>
       <ul>
-        <li>酸化剤 → 電子を受け取る → 自分は還元される → 自分の酸化数が<strong>減る</strong></li>
-        <li>還元剤 → 電子を渡す → 自分は酸化される → 自分の酸化数が<strong>増える</strong></li>
+        <li>酸化剤 → 電子を受け取る → 自分は還元される → 自分の酸化数が<strong class="rs">減る</strong></li>
+        <li>還元剤 → 電子を渡す → 自分は酸化される → 自分の酸化数が<strong class="rs">増える</strong></li>
       </ul>
     </div>
   </div>
@@ -287,7 +322,7 @@ main{padding:20px 14px 0;}
   <div class="unit-title"><span class="num ox">酸</span>主な酸化剤8種 ─ 反応前後と生成物</div>
   <div class="stage">
     <div class="read-box">
-      <p>酸化剤は「電子を受け取る物質」です。<strong>何が何に変わるか</strong>（反応前 → 生成物）をしっかり覚えましょう。<br>
+      <p>酸化剤は「電子を受け取る物質」です。<strong class="rs">何が何に変わるか</strong>（反応前 → 生成物）をしっかり覚えましょう。<br>
       特に色の変化があるものは、<strong style="color:var(--c-kmno4);">色付き</strong>で表示しています。</p>
     </div>
 
@@ -314,7 +349,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="ac-note">
           Mn の酸化数：<span class="c-purple">+7</span> → <span class="c-red">+2</span>（5減る → e⁻ 5個受け取る）<br>
-          <strong>色の変化：</strong><span class="c-purple">赤紫色</span>が<span style="color:#9d174d;">ほぼ無色（淡桃）</span>になる → 終点の目印
+          <strong class="rs">色の変化：</strong><span class="c-purple">赤紫色</span>が<span style="color:#9d174d;">ほぼ無色（淡桃）</span>になる → 終点の目印
         </div>
         <button class="why-btn" onclick="openPopup('pop-kmno4')">❓ なぜ Mn²⁺ ができるのか</button>
       </div>
@@ -343,7 +378,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="ac-note">
           Cr の酸化数：<span class="c-orange">+6</span> → <span class="c-green">+3</span>（3減る × 2個 = e⁻ 6個受け取る）<br>
-          <strong>色の変化：</strong><span class="c-orange">橙赤色</span> → <span class="c-green">緑色</span>
+          <strong class="rs">色の変化：</strong><span class="c-orange">橙赤色</span> → <span class="c-green">緑色</span>
         </div>
         <button class="why-btn" onclick="openPopup('pop-cr2o7')">❓ なぜ Cr³⁺ になるのか</button>
       </div>
@@ -472,7 +507,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="ac-note">
           S の酸化数：<span class="c-red">+4</span> → <span class="c-yellow">0</span>（4減る → e⁻ 4個受け取る）<br>
-          ⚠️ SO₂ は<strong>二面性あり</strong>（通常は還元剤、H₂S など強い還元剤と反応するときだけ酸化剤）
+          ⚠️ SO₂ は<strong class="rs">二面性あり</strong>（通常は還元剤、H₂S など強い還元剤と反応するときだけ酸化剤）
         </div>
         <button class="why-btn" onclick="openPopup('pop-so2-dual')">❓ なぜ SO₂ は二面性を持つのか</button>
       </div>
@@ -500,7 +535,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="ac-note">
           Cl の酸化数：<span class="c-red">0</span>（単体）→ <span class="c-red">−1</span>（2減る → e⁻ 2個受け取る）<br>
-          <strong>色の変化：</strong><span class="c-lime">黄緑色</span> → 無色
+          <strong class="rs">色の変化：</strong><span class="c-lime">黄緑色</span> → 無色
         </div>
       </div>
     </div>
@@ -577,7 +612,7 @@ main{padding:20px 14px 0;}
   <div class="stage">
     <div class="read-box">
       <p>還元剤は「電子を渡す物質」です。自分自身が酸化されることで相手を還元します。<br>
-      <strong>何が何に変わるか</strong>（反応前 → 生成物）と<strong>その理由</strong>を理解しましょう。</p>
+      <strong class="rs">何が何に変わるか</strong>（反応前 → 生成物）と<strong class="rs">その理由</strong>を理解しましょう。</p>
     </div>
 
     <!-- 1. H2O2（還元剤） -->
@@ -600,7 +635,7 @@ main{padding:20px 14px 0;}
         </div>
         <div class="ac-note">
           O の酸化数：<span class="c-red">−1</span> → <span class="c-red">0</span>（1増える × 2 = e⁻ 2個渡す）<br>
-          ⚠️ H₂O₂ は<strong>二面性あり</strong>（通常は酸化剤、KMnO₄ など強い酸化剤と反応するときだけ還元剤）
+          ⚠️ H₂O₂ は<strong class="rs">二面性あり</strong>（通常は酸化剤、KMnO₄ など強い酸化剤と反応するときだけ還元剤）
         </div>
         <button class="why-btn" onclick="openPopup('pop-h2o2-rd')">❓ なぜ H₂O₂ は二面性を持つのか</button>
       </div>
@@ -897,8 +932,8 @@ main{padding:20px 14px 0;}
 
     <div class="warn-box">
       <div class="label">⚠️ 二面性を持つ物質</div>
-      <strong>H₂O₂</strong>：通常は酸化剤（→ H₂O）/ KMnO₄ などと反応するときは還元剤（→ O₂）<br>
-      <strong>SO₂</strong>：通常は還元剤（→ SO₄²⁻）/ H₂S など強い還元剤と反応するときは酸化剤（→ S）
+      <strong class="rs">H₂O₂</strong>：通常は酸化剤（→ H₂O）/ KMnO₄ などと反応するときは還元剤（→ O₂）<br>
+      <strong class="rs">SO₂</strong>：通常は還元剤（→ SO₄²⁻）/ H₂S など強い還元剤と反応するときは酸化剤（→ S）
     </div>
 
   </div>
@@ -906,6 +941,20 @@ main{padding:20px 14px 0;}
 
 
 <!-- 次のアクション -->
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li><span class="rs">酸化剤</span>：相手から電子を受け取る → 自分は<span class="rs">還元</span>される（酸化数が減る）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">還元剤</span>：相手に電子を渡す → 自分は<span class="rs">酸化</span>される（酸化数が増える）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>KMnO₄（酸性）：MnO₄⁻（<span class="rs">赤紫</span>色）→ <span class="rs">Mn²⁺</span>（ほぼ無色）　e⁻ <span class="rs">5</span>個<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>K₂Cr₂O₇（酸性）：Cr₂O₇²⁻（<span class="rs">橙赤</span>色）→ <span class="rs">Cr³⁺</span>（緑色）　e⁻ <span class="rs">6</span>個<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>希硝酸 → <span class="rs">NO</span>、濃硝酸 → <span class="rs">NO₂</span>（赤褐色）、熱濃硫酸 → <span class="rs">SO₂</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>H₂S → <span class="rs">S</span>（黄色の固体）、(COOH)₂ → <span class="rs">CO₂</span>、Fe²⁺ → <span class="rs">Fe³⁺</span>、2I⁻ → <span class="rs">I₂</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>H₂O₂ は普通<span class="rs">酸化剤</span>（→ H₂O）、KMnO₄ などが相手だと<span class="rs">還元剤</span>（→ O₂）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>SO₂ は普通<span class="rs">還元剤</span>（→ SO₄²⁻）、H₂S が相手だと<span class="rs">酸化剤</span>（→ S）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスン完了！</h3>
   <p>次は語群穴埋め練習で反応前後をしっかり定着させましょう！</p>
@@ -1142,6 +1191,99 @@ function resetMT(btn){
   const res=wrap.querySelector('.mt-result');
   if(res) res.textContent='';
 }
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>

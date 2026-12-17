@@ -391,8 +391,37 @@ main{padding:20px 14px 0;}
 .blue{color:var(--primary-dark);font-weight:700;}
 @media(max-width:520px){.fig-row{grid-template-columns:1fr;}}
 </style>
+<style>
+/* ── 赤シート・音声・ポップ説明・まとめ（化学基礎 共通） ── */
+.sheet-bar{position:sticky;top:0;z-index:1000;background:#1e3a8a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.sheet-bar .sb-hint{font-size:.76em;opacity:.9;width:100%;text-align:center;}
+.sheet-btn,.voice-btn{font-family:inherit;font-size:.88em;font-weight:700;padding:7px 16px;border-radius:30px;border:2px solid #fff;background:#e2746a;color:#fff;cursor:pointer;}
+.voice-btn{background:#16a34a;}
+.sheet-btn.off,.voice-btn.off{background:#fff;color:#1e3a8a;}
+.rs{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent;}
+body.sheet-on .rs:not(.peek){color:transparent !important;background:#e2746a !important;user-select:none;-webkit-user-select:none;}
+body.sheet-on .rs:not(.peek) *{color:transparent !important;}
+body.sheet-on .rs.peek{background:#fde2df;}
+.pop-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:5000;padding:16px;}
+.pop-bg.show{display:flex;}
+.pop{background:#fff;border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:popin .18s ease-out;}
+@keyframes popin{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pop-mark{font-size:1.6em;font-weight:800;text-align:center;margin-bottom:8px;}
+.pop-mark.ok{color:#16a34a;}.pop-mark.ng{color:#dc2626;}
+.pop-exp{background:#f0fdf4;border-left:4px solid #16a34a;padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.8;font-size:.95em;}
+.pop-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.pop-btns button{font-family:inherit;font-weight:700;font-size:.95em;padding:10px 18px;border-radius:30px;border:2px solid #1e40af;cursor:pointer;}
+.pop-say{background:#fff;color:#1e40af;}.pop-close{background:#1e40af;color:#fff;}
+.matome2{background:#fff7f6;border:2px solid #e2746a;border-radius:14px;margin:0 0 28px;padding:18px 18px 14px;}
+.matome2 .m-head{font-size:1.1em;font-weight:800;color:#b91c1c;margin-bottom:4px;}
+.matome2 .m-lead{font-size:.84em;color:#555;margin-bottom:10px;}
+.matome2 ol{margin:0;padding-left:1.6em;}
+.matome2 li{line-height:2.1;margin-bottom:6px;font-size:.95em;}
+.matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
+.say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
+</style>
 </head>
-<body>
+<body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab6_jikken_practice.html">🎯 練習問題へ</a></nav>
 <div class="wrap">
 <header class="hero">
@@ -401,22 +430,28 @@ main{padding:20px 14px 0;}
   <p class="sub">入試に出る中和滴定の実験問題は「<strong>標準溶液 → NaOH の濃度 → 未知の酸の濃度</strong>」というリレーになっています。後半は、気体のアンモニアや CO₂ の量をはかる「<strong>逆滴定</strong>」を、帯の図で整理します。</p>
   <span class="level-badge">🔰 初学者向け　丁寧解説</span>
 </header>
+<div class="sheet-bar" id="sheetBar">
+  <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
+  <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+  <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます。確認テストは答えるとポップで説明と音声が出ます。</span>
+</div>
+
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和滴定の実験：濃度のリレー</div>
-<div class="read-box"><p>シュウ酸の結晶（H₂C₂O₄・2H₂O＝126）0.630g を正確にはかり、<strong>100mL のメスフラスコ</strong>で標準溶液をつくった。この標準溶液 20.0mL を<strong>ホールピペット</strong>でとり、フェノールフタレインを加え、約 0.1mol/L の NaOH 水溶液を<strong>ビュレット</strong>から滴下した。3回の結果は次のとおり。</p><p><div class="tbl-wrap"><table class="t-table"><tr><th>実験</th><th>中和後の読み〔mL〕</th><th>滴定前の読み〔mL〕</th><th>中和に要した量〔mL〕</th></tr>
+<div class="read-box"><p>シュウ酸の結晶（H₂C₂O₄・2H₂O＝126）0.630g を正確にはかり、<strong>100mL のメスフラスコ</strong>で標準溶液をつくった。この標準溶液 20.0mL を<strong class="rs">ホールピペット</strong>でとり、フェノールフタレインを加え、約 0.1mol/L の NaOH 水溶液を<strong class="rs">ビュレット</strong>から滴下した。3回の結果は次のとおり。</p><p><div class="tbl-wrap"><table class="t-table"><tr><th>実験</th><th>中和後の読み〔mL〕</th><th>滴定前の読み〔mL〕</th><th>中和に要した量〔mL〕</th></tr>
 <tr><td>1</td><td>18.7</td><td>0.0</td><td>18.7</td></tr>
 <tr><td>2</td><td>37.2</td><td>18.7</td><td>18.5</td></tr>
 <tr><td>3</td><td>38.6</td><td>20.0</td><td>18.6</td></tr>
-<tr><td>平均</td><td></td><td></td><td><strong>18.6</strong></td></tr>
+<tr><td>平均</td><td></td><td></td><td><strong class="rs">18.6</strong></td></tr>
 </table></div></p><p>この NaOH 水溶液で、濃度未知の酢酸 10.0mL を滴定すると 6.5mL を要した。</p></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br>この実験は「<strong>ものさしのリレー</strong>」です。<br>① 正確にはかれるシュウ酸で、正しい<strong>ものさし（標準溶液）</strong>をつくる。<br>② そのものさしで、NaOH 水溶液の濃度を正しく<strong>目もり合わせ</strong>する。<br>③ 目もり合わせした NaOH で、酢酸の濃度を<strong>はかる</strong>。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br>この実験は「<strong class="rs">ものさしのリレー</strong>」です。<br>① 正確にはかれるシュウ酸で、正しい<strong class="rs">ものさし（標準溶液）</strong>をつくる。<br>② そのものさしで、NaOH 水溶液の濃度を正しく<strong class="rs">目もり合わせ</strong>する。<br>③ 目もり合わせした NaOH で、酢酸の濃度を<strong class="rs">はかる</strong>。</div>
 <div class="step-calc"><div class="sc-title">📝 濃度のリレーを計算しよう</div><div class="sc-body">
 <div class="sc-step"><span class="sc-num">1</span><div style="flex:1">① シュウ酸標準溶液の濃度：0.630g ÷ 126g/mol を 0.100L でわる<span class="sc-eq">\[\frac{0.630}{126}=5.00\times10^{-3}\ \mathrm{mol}\qquad\frac{5.00\times10^{-3}\ \mathrm{mol}}{0.100\ \mathrm{L}}=0.0500\ \mathrm{mol/L}\]</span></div></div>
-<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">② NaOH の濃度 x：シュウ酸は <strong>2価</strong>（平均 18.6mL を使う）<span class="sc-eq">\[2\times0.0500\times\frac{20.0}{1000}=1\times x\times\frac{18.6}{1000}\qquad x=0.1075\cdots\fallingdotseq0.108\ \mathrm{mol/L}\]</span></div></div>
+<div class="sc-step"><span class="sc-num">2</span><div style="flex:1">② NaOH の濃度 x：シュウ酸は <strong class="rs">2価</strong>（平均 18.6mL を使う）<span class="sc-eq">\[2\times0.0500\times\frac{20.0}{1000}=1\times x\times\frac{18.6}{1000}\qquad x=0.1075\cdots\fallingdotseq0.108\ \mathrm{mol/L}\]</span></div></div>
 <div class="sc-step"><span class="sc-num">3</span><div style="flex:1">③ 酢酸の濃度 y<span class="sc-eq">\[1\times y\times\frac{10.0}{1000}=1\times0.108\times\frac{6.5}{1000}\qquad y=0.0702\fallingdotseq0.070\ \mathrm{mol/L}\]</span></div></div>
 </div></div>
-<div class="point-box"><span class="label">★ ポイント</span><ul><li>シュウ酸の<strong>二水和物</strong>のモル質量は、H₂C₂O₄（90）＋ 2H₂O（36）＝<strong>126</strong>。水和水の分も入れる。</li><li>シュウ酸（弱酸）を NaOH（強塩基）で滴定 → 中和点は塩基性 → 指示薬は<strong>フェノールフタレイン</strong>（やや塩基性側で変色）。</li><li>ビュレットの値は「中和後の読み － 滴定前の読み」。何回かの<strong>平均</strong>を使う。</li></ul></div>
+<div class="point-box"><span class="label">★ ポイント</span><ul><li>シュウ酸の<strong class="rs">二水和物</strong>のモル質量は、H₂C₂O₄（90）＋ 2H₂O（36）＝<strong class="rs">126</strong>。水和水の分も入れる。</li><li>シュウ酸（弱酸）を NaOH（強塩基）で滴定 → 中和点は塩基性 → 指示薬は<strong class="rs">フェノールフタレイン</strong>（やや塩基性側で変色）。</li><li>ビュレットの値は「中和後の読み － 滴定前の読み」。何回かの<strong class="rs">平均</strong>を使う。</li></ul></div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>シュウ酸二水和物 1.26g を水に溶かして 100mL にした。濃度は？（H₂C₂O₄・2H₂O＝126）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.0100mol/L</button>
 <button class="q4-c" data-v="b">イ：0.100mol/L</button>
@@ -431,7 +466,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>食酢の濃度（うすめる・質量パーセント濃度）</div>
-<div class="ex-box"><div class="ex-title">【例題1】食酢を純水で正確に <strong>10倍</strong> にうすめた溶液 10.0mL を、0.080mol/L の NaOH 水溶液で滴定したところ 7.5mL を要した。食酢中の酸はすべて酢酸（CH₃COOH＝60）、食酢の密度を 1.02g/cm³ とする。<br>(1) うすめる前の食酢の酢酸のモル濃度は？　(2) 食酢の質量パーセント濃度は？〈首都大・改〉</div><div class="ex-q"></div>
+<div class="ex-box"><div class="ex-title">【例題1】食酢を純水で正確に <strong class="rs">10倍</strong> にうすめた溶液 10.0mL を、0.080mol/L の NaOH 水溶液で滴定したところ 7.5mL を要した。食酢中の酸はすべて酢酸（CH₃COOH＝60）、食酢の密度を 1.02g/cm³ とする。<br>(1) うすめる前の食酢の酢酸のモル濃度は？　(2) 食酢の質量パーセント濃度は？〈首都大・改〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>(1) うすめる前の濃度を y とすると、うすめた液は <strong>y/10</strong></div>\[1\times\frac{y}{10}\times\frac{10.0}{1000}=1\times0.080\times\frac{7.5}{1000}\qquad y=0.60\ \mathrm{mol/L}\]<div>(2) 食酢 <strong>1L（1000mL）</strong> で考える。溶けている酢酸の質量と、食酢 1L の質量は</div>\[0.60\ \mathrm{mol}\times60\ \mathrm{g/mol}=36\ \mathrm{g}\qquad 1.02\ \mathrm{g/cm^3}\times1000\ \mathrm{cm^3}=1020\ \mathrm{g}\]<div></div>\[\frac{36}{1020}\times100=3.52\cdots\fallingdotseq3.5\ \%\]</div>
 <div class="ex-ans">答え　<span class="ans">(1) 0.60mol/L　(2) 3.5%</span></div>
 </div>
@@ -451,11 +486,11 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>逆滴定（ぎゃくてきてい）</div>
-<div class="read-box"><p>アンモニアのような<strong>気体</strong>は、直接ビュレットで滴定しにくいので、次のようにします。</p><p>① 気体のアンモニアを、<strong>多め（過剰）</strong>の酸（硫酸など）に全部吸収させる。<br>② <strong>残った酸</strong>を NaOH 水溶液で滴定する。<br>これを <strong>逆滴定</strong> といいます。</p></div>
+<div class="read-box"><p>アンモニアのような<strong class="rs">気体</strong>は、直接ビュレットで滴定しにくいので、次のようにします。</p><p>① 気体のアンモニアを、<strong class="rs">多め（過剰）</strong>の酸（硫酸など）に全部吸収させる。<br>② <strong class="rs">残った酸</strong>を NaOH 水溶液で滴定する。<br>これを <strong class="rs">逆滴定</strong> といいます。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】逆滴定の式</div><div class="rule-box-body">
-<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>（酸が出す H⁺ の全部）＝（NH₃ が受け取った分）＋（NaOH が中和した分）</strong><br>塩基が2種類あるときは、塩基の OH⁻ を<strong>たし算</strong>する</div></div>
+<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>（酸が出す H⁺ の全部）＝（NH₃ が受け取った分）＋（NaOH が中和した分）</strong><br>塩基が2種類あるときは、塩基の OH⁻ を<strong class="rs">たし算</strong>する</div></div>
 </div></div>
-<div class="tatoe"><span class="label">🧸 たとえると</span><br><strong>おこづかい</strong>で考えます。最初にもらったお金（酸の H⁺）から、お菓子（NH₃）に使ったぶんと、残ったお金（NaOH で調べたぶん）を合わせると、最初のお金にもどります。<br>だから「最初 ＝ 使った ＋ 残り」→「使った ＝ 最初 － 残り」で、お菓子のぶん（NH₃）がわかります。</div>
+<div class="tatoe"><span class="label">🧸 たとえると</span><br><strong class="rs">おこづかい</strong>で考えます。最初にもらったお金（酸の H⁺）から、お菓子（NH₃）に使ったぶんと、残ったお金（NaOH で調べたぶん）を合わせると、最初のお金にもどります。<br>だから「最初 ＝ 使った ＋ 残り」→「使った ＝ 最初 － 残り」で、お菓子のぶん（NH₃）がわかります。</div>
 <div class="ex-box"><div class="ex-title">【例題2】0.30mol/L の硫酸 40mL にアンモニアを吸収させ、残った硫酸を 0.20mol/L の水酸化ナトリウム水溶液で滴定したところ 20mL を要した。吸収したアンモニアは何 mol か。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>硫酸の H⁺ の全部（2価）</div>\[2\times0.30\times\frac{40}{1000}=0.024\ \mathrm{mol}\]<div>NaOH が中和した分</div>\[1\times0.20\times\frac{20}{1000}=0.0040\ \mathrm{mol}\]<div>アンモニアを x〔mol〕とすると</div>\[0.024=1\times x+0.0040\qquad x=0.020\ \mathrm{mol}\]</div>
 <div class="ex-ans">答え　<span class="ans">0.020mol</span></div>
@@ -476,7 +511,7 @@ main{padding:20px 14px 0;}
 <div class="ex-ans">答え　<span class="ans">0.50mol/L</span></div>
 </div>
 
-<div class="mega"><span class="label">👀 目のつけどころ</span><br>「<strong>過剰の</strong>」「<strong>残った</strong>」「<strong>吸収させ</strong>」という言葉が出てきたら逆滴定です。<br>まず「<strong>全部の酸（または塩基）</strong>」がどれかを決め、それを左辺に置きます。</div>
+<div class="mega"><span class="label">👀 目のつけどころ</span><br>「<strong class="rs">過剰の</strong>」「<strong class="rs">残った</strong>」「<strong class="rs">吸収させ</strong>」という言葉が出てきたら逆滴定です。<br>まず「<strong>全部の酸（または塩基）</strong>」がどれかを決め、それを左辺に置きます。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>0.10mol/L 硫酸 50mL にアンモニアを吸収させた。残った硫酸を 0.10mol/L NaOH で滴定すると 60mL 要した。アンモニアは何 mol？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4.0×10⁻³ mol</button>
 <button class="q4-c" data-v="b">イ：6.0×10⁻³ mol</button>
@@ -487,7 +522,7 @@ main{padding:20px 14px 0;}
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>逆滴定の応用（CO₂ の吸収・窒素の定量）</div>
-<div class="read-box"><p>今度は<strong>酸性の気体 CO₂</strong> を、多めの<strong>塩基</strong>（水酸化バリウム）に吸収させ、残った塩基を塩酸で滴定します。酸と塩基の立場が逆になるだけで、考え方は同じです。</p><p>\[\mathrm{Ba(OH)_2 + CO_2 \longrightarrow BaCO_3 + H_2O}\]</p><p>CO₂ は H₂CO₃ のもとなので <strong>2価の酸</strong> としてはたらきます。</p></div>
+<div class="read-box"><p>今度は<strong class="rs">酸性の気体 CO₂</strong> を、多めの<strong class="rs">塩基</strong>（水酸化バリウム）に吸収させ、残った塩基を塩酸で滴定します。酸と塩基の立場が逆になるだけで、考え方は同じです。</p><p>\[\mathrm{Ba(OH)_2 + CO_2 \longrightarrow BaCO_3 + H_2O}\]</p><p>CO₂ は H₂CO₃ のもとなので <strong class="rs">2価の酸</strong> としてはたらきます。</p></div>
 <div class="ex-box"><div class="ex-title">【例題4】5.0×10⁻³ mol/L の水酸化バリウム水溶液 100mL に標準状態の空気 10L を通じ、CO₂ を完全に吸収させた。反応後の上澄み液 10mL を中和するのに 1.0×10⁻² mol/L の塩酸が 7.4mL 必要であった。空気 10L 中の CO₂ は標準状態で何 mL か。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>Ba(OH)₂ の OH⁻ の全部（2価）</div>\[2\times5.0\times10^{-3}\times\frac{100}{1000}=1.0\times10^{-3}\ \mathrm{mol}\]<div>上澄み <strong>10mL だけ</strong>（全体の 10/100）を滴定したので、HCl の分を 100/10 倍して全体にもどす</div>\[1\times1.0\times10^{-2}\times\frac{7.4}{1000}\times\frac{100}{10}=7.4\times10^{-4}\ \mathrm{mol}\]<div>CO₂ を x〔mol〕とする。（OH⁻ 全部）＝（CO₂ の分）＋（HCl の分）</div>\[1.0\times10^{-3}=2\times x+7.4\times10^{-4}\qquad x=1.3\times10^{-4}\ \mathrm{mol}\]<div>体積に直す</div>\[22400\times1.3\times10^{-4}=2.91\fallingdotseq2.9\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">2.9mL</span></div>
@@ -508,7 +543,7 @@ main{padding:20px 14px 0;}
 <div class="ex-ans">答え　<span class="ans">(1) 2.55mg　(2) 10.0%</span></div>
 </div>
 
-<div class="warn-box"><span class="label">⚠ 単位の換算</span><br>2.55×10⁻³ g は <strong>2.55mg</strong> です（1mg＝10⁻³g）。255mg ではありません。</div>
+<div class="warn-box"><span class="label">⚠ 単位の換算</span><br>2.55×10⁻³ g は <strong class="rs">2.55mg</strong> です（1mg＝10⁻³g）。255mg ではありません。</div>
 <div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>CO₂ を水酸化バリウム水溶液に吸収させる逆滴定で、CO₂ は何価の酸として計算するか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1価</button>
 <button class="q4-c" data-v="b">イ：2価</button>
@@ -516,6 +551,20 @@ main{padding:20px 14px 0;}
 <button class="q4-c" data-v="d">エ：0価</button></div><div class="q4-exp">正解は<strong>イ：2価</strong>。<br>CO₂ ＋ H₂O → H₂CO₃ なので <strong>2価の酸</strong>。Ba(OH)₂ ＋ CO₂ → BaCO₃ ＋ H₂O で Ba(OH)₂ 1mol と反応します。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
+<section class="matome2" id="matome">
+  <div class="m-head">📝 このページのまとめ（赤シート）</div>
+  <div class="m-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+  <ol>
+    <li>濃度のリレー：<span class="rs">シュウ酸</span>標準溶液 → NaOH 水溶液の濃度 → 酢酸などの濃度<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>シュウ酸 (COOH)₂ は <span class="rs">2</span> 価の酸<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>滴定の値は数回の<span class="rs">平均</span>を使う<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>10倍に薄めた溶液で求めた濃度は、最後に <span class="rs">10</span> 倍してもとの濃度に戻す<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>質量パーセント濃度は、溶液 <span class="rs">1L</span> の質量（密度 × 1000）で考える<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li><span class="rs">逆滴定</span>：気体を多めの酸（塩基）に吸収させ、残りを滴定する<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>逆滴定の式：酸の H⁺ の全物質量 ＝ 塩基の OH⁻ の物質量の<span class="rs">合計</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+    <li>CO₂ は <span class="rs">2</span> 価の酸として働く<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+  </ol>
+</section>
 <div class="next-actions">
   <h3>🎉 レッスンお疲れさまでした</h3>
   <p>読み終わったら練習問題で確かめましょう。まちがえても大丈夫。解説を読めば必ず身につきます。</p>
@@ -604,6 +653,99 @@ document.addEventListener('DOMContentLoaded',function(){
     renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'});
   }
 });
+</script>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+  <div class="pop" role="dialog" aria-modal="true">
+    <div class="pop-mark" id="popMark"></div>
+    <div class="pop-exp" id="popExp"></div>
+    <div class="pop-btns">
+      <button class="pop-say" onclick="say(POP_SAY,true)">🔊 もう一度聞く</button>
+      <button class="pop-close" onclick="closePop()">OK</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ── 赤シート ── */
+function toggleSheet(){
+  var on=document.body.classList.toggle('sheet-on');
+  document.querySelectorAll('.rs.peek').forEach(function(e){e.classList.remove('peek');});
+  var b=document.getElementById('sheetBtn');
+  b.textContent=on?'🔴 赤シートを外す':'🔴 赤シートを付ける';
+  b.classList.toggle('off',!on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+  e.addEventListener('click',function(ev){ if(document.body.classList.contains('sheet-on')){ e.classList.toggle('peek'); ev.stopPropagation(); } });
+});
+/* ── 音声（ブラウザの読み上げ） ── */
+var voiceOn=localStorage.getItem('kagaku_voice')!=='off';
+function setVoiceBtn(){var b=document.getElementById('voiceBtn');b.textContent=voiceOn?'🔊 音声 ON':'🔇 音声 OFF';b.classList.toggle('off',!voiceOn);}
+function toggleVoice(){voiceOn=!voiceOn;localStorage.setItem('kagaku_voice',voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();setVoiceBtn();if(voiceOn)say('音声をオンにしました');}
+setVoiceBtn();
+if(!('speechSynthesis' in window))document.getElementById('voiceBtn').style.display='none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(text, force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
+}
+function readable(el){
+  var c=el.cloneNode(true);
+  c.querySelectorAll('button,.katex-mathml,script,style').forEach(function(b){b.remove();});
+  return c.textContent.replace(/[→／]/g,'、').replace(/・/g,'、').replace(/＝/g,'は').replace(/\s+/g,' ');
+}
+function sayLine(btn){say(readable(btn.parentElement),true);}
+/* ── 確認テスト：答えたらポップで説明＋音声 ── */
+var POP_SAY='';
+document.querySelectorAll('.q4 .q4-c').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var q=btn.closest('.q4');
+    if(q.dataset.popped==='1')return;
+    setTimeout(function(){
+      if(!btn.classList.contains('correct')&&!btn.classList.contains('wrong'))return;
+      q.dataset.popped='1';
+      var ok=btn.classList.contains('correct');
+      var exp=q.querySelector('.q4-exp');
+      var m=document.getElementById('popMark');
+      m.textContent=ok?'⭕ 正解！':'❌ 残念…';m.className='pop-mark '+(ok?'ok':'ng');
+      document.getElementById('popExp').innerHTML=exp?exp.innerHTML:'';
+      document.getElementById('popBg').classList.add('show');
+      POP_SAY=(ok?'正解！':'残念。')+(exp?readable(exp):'');
+      say(POP_SAY);
+    },30);
+  });
+});
+document.querySelectorAll('.mt-reset').forEach(function(b){
+  b.addEventListener('click',function(){var w=b.closest('.minitest-wrap')||document;w.querySelectorAll('.q4').forEach(function(q){q.dataset.popped='';});});
+});
+function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
 </body>
 </html>
