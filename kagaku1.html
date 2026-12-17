@@ -100,9 +100,9 @@
 </nav>
 <div class="sheet-bar" id="sheetBar">
     <span class="sb-title">化学基礎①：純物質・混合物・分離方法</span>
-    <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートをはずす</button>
+    <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートを外す</button>
     <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
-    <span class="sb-hint">かくれた言葉をタップすると1つずつ見られます</span>
+    <span class="sb-hint">隠れた言葉をタップすると1つずつ見られます</span>
 </div>
 <div class="container">
     <div class="section-box">
@@ -199,7 +199,7 @@
         <div class="mt-lead">赤シートで覚えたら、答えてみよう。答えるとポップで説明が出て、音声で読み上げます。</div>
         <div id="mtList"></div>
         <div class="mt-result" id="mtResult"></div>
-        <div class="mt-btns"><button class="main-btn" onclick="mtReset()" style="background:#7f8c8d;">↺ もう一度ちょうせん</button></div>
+        <div class="mt-btns"><button class="main-btn" onclick="mtReset()" style="background:#7f8c8d;">↺ もう一度挑戦</button></div>
     </div>
     <div class="matome" id="matome">
         <div class="matome-head">📝 まとめ（赤シート）</div>
@@ -237,7 +237,7 @@ function toggleSheet(){
     var on = document.body.classList.toggle('sheet-on');
     document.querySelectorAll('.rs.peek').forEach(function(e){ e.classList.remove('peek'); });
     var b = document.getElementById('sheetBtn');
-    b.textContent = on ? '🔴 赤シートをはずす' : '🔴 赤シートをかける';
+    b.textContent = on ? '🔴 赤シートを外す' : '🔴 赤シートを付ける';
     b.classList.toggle('off', !on);
 }
 document.querySelectorAll('.rs').forEach(function(e){
@@ -247,15 +247,41 @@ document.querySelectorAll('.rs').forEach(function(e){
 /* 音声（ブラウザの読み上げ機能） */
 var VOICE_KEY = 'kagaku_voice', voiceOn = localStorage.getItem(VOICE_KEY) !== 'off';
 function setVoiceBtn(){ var b=document.getElementById('voiceBtn'); b.textContent = voiceOn ? '🔊 音声 ON' : '🔇 音声 OFF'; b.classList.toggle('off', !voiceOn); }
-function toggleVoice(){ voiceOn = !voiceOn; localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); if(!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); setVoiceBtn(); }
+function toggleVoice(){ voiceOn = !voiceOn; localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); if(!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); setVoiceBtn(); if(voiceOn) say('音声をオンにしました'); }
 setVoiceBtn();
 if(!('speechSynthesis' in window)) document.getElementById('voiceBtn').style.display = 'none';
+/* 音声：Chrome・Edge・Safari で確実に鳴るように、声の読み込みを待ち、
+   cancel 直後の speak が消える不具合をさけ、読み上げ中の発話を保持する */
+var JA_VOICE=null, SAY_U=null, SAY_WARNED=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang)||/Japanese|日本語/.test(x.name);});
+  var pref=['Google 日本語','Microsoft Nanami','Microsoft Ayumi','Microsoft Haruka','Kyoko','O-Ren','Otoya'];
+  JA_VOICE=null;
+  for(var i=0;i<pref.length&&!JA_VOICE;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].name.indexOf(pref[i])>=0){JA_VOICE=vs[j];break;} } }
+  if(!JA_VOICE&&vs.length) JA_VOICE=vs[0];
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
 function say(text, force){
-    if(!('speechSynthesis' in window) || (!voiceOn && !force)) return;
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = 1.0;
-    var v = speechSynthesis.getVoices().filter(function(x){ return /^ja/i.test(x.lang); })[0]; if(v) u.voice = v;
-    speechSynthesis.speak(u);
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force)) return;
+  if(!JA_VOICE) pickVoice();
+  var ss=window.speechSynthesis;
+  if(ss.speaking||ss.pending) ss.cancel();
+  setTimeout(function(){
+    SAY_U=new SpeechSynthesisUtterance(text);
+    SAY_U.lang='ja-JP'; SAY_U.rate=1.0; SAY_U.volume=1;
+    if(JA_VOICE) SAY_U.voice=JA_VOICE;
+    SAY_U.onerror=function(e){ if(window.console) console.warn('speech error', e.error); };
+    ss.resume();
+    ss.speak(SAY_U);
+    if(!JA_VOICE&&!SAY_WARNED){ SAY_WARNED=true; setTimeout(function(){ if(!ss.speaking) alertNoVoice(); },1500); }
+  },120);
+}
+function alertNoVoice(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 16px;border-radius:10px;font-size:.85em;z-index:6000;max-width:92%;line-height:1.6;';
+  d.textContent='このブラウザでは日本語の読み上げ音声が見つかりませんでした。Google Chrome か Microsoft Edge でお試しください。音量とミュートも確認してください。';
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); },7000);
 }
 function readable(el){
     var c = el.cloneNode(true); c.querySelectorAll('button').forEach(function(b){ b.remove(); });
@@ -359,17 +385,17 @@ function answer(d, q, btn, c){
     var all = document.querySelectorAll('.q4'), done = document.querySelectorAll('.q4.done');
     if(done.length === all.length){
         var n = document.querySelectorAll('.q4[data-ok="1"]').length;
-        document.getElementById('mtResult').textContent = n + ' / ' + all.length + ' 問正解' + (n === all.length ? '　🎉 全問正解！' : '　まちがえた問題は、上の赤シートで確かめよう');
+        document.getElementById('mtResult').textContent = n + ' / ' + all.length + ' 問正解' + (n === all.length ? '　🎉 全問正解！' : '　間違えた問題は、上の赤シートで確かめよう');
         if(n === all.length) setTimeout(startCnf, 400);
     }
 }
 function showPop(q, ok){
-    document.getElementById('popMark').textContent = ok ? '⭕ 正解！' : '❌ ざんねん…';
+    document.getElementById('popMark').textContent = ok ? '⭕ 正解！' : '❌ 残念…';
     document.getElementById('popMark').className = 'pop-mark ' + (ok ? 'ok' : 'ng');
     document.getElementById('popAns').textContent = '答え：' + q.c[0];
     document.getElementById('popExp').textContent = q.e;
     document.getElementById('popBg').classList.add('show');
-    POP_SAY = (ok ? '正解！' : 'ざんねん。答えは、' + (q.ra || q.c[0]) + '。') + (q.v || q.e);
+    POP_SAY = (ok ? '正解！' : '残念。答えは、' + (q.ra || q.c[0]) + '。') + (q.v || q.e);
     say(POP_SAY);
 }
 function closePop(){ document.getElementById('popBg').classList.remove('show'); if(window.speechSynthesis) speechSynthesis.cancel(); }
