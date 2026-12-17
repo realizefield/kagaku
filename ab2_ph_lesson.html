@@ -420,6 +420,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab2_ph_practice.html">🎯 練習問題へ</a></nav>
@@ -439,6 +440,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">0</span>水のイオン積 Kw</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>純粋な水も、ほんのわずかだけ電離しています。</p><p>\[\mathrm{H_2O \rightleftarrows H^+ + OH^-}\]</p><p>水溶液の中の <strong>[H⁺] と [OH⁻] をかけた値は、温度が同じならいつも一定</strong>です。これを <strong class="rs">水のイオン積 Kw</strong> といいます。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】水のイオン積（25℃）</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\(K_\mathrm{w}=[\mathrm{H^+}][\mathrm{OH^-}]=1.0\times10^{-14}\ (\mathrm{mol/L})^2\)</strong><br>酸性・中性・塩基性のどの水溶液でも、温度が変わらなければ一定。</div></div>
@@ -446,7 +450,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>酸性：[H⁺] ＞ 1.0×10⁻⁷ ＞ [OH⁻]　　塩基性：[H⁺] ＜ 1.0×10⁻⁷ ＜ [OH⁻]</strong></div></div>
 </div></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>[H⁺] と [OH⁻] は<strong class="rs">シーソー</strong>のようなものです。かけ算の答えがいつも 10⁻¹⁴ なので、片方が10倍に上がると、もう片方は 1/10 に下がります。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① Kw ＝ [H⁺][OH⁻] ＝ <b>1.0×10⁻¹⁴</b></li><li>② 中性は どちらも <b>10⁻⁷</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>25℃で [H⁺]＝1.0×10⁻³ mol/L のとき、[OH⁻] は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10⁻³</button>
 <button class="q4-c" data-v="b">イ：1.0×10⁻⁷</button>
 <button class="q4-c" data-v="c">ウ：1.0×10⁻¹¹</button>
@@ -455,11 +461,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：温度が変わらなければ一定</button>
 <button class="q4-c" data-v="c">ウ：いつも 1.0×10⁻⁷</button>
 <button class="q4-c" data-v="d">エ：塩基性では 0 になる</button></div><div class="q4-exp">正解は<strong>イ：温度が変わらなければ一定</strong>。<br>Kw は<strong>温度だけで決まる</strong>値です。酸性でも塩基性でも同じ温度なら一定です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>25℃で、水のイオン積 Kw の値はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：14 (mol/L)²</button>
+<button class="q4-c" data-v="b">イ：1.0×10⁻¹ (mol/L)²</button>
+<button class="q4-c" data-v="c">ウ：1.0×10⁻⁷ (mol/L)²</button>
+<button class="q4-c" data-v="d">エ：1.0×10⁻¹⁴ (mol/L)²</button>
+</div><div class="q4-exp">正解は<strong>エ：1.0×10⁻¹⁴ (mol/L)²</strong>。<br>25℃で [H⁺][OH⁻]＝1.0×10⁻¹⁴ (mol/L)² です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>[H⁺] が10倍になると、[OH⁻] はどうなるか（温度一定）。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1/10 になる</button>
+<button class="q4-c" data-v="b">イ：100倍になる</button>
+<button class="q4-c" data-v="c">ウ：10倍になる</button>
+<button class="q4-c" data-v="d">エ：変わらない</button>
+</div><div class="q4-exp">正解は<strong>ア：1/10 になる</strong>。<br>かけ算の答え Kw が一定なので、片方が10倍になると、もう片方は1/10になります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>25℃の中性の水溶液の [OH⁻] はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：7 mol/L</button>
+<button class="q4-c" data-v="b">イ：1.0×10⁻¹⁴ mol/L</button>
+<button class="q4-c" data-v="c">ウ：1.0 mol/L</button>
+<button class="q4-c" data-v="d">エ：1.0×10⁻⁷ mol/L</button>
+</div><div class="q4-exp">正解は<strong>エ：1.0×10⁻⁷ mol/L</strong>。<br>中性では [H⁺]＝[OH⁻]＝1.0×10⁻⁷ mol/L です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>pH（水素イオン指数）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>[H⁺] は 10⁻³ や 10⁻¹¹ のように小さな数になるので、<strong class="rs">指数の数字</strong>だけを取り出して表します。これが pH です。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】pH の定義</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\([\mathrm{H^+}]=10^{-n}\ \mathrm{mol/L}\ のとき\ \ \mathrm{pH}=n\)</strong><br>\(\mathrm{pH}=-\log_{10}[\mathrm{H^+}]\)</div></div>
@@ -511,7 +535,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="ex-ans">答え　<span class="ans">10³ 倍（1000倍）</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>pH の差を見ると 5－2＝3。pH が 1 ちがうと 10 倍なので、3 ちがうと 10×10×10＝<strong class="rs">10³ 倍</strong>。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① [H⁺] ＝ 10⁻ⁿ → <b>pH ＝ n</b></li><li>② <b>7</b> より小さいと酸性</li><li>③ pH 1 ちがうと <b>10倍</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>[H⁺]＝1.0×10⁻⁴ mol/L の水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4</button>
 <button class="q4-c" data-v="b">イ：10</button>
 <button class="q4-c" data-v="c">ウ：－4</button>
@@ -520,11 +546,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：10⁵倍</button>
 <button class="q4-c" data-v="c">ウ：10⁶倍</button>
 <button class="q4-c" data-v="d">エ：1/10⁵倍</button></div><div class="q4-exp">正解は<strong>イ：10⁵倍</strong>。<br>\(\dfrac{10^{-1}}{10^{-6}}=10^{5}\) 倍。pH の差 5 → 10⁵ 倍。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>[H⁺]＝1.0×10⁻⁴ mol/L の水溶液の pH はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10</button>
+<button class="q4-c" data-v="b">イ：0.0001</button>
+<button class="q4-c" data-v="c">ウ：－4</button>
+<button class="q4-c" data-v="d">エ：4</button>
+</div><div class="q4-exp">正解は<strong>エ：4</strong>。<br>[H⁺]＝10⁻ⁿ のとき pH＝n なので、pH は4です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>pH が 9 の水溶液の性質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：中性</button>
+<button class="q4-c" data-v="b">イ：塩基性</button>
+<button class="q4-c" data-v="c">ウ：酸性</button>
+<button class="q4-c" data-v="d">エ：わからない</button>
+</div><div class="q4-exp">正解は<strong>イ：塩基性</strong>。<br>pH が7より大きいので塩基性です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>pH3 の水溶液は、pH4 の水溶液とくらべて [H⁺] が何倍か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1倍</button>
+<button class="q4-c" data-v="b">イ：1/10倍</button>
+<button class="q4-c" data-v="c">ウ：3倍</button>
+<button class="q4-c" data-v="d">エ：10倍</button>
+</div><div class="q4-exp">正解は<strong>エ：10倍</strong>。<br>pH が1小さいと [H⁺] は10倍です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>pH の計算は4つのパターン</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>問題を見たら、まず次の3つをチェックします。<br>① <strong class="rs">酸か塩基か</strong>（塩基なら [OH⁻] から考える）<br>② <strong class="rs">価数</strong>（H₂SO₄、Ca(OH)₂、Ba(OH)₂ は2価）<br>③ <strong class="rs">電離度</strong>（強酸・強塩基は α＝1、弱酸・弱塩基は α が問題文にある）</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>こんなとき</th><th>解き方</th></tr>
 <tr><td>① [H⁺] がわかる</td><td>[H⁺]＝10⁻ⁿ が問題にある</td><td>pH＝n</td></tr>
@@ -536,16 +580,41 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>\([\mathrm{H^+}]=\text{価数}\times c\times\alpha\)</strong><br>酸の濃度 c〔mol/L〕、電離度 α（強酸は 1）</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>\([\mathrm{OH^-}]=\text{価数}\times c\times\alpha\)</strong><br>塩基の濃度 c〔mol/L〕、電離度 α（強塩基は 1）</div></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 価数 × c × α</li><li>② 塩基は <b>[OH⁻]</b> から</li><li>③ うすめても mol は同じ</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>0.010 mol/L の水酸化ナトリウム水溶液の pH を求めるとき、最初に求めるものは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：[H⁺]</button>
 <button class="q4-c" data-v="b">イ：[OH⁻]</button>
 <button class="q4-c" data-v="c">ウ：Kw</button>
 <button class="q4-c" data-v="d">エ：pH</button></div><div class="q4-exp">正解は<strong>イ：[OH⁻]</strong>。<br>塩基なので、まず<strong>[OH⁻]</strong> を求めてから [H⁺] に直します（パターン③）。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>pH を求めるとき、まずチェックしないものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：電離度</button>
+<button class="q4-c" data-v="b">イ：価数</button>
+<button class="q4-c" data-v="c">ウ：酸か塩基か</button>
+<button class="q4-c" data-v="d">エ：溶液の色</button>
+</div><div class="q4-exp">正解は<strong>エ：溶液の色</strong>。<br>酸か塩基か・価数・電離度の3つをチェックします。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>酸の [H⁺] を求める式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：価数 ＋ 濃度</button>
+<button class="q4-c" data-v="b">イ：濃度 ÷ 価数</button>
+<button class="q4-c" data-v="c">ウ：濃度 × 体積</button>
+<button class="q4-c" data-v="d">エ：価数 × 濃度 × 電離度</button>
+</div><div class="q4-exp">正解は<strong>エ：価数 × 濃度 × 電離度</strong>。<br>[H⁺]＝価数×c×α です。強酸なら α＝1 です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>塩基の水溶液の pH を求めるとき、最初に求めるものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：体積</button>
+<button class="q4-c" data-v="b">イ：pOH を14でわった値</button>
+<button class="q4-c" data-v="c">ウ：[H⁺]</button>
+<button class="q4-c" data-v="d">エ：[OH⁻]</button>
+</div><div class="q4-exp">正解は<strong>エ：[OH⁻]</strong>。<br>塩基はまず [OH⁻] を求め、Kw から [H⁺] を出します。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>水でうすめたとき、変わらないものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：H⁺ の濃度</button>
+<button class="q4-c" data-v="b">イ：溶液の体積</button>
+<button class="q4-c" data-v="c">ウ：H⁺ の物質量</button>
+<button class="q4-c" data-v="d">エ：pH</button>
+</div><div class="q4-exp">正解は<strong>ウ：H⁺ の物質量</strong>。<br>水を加えても、溶けている H⁺ の物質量は変わりません。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>パターン②：酸の pH</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題1】0.0050 mol/L の硫酸 H₂SO₄ 水溶液の pH を求めよ。（強酸、α＝1）</div><div class="ex-q"></div>
 <div class="ex-ans"><div>硫酸は <strong>2価</strong> の強酸。H₂SO₄ → 2H⁺ ＋ SO₄²⁻</div>\[[\mathrm{H^+}]=2\times0.0050\times1=0.010=1.0\times10^{-2}\ \mathrm{mol/L}\]<div>[H⁺]＝10⁻² なので</div>\[\mathrm{pH}=-\log_{10}10^{-2}=2\]</div>
 <div class="ex-ans">答え　<span class="ans">pH＝2</span></div>
@@ -565,7 +634,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="mb-row"><span class="mb-wrong">✕ 硫酸 0.0050 mol/L → [H⁺]＝0.0050 → pH＝2.3</span><br><span class="mb-right">○ 硫酸は2価。[H⁺]＝2×0.0050＝0.010 → pH＝2</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 酢酸 0.10 mol/L → pH＝1</span><br><span class="mb-right">○ 酢酸は弱酸。電離度 α をかけ忘れない（[H⁺]＝0.10×0.010）</span></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 硫酸は<b>2価</b></li><li>② 弱酸は <b>α</b> をかける</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>1.0×10⁻² mol/L の塩酸の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1</button>
 <button class="q4-c" data-v="b">イ：2</button>
 <button class="q4-c" data-v="c">ウ：12</button>
@@ -574,11 +645,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：3</button>
 <button class="q4-c" data-v="c">ウ：4</button>
 <button class="q4-c" data-v="d">エ：1.6</button></div><div class="q4-exp">正解は<strong>イ：3</strong>。<br>\([\mathrm{H^+}]=1\times0.040\times0.025=1.0\times10^{-3}\) → pH＝<strong>3</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>0.010 mol/L の塩酸（強酸）の pH はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2</button>
+<button class="q4-c" data-v="b">イ：12</button>
+<button class="q4-c" data-v="c">ウ：3</button>
+<button class="q4-c" data-v="d">エ：1</button>
+</div><div class="q4-exp">正解は<strong>ア：2</strong>。<br>[H⁺]＝1×0.010×1＝1.0×10⁻² なので pH は2です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>0.0050 mol/L の硫酸の [H⁺] はいくらか（α＝1）。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.0025 mol/L</button>
+<button class="q4-c" data-v="b">イ：0.0050 mol/L</button>
+<button class="q4-c" data-v="c">ウ：0.020 mol/L</button>
+<button class="q4-c" data-v="d">エ：0.010 mol/L</button>
+</div><div class="q4-exp">正解は<strong>エ：0.010 mol/L</strong>。<br>硫酸は2価なので 2×0.0050＝0.010 mol/L です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>0.10 mol/L の酢酸（α＝0.010）の pH はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4</button>
+<button class="q4-c" data-v="b">イ：2</button>
+<button class="q4-c" data-v="c">ウ：3</button>
+<button class="q4-c" data-v="d">エ：1</button>
+</div><div class="q4-exp">正解は<strong>ウ：3</strong>。<br>[H⁺]＝0.10×0.010＝1.0×10⁻³ なので pH は3です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>パターン③：塩基の pH</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-4"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題4】5.0×10⁻² mol/L の水酸化バリウム Ba(OH)₂ 水溶液の pH を求めよ。〈工学院大〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>Ba(OH)₂ → Ba²⁺ ＋ 2OH⁻ なので <strong>2価</strong> の強塩基</div>\[[\mathrm{OH^-}]=2\times5.0\times10^{-2}\times1=1.0\times10^{-1}\ \mathrm{mol/L}\]<div>水のイオン積から [H⁺] を求める</div>\[[\mathrm{H^+}]=\frac{K_\mathrm{w}}{[\mathrm{OH^-}]}=\frac{1.0\times10^{-14}}{1.0\times10^{-1}}=1.0\times10^{-13}\ \mathrm{mol/L}\]<div></div>\[\mathrm{pH}=13\]</div>
 <div class="ex-ans">答え　<span class="ans">pH＝13</span></div>
@@ -589,7 +678,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="ex-ans">答え　<span class="ans">pH＝10.6</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>pOH で考えると、\(\mathrm{pOH}=-\log_{10}(4.0\times10^{-4})=4-2\log_{10}2=4-0.60=3.4\)。<br>pH＝14－3.4＝<strong class="rs">10.6</strong>。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① まず <b>[OH⁻]</b> を求める</li><li>② [H⁺] ＝ Kw ÷ [OH⁻]</li><li>③ pH ＋ pOH ＝ <b>14</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>1.0×10⁻³ mol/L の KOH 水溶液の pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
 <button class="q4-c" data-v="b">イ：11</button>
 <button class="q4-c" data-v="c">ウ：13</button>
@@ -598,11 +689,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：12</button>
 <button class="q4-c" data-v="c">ウ：3</button>
 <button class="q4-c" data-v="d">エ：9</button></div><div class="q4-exp">正解は<strong>ア：11</strong>。<br>\([\mathrm{OH^-}]=0.050\times0.020=1.0\times10^{-3}\) → pOH＝3 → pH＝<strong>11</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>0.010 mol/L の NaOH 水溶液の pH はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2</button>
+<button class="q4-c" data-v="b">イ：14</button>
+<button class="q4-c" data-v="c">ウ：10</button>
+<button class="q4-c" data-v="d">エ：12</button>
+</div><div class="q4-exp">正解は<strong>エ：12</strong>。<br>[OH⁻]＝10⁻² → [H⁺]＝10⁻¹⁴÷10⁻²＝10⁻¹²、pH は12です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>pH ＋ pOH の値（25℃）はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：7</button>
+<button class="q4-c" data-v="b">イ：1</button>
+<button class="q4-c" data-v="c">ウ：14</button>
+<button class="q4-c" data-v="d">エ：10</button>
+</div><div class="q4-exp">正解は<strong>ウ：14</strong>。<br>25℃では pH＋pOH＝14 です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>[OH⁻]＝1.0×10⁻³ mol/L の水溶液の pOH はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
+<button class="q4-c" data-v="b">イ：－3</button>
+<button class="q4-c" data-v="c">ウ：7</button>
+<button class="q4-c" data-v="d">エ：11</button>
+</div><div class="q4-exp">正解は<strong>ア：3</strong>。<br>[OH⁻]＝10⁻ᵐ のとき pOH＝m なので3です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">5</span>パターン④：うすめる（希釈）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab2_ph_lesson-5"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>水を加えても、溶けている酸（H⁺）の<strong class="rs">物質量は変わりません</strong>。体積が10倍になれば濃度は 1/10 になり、強酸なら pH は 1 大きくなります。</p></div>
 <div class="ex-box"><div class="ex-title">【例題6】pH1.0 の塩酸 10 mL に水を加えて pH3.0 にした。水溶液の体積は何 mL か。〈センター〉</div><div class="ex-q"></div>
 <div class="ex-ans"><div>pH1.0 → [H⁺]＝1.0×10⁻¹、pH3.0 → [H⁺]＝1.0×10⁻³。H⁺ の物質量は変わらないので、体積を V〔mL〕とすると</div>\[1.0\times10^{-1}\times\frac{10}{1000}=1.0\times10^{-3}\times\frac{V}{1000}\]<div></div>\[V=\frac{1.0\times10^{-1}\times10}{1.0\times10^{-3}}=1000\ \mathrm{mL}\]</div>
@@ -615,7 +724,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 </div>
 
 <div class="warn-box"><span class="label">⚠ 酸をうすめても pH は 7 をこえない</span><br>1.0×10⁻³ mol/L の塩酸を 10⁵ 倍にうすめると、計算では [H⁺]＝1.0×10⁻⁸（pH 8）になりますが、<strong>酸をいくらうすめても塩基性にはなりません</strong>。水そのものの H⁺（10⁻⁷）が無視できなくなり、pH は 7 に近づくだけです。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① うすめても H⁺ の <b>mol</b> は同じ</li><li>② 10倍にうすめると pH は <b>1</b> 大きく</li><li>③ 酸は pH <b>7</b> をこえない</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>pH2 の塩酸を水で100倍にうすめた。pH は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
 <button class="q4-c" data-v="b">イ：4</button>
 <button class="q4-c" data-v="c">ウ：102</button>
@@ -624,6 +735,21 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：約 7（7 より少し小さい）</button>
 <button class="q4-c" data-v="c">ウ：5</button>
 <button class="q4-c" data-v="d">エ：2</button></div><div class="q4-exp">正解は<strong>イ：約 7（7 より少し小さい）</strong>。<br>計算では 8 ですが、酸をうすめても塩基性にはなりません。pH は<strong>7 に近づく</strong>（7 より少し小さい）。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>pH2 の塩酸を水で100倍にうすめると、pH はいくらになるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：200</button>
+<button class="q4-c" data-v="b">イ：3</button>
+<button class="q4-c" data-v="c">ウ：4</button>
+<button class="q4-c" data-v="d">エ：2</button>
+</div><div class="q4-exp">正解は<strong>ウ：4</strong>。<br>強酸を100倍（10²倍）にうすめると、pH は2大きくなって4です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>pH5 の塩酸を1000倍にうすめると、pH はどうなるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2になる</button>
+<button class="q4-c" data-v="b">イ：8になる</button>
+<button class="q4-c" data-v="c">ウ：5のまま</button>
+<button class="q4-c" data-v="d">エ：7に近づく（7はこえない）</button>
+</div><div class="q4-exp">正解は<strong>エ：7に近づく（7はこえない）</strong>。<br>酸をいくらうすめても塩基性にはならず、pH は7に近づくだけです。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>強酸を10倍にうすめると、pH はどうなるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：変わらない</button>
+<button class="q4-c" data-v="b">イ：1小さくなる</button>
+<button class="q4-c" data-v="c">ウ：1大きくなる</button>
+<button class="q4-c" data-v="d">エ：10大きくなる</button>
+</div><div class="q4-exp">正解は<strong>ウ：1大きくなる</strong>。<br>濃度が1/10になるので、pH は1大きくなります。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <section class="matome2" id="matome">
@@ -822,5 +948,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"ab2_ph_lesson-0": [{"ic": "💧", "t": "水もわずかに電離", "d": "H₂O ⇄ H⁺ ＋ OH⁻<br>純粋な水も、ほんの少しだけ電離している", "say": "純粋な水も、ほんのわずかだけ電離して、水素イオンと水酸化物イオンに分かれています。", "a": "koe/audio/ab2_ph_lesson/0_0.mp3"}, {"ic": "✖️", "t": "水のイオン積 Kw", "d": "[H⁺][OH⁻] ＝ <b>1.0×10⁻¹⁴</b>（25℃）<br>温度が同じなら<b>いつも一定</b>", "say": "水溶液の中の、水素イオンの濃度と水酸化物イオンの濃度をかけた値は、温度が同じなら、いつも一定です。これを水のイオン積といい、25度で、1.0かける10のマイナス14乗です。", "a": "koe/audio/ab2_ph_lesson/0_1.mp3"}, {"ic": "⚖️", "t": "中性・酸性・塩基性", "d": "中性：[H⁺] ＝ [OH⁻] ＝ <b>1.0×10⁻⁷</b><br>酸性：[H⁺] が大きい　塩基性：[OH⁻] が大きい", "say": "中性では、どちらも1.0かける10のマイナス7乗です。水素イオンのほうが多ければ酸性、水酸化物イオンのほうが多ければ塩基性です。", "a": "koe/audio/ab2_ph_lesson/0_2.mp3"}, {"ic": "🎠", "t": "シーソー", "d": "片方が <b>10倍</b> → もう片方は <b>1/10</b>", "say": "2つの濃度はシーソーのようなものです。かけ算の答えがいつも同じなので、片方が10倍になると、もう片方は10分の1になります。", "a": "koe/audio/ab2_ph_lesson/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① Kw ＝ [H⁺][OH⁻] ＝ <b>1.0×10⁻¹⁴</b><br>② 中性は どちらも <b>10⁻⁷</b>", "say": "ポイントです。水のイオン積は、1.0かける10のマイナス14乗。中性では、どちらも10のマイナス7乗です。", "a": "koe/audio/ab2_ph_lesson/0_4.mp3"}], "ab2_ph_lesson-1": [{"ic": "📏", "t": "pH", "d": "[H⁺] ＝ 10⁻ⁿ のとき <b>pH ＝ n</b><br>指数の数字だけ取り出したもの", "say": "水素イオンの濃度はとても小さい数なので、10のマイナス何乗の、指数の数字だけを取り出して表します。これがペーハーです。10のマイナスエヌ乗なら、ペーハーはエヌです。", "a": "koe/audio/ab2_ph_lesson/1_0.mp3"}, {"ic": "🌈", "t": "pH と性質", "d": "pH ＜ 7 → <b>酸性</b>　pH ＝ 7 → 中性<br>pH ＞ 7 → <b>塩基性</b>", "say": "ペーハーが7より小さいと酸性、7なら中性、7より大きいと塩基性です。ペーハーさん、酸は7より小さい、と覚えましょう。", "a": "koe/audio/ab2_ph_lesson/1_1.mp3"}, {"ic": "🔟", "t": "1 ちがうと 10倍", "d": "pH が 1 小さい → H⁺ は <b>10倍</b><br>pH2 と pH5 → 10³ ＝ <b>1000倍</b>", "say": "ペーハーが1小さくなると、水素イオンは10倍濃くなります。ペーハー2とペーハー5では、3ちがうので、10かける10かける10で、1000倍です。", "a": "koe/audio/ab2_ph_lesson/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① [H⁺] ＝ 10⁻ⁿ → <b>pH ＝ n</b><br>② <b>7</b> より小さいと酸性<br>③ pH 1 ちがうと <b>10倍</b>", "say": "ポイントです。10のマイナスエヌ乗ならペーハーはエヌ。7より小さいと酸性。ペーハーが1ちがうと、濃さは10倍ちがいます。", "a": "koe/audio/ab2_ph_lesson/1_3.mp3"}], "ab2_ph_lesson-2": [{"ic": "✅", "t": "3つのチェック", "d": "① 酸か塩基か　② <b>価数</b>　③ <b>電離度</b>", "say": "ペーハーの計算問題を見たら、まず3つをチェックします。酸か塩基か、価数はいくつか、電離度はいくつか、です。", "a": "koe/audio/ab2_ph_lesson/2_0.mp3"}, {"ic": "🧮", "t": "[H⁺] の求め方", "d": "[H⁺] ＝ <b>価数 × c × α</b><br>強酸は α ＝ 1", "say": "酸なら、水素イオンの濃度は、価数かける濃度かける電離度です。強酸なら電離度は1です。", "a": "koe/audio/ab2_ph_lesson/2_1.mp3"}, {"ic": "🔄", "t": "塩基のとき", "d": "[OH⁻] ＝ 価数 × c × α<br>→ [H⁺] ＝ <b>Kw ÷ [OH⁻]</b>", "say": "塩基なら、まず水酸化物イオンの濃度を同じように求めます。それから、水のイオン積をわって、水素イオンの濃度を出します。", "a": "koe/audio/ab2_ph_lesson/2_2.mp3"}, {"ic": "💦", "t": "うすめるとき", "d": "H⁺ の<b>物質量は変わらない</b><br>○倍にうすめる → 濃度は 1/○", "say": "水でうすめるときは、水素イオンの物質量は変わりません。何倍にうすめたかで、濃度が何分の1になるかを考えます。", "a": "koe/audio/ab2_ph_lesson/2_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 価数 × c × α<br>② 塩基は <b>[OH⁻]</b> から<br>③ うすめても mol は同じ", "say": "ポイントです。濃度は価数かける濃度かける電離度。塩基は水酸化物イオンから考えます。うすめてもモルは同じです。", "a": "koe/audio/ab2_ph_lesson/2_4.mp3"}], "ab2_ph_lesson-3": [{"ic": "🧪", "t": "硫酸の pH", "d": "0.0050mol/L の H₂SO₄（<b>2価</b>）<br>[H⁺] ＝ 2 × 0.0050 ＝ 1.0×10⁻² → <b>pH 2</b>", "say": "0.0050モルパーリットルの硫酸です。硫酸は2価の強酸なので、2かける0.0050で、水素イオンは1.0かける10のマイナス2乗。ペーハーは2です。", "a": "koe/audio/ab2_ph_lesson/3_0.mp3"}, {"ic": "🍶", "t": "酢酸の pH", "d": "0.10mol/L、α ＝ 0.010<br>[H⁺] ＝ 0.10 × 0.010 ＝ 10⁻³ → <b>pH 3</b>", "say": "0.10モルパーリットルの酢酸で、電離度が0.010のときです。弱酸なので電離度をかけて、0.10かける0.010で、10のマイナス3乗。ペーハーは3です。", "a": "koe/audio/ab2_ph_lesson/3_1.mp3"}, {"ic": "⚠️", "t": "よくある間違い", "d": "硫酸の<b>2価</b>を忘れる<br>酢酸の<b>電離度</b>をかけ忘れる", "say": "硫酸の2価を忘れたり、酢酸の電離度をかけ忘れたりするまちがいが多いので、注意しましょう。", "a": "koe/audio/ab2_ph_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 硫酸は<b>2価</b><br>② 弱酸は <b>α</b> をかける", "say": "ポイントです。硫酸は2価、弱酸は電離度をかけます。", "a": "koe/audio/ab2_ph_lesson/3_3.mp3"}], "ab2_ph_lesson-4": [{"ic": "🧴", "t": "水酸化バリウムの pH", "d": "Ba(OH)₂（2価）5.0×10⁻²mol/L<br>[OH⁻] ＝ 2 × 5.0×10⁻² ＝ 1.0×10⁻¹", "say": "水酸化バリウムは2価の強塩基です。5.0かける10のマイナス2乗モルパーリットルなら、2をかけて、水酸化物イオンは1.0かける10のマイナス1乗です。", "a": "koe/audio/ab2_ph_lesson/4_0.mp3"}, {"ic": "➗", "t": "[H⁺] に直す", "d": "[H⁺] ＝ 10⁻¹⁴ ÷ 10⁻¹ ＝ 10⁻¹³<br>→ <b>pH 13</b>", "say": "水のイオン積を使って、10のマイナス14乗を、10のマイナス1乗でわると、水素イオンは10のマイナス13乗。ペーハーは13です。", "a": "koe/audio/ab2_ph_lesson/4_1.mp3"}, {"ic": "🔀", "t": "別解：pOH", "d": "[OH⁻] ＝ 10⁻ᵐ → pOH ＝ m<br><b>pH ＋ pOH ＝ 14</b>", "say": "別の解き方もあります。水酸化物イオンが10のマイナスエム乗なら、ピーオーエイチはエム。ペーハーたすピーオーエイチは14なので、14から1を引いて13です。", "a": "koe/audio/ab2_ph_lesson/4_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① まず <b>[OH⁻]</b> を求める<br>② [H⁺] ＝ Kw ÷ [OH⁻]<br>③ pH ＋ pOH ＝ <b>14</b>", "say": "ポイントです。塩基は、まず水酸化物イオンを求めて、水のイオン積でわります。ペーハーたすピーオーエイチは14です。", "a": "koe/audio/ab2_ph_lesson/4_3.mp3"}], "ab2_ph_lesson-5": [{"ic": "💦", "t": "うすめても mol は同じ", "d": "体積 <b>10倍</b> → 濃度 <b>1/10</b><br>強酸なら pH は <b>1 大きく</b>なる", "say": "水を加えても、溶けている水素イオンの物質量は変わりません。体積が10倍になれば濃度は10分の1になり、強酸ならペーハーは1大きくなります。", "a": "koe/audio/ab2_ph_lesson/5_0.mp3"}, {"ic": "🧮", "t": "例：pH1 → pH3", "d": "pH が 2 大きい → 濃度 1/100<br>体積 100倍：10mL → <b>1000mL</b>", "say": "ペーハー1の塩酸10ミリリットルを、ペーハー3にする例です。ペーハーが2大きくなったので、濃度は100分の1。体積は100倍で、1000ミリリットルです。", "a": "koe/audio/ab2_ph_lesson/5_1.mp3"}, {"ic": "⚠️", "t": "7 はこえない", "d": "酸をいくらうすめても<br><b>塩基性にはならない</b>（pH は 7 に近づくだけ）", "say": "注意点です。酸をいくらうすめても、塩基性にはなりません。水そのものの水素イオンが無視できなくなって、ペーハーは7に近づくだけです。", "a": "koe/audio/ab2_ph_lesson/5_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① うすめても H⁺ の <b>mol</b> は同じ<br>② 10倍にうすめると pH は <b>1</b> 大きく<br>③ 酸は pH <b>7</b> をこえない", "say": "ポイントです。うすめても水素イオンのモルは同じ。10倍にうすめるとペーハーは1大きくなります。酸は、ペーハー7をこえません。", "a": "koe/audio/ab2_ph_lesson/5_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>
