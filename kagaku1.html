@@ -87,6 +87,7 @@
         .next-link { display: inline-block; margin: 20px 8px 0; padding: 12px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
         .next-link.sub { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
     </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <canvas id="confetti-canvas"></canvas>
@@ -107,6 +108,9 @@
 <div class="container">
     <div class="section-box">
         <div class="section-title">1. 純物質と混合物</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku1-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
         <p>
             <span class="rs">純物質</span>……1種類の物質だけでできているもの。純物質は<span class="rs">単体</span>と<span class="rs">化合物</span>に分類される。<br><br>
             <span class="rs">混合物</span>……2種類以上の物質が混ざり合っているもの。
@@ -128,9 +132,13 @@
                 <td>水 H₂O、塩化ナトリウム NaCl</td>
             </tr>
         </table>
-    </div>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 混ざっている → <b>混合物</b></li><li>② 1種類の物質 → <b>純物質</b></li><li>③ 純物質で、元素が1種類 → <b>単体</b>、2種類以上 → <b>化合物</b></li></ul></div><!--/koe-->
+</div>
     <div class="section-box">
         <div class="section-title">2. 混合物の分離方法</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku1-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
         <table>
             <tr><th style="width:140px;">方法</th><th>説明</th><th>例・ポイント</th></tr>
             <tr>
@@ -193,7 +201,8 @@
                 </div>
             </div>
         </div>
-    </div>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>固体と液体 → <b>ろ過</b>　沸点 → <b>蒸留・分留</b></li><li>固体→気体 → <b>昇華</b>　溶けやすさ → <b>抽出</b></li><li>温度と溶解度 → <b>再結晶</b>　吸着 → <b>クロマトグラフィー</b></li></ul></div><!--/koe-->
+</div>
     <div class="mt-box" id="minitest">
         <div class="mt-head">✏️ ミニテスト（4択・6問）</div>
         <div class="mt-lead">赤シートで覚えたら、答えてみよう。答えるとポップで説明が出て、音声で読み上げます。</div>
@@ -407,5 +416,6 @@ var cvs=document.getElementById("confetti-canvas"), ctx=cvs.getContext("2d"), pt
 function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(var i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,sp:Math.random()*3+2,c:"hsl("+Math.random()*360+",80%,60%)"}); updateCnf(); setTimeout(function(){ pts=[]; ctx.clearRect(0,0,cvs.width,cvs.height); },3500); }
 function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
 </script>
+<!--koe--><script>window.KOE={"kagaku1-0": [{"ic": "🧪", "t": "物質の分け方", "d": "物質は<b>純物質</b>と<b>混合物</b>の2つに分けられます", "say": "まずは、物質の分け方から見ていきましょう。物質は、純物質と混合物の2つに分けられます。", "a": "koe/audio/kagaku1/0_0.mp3"}, {"ic": "💧", "t": "純物質", "d": "<b>1種類</b>の物質だけでできているもの<br>例：水、酸素、塩化ナトリウム", "say": "純物質は、1種類の物質だけでできているものです。たとえば、水や酸素、塩化ナトリウムがそうです。", "a": "koe/audio/kagaku1/0_1.mp3"}, {"ic": "🧂", "t": "混合物", "d": "<b>2種類以上</b>の物質が混ざり合っているもの<br>例：食塩水、空気、海水", "say": "混合物は、2種類以上の物質が混ざり合っているものです。食塩水は、食塩と水が混ざっているので混合物です。空気や海水も混合物です。", "a": "koe/audio/kagaku1/0_2.mp3"}, {"ic": "🔬", "t": "単体と化合物", "d": "純物質はさらに2つに分かれます<br>単体：<b>1種類</b>の元素　例：O₂、Fe<br>化合物：<b>2種類以上</b>の元素　例：H₂O、NaCl", "say": "純物質は、さらに単体と化合物に分けられます。1種類の元素だけでできているものが単体で、酸素や鉄がそうです。2種類以上の元素でできているものが化合物で、水や塩化ナトリウムがそうです。", "a": "koe/audio/kagaku1/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 混ざっている → <b>混合物</b><br>② 1種類の物質 → <b>純物質</b><br>③ 純物質で、元素が1種類 → <b>単体</b>、2種類以上 → <b>化合物</b>", "say": "ポイントです。まず、混ざっているかどうかを見ます。混ざっていれば混合物です。1種類の物質なら純物質で、元素が1種類なら単体、2種類以上なら化合物です。", "a": "koe/audio/kagaku1/0_4.mp3"}], "kagaku1-1": [{"ic": "⚗️", "t": "混合物の分離", "d": "混合物から目的の物質を取り出す方法<br><b>何の違いを利用するか</b>に注目！", "say": "次は、混合物から目的の物質を取り出す方法です。7つの方法を、何の違いを利用するかに注目して覚えましょう。", "a": "koe/audio/kagaku1/1_0.mp3"}, {"ic": "🫗", "t": "ろ過", "d": "液体中の<b>固体</b>をろ紙でこし分ける<br>例：砂と水<br>ろうとの先はビーカーの<b>壁</b>につける", "say": "ろ過は、液体に混じっている固体を、ろ紙でこし分ける方法です。砂と水を分けるときに使います。ろうとの先は、ビーカーの壁につけます。", "a": "koe/audio/kagaku1/1_1.mp3"}, {"ic": "♨️", "t": "蒸留・分留", "d": "<b>沸点</b>の差で分ける<br>蒸留：海水 → 純水<br>分留：原油 → ガソリン・灯油・重油", "say": "蒸留は、沸点の差を利用して、液体を蒸気にし、冷やして取り出す方法です。海水から純水を取り出せます。液体どうしの混合物を分けるときは分留といい、原油からガソリンや灯油を分けます。", "a": "koe/audio/kagaku1/1_2.mp3"}, {"ic": "💨", "t": "昇華", "d": "固体 → 直接<b>気体</b> → 冷やして固体<br>例：ヨウ素、ナフタレン", "say": "昇華は、固体を加熱して直接気体にし、冷やしてまた固体として取り出す方法です。ヨウ素やナフタレンで使います。", "a": "koe/audio/kagaku1/1_3.mp3"}, {"ic": "🧴", "t": "抽出・再結晶", "d": "抽出：溶媒への<b>溶けやすさ</b>の差（分液漏斗）<br>再結晶：<b>温度</b>による溶解度の差（硝酸カリウムの精製）", "say": "抽出は、溶媒への溶けやすさの違いを利用する方法で、分液漏斗を使います。再結晶は、温度によって溶ける量が変わることを利用して、純粋な結晶を取り出す方法です。", "a": "koe/audio/kagaku1/1_4.mp3"}, {"ic": "🎨", "t": "クロマトグラフィー", "d": "ろ紙などへの<b>吸着</b>の強さの差<br>例：インクの色素の分離", "say": "クロマトグラフィーは、ろ紙などへのくっつきやすさ、つまり吸着の強さの違いで分ける方法です。インクの色素を分けるときに使います。", "a": "koe/audio/kagaku1/1_5.mp3"}, {"ic": "🌡️", "t": "蒸留装置の注意", "d": "・<b>沸騰石</b>で突沸を防ぐ<br>・温度計の球部は<b>枝の付け根</b><br>・冷却水は<b>下から上</b>へ<br>・<b>密栓</b>をしない", "say": "蒸留装置では、注意点がよく出ます。沸騰石を入れて、突沸を防ぎます。温度計の球部は枝の付け根の高さにして、蒸気の温度を測ります。冷却水は下から上へ流します。そして、密栓はしません。", "a": "koe/audio/kagaku1/1_6.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "固体と液体 → <b>ろ過</b>　沸点 → <b>蒸留・分留</b><br>固体→気体 → <b>昇華</b>　溶けやすさ → <b>抽出</b><br>温度と溶解度 → <b>再結晶</b>　吸着 → <b>クロマトグラフィー</b>", "say": "ポイントです。何の違いを利用するかで覚えましょう。固体と液体ならろ過、沸点の差なら蒸留と分留、固体から直接気体なら昇華、溶けやすさなら抽出、温度による溶解度なら再結晶、吸着ならクロマトグラフィーです。", "a": "koe/audio/kagaku1/1_7.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>
