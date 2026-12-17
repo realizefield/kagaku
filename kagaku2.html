@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>化学基礎②：元素と単体・元素記号</title>
     <style>
         :root {
@@ -39,9 +40,64 @@
         .controls { text-align: center; margin-top: 30px; padding-bottom: 80px; }
         .main-btn { padding: 14px 28px; font-size: 1.05rem; cursor: pointer; border: none; border-radius: 8px; font-weight: bold; color: white; margin: 6px 8px; }
         #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+        /* ── 赤シート ── */
+        .sheet-bar { position: sticky; top: 0; z-index: 1000; background: var(--primary); color: #fff; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+        .sheet-bar .sb-title { font-weight: bold; font-size: .9em; width: 100%; text-align: center; }
+        .sheet-bar .sb-hint { font-size: .78em; opacity: .9; width: 100%; text-align: center; }
+        .sheet-btn, .voice-btn { font-family: inherit; font-size: .92em; font-weight: bold; padding: 8px 16px; border-radius: 30px; border: 2px solid #fff; background: #e2746a; color: #fff; cursor: pointer; }
+        .sheet-btn.off, .voice-btn.off { background: #fff; color: var(--primary); }
+        .voice-btn { background: #16a34a; }
+        .rs { color: #cc0000; font-weight: bold; border-radius: 3px; padding: 0 3px; cursor: pointer; display: inline-block; white-space: nowrap; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+        body.sheet-on .rs:not(.peek) { color: transparent; background: #e2746a; user-select: none; -webkit-user-select: none; }
+        body.sheet-on .rs.peek { background: #fde2df; }
+        @media (max-width: 760px) {
+            div[style*="position:relative"] > div[style*="position:absolute"] { position: static !important; margin-top: 8px; font-size: .9em !important; }
+        }
+        /* ── 4択ミニテスト ── */
+        .mt-box { margin-top: 30px; padding: 20px; border: 2px solid var(--accent); border-radius: 10px; background: #fffaf0; }
+        .mt-head { font-size: 1.15rem; font-weight: bold; color: #b45309; margin-bottom: 6px; }
+        .mt-lead { font-size: .88em; color: #555; margin-bottom: 14px; }
+        .q4 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #e5c07b; }
+        .q4:last-of-type { border-bottom: none; }
+        .q4-stem { font-weight: bold; line-height: 1.7; margin-bottom: 8px; }
+        .q4-num { display: inline-block; background: var(--primary); color: #fff; font-size: .78em; padding: 1px 8px; border-radius: 5px; margin-right: 6px; }
+        .q4-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .q4-c { font-family: inherit; text-align: left; padding: 10px 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-size: .92em; font-weight: bold; cursor: pointer; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+        .q4-c:hover { border-color: var(--primary); }
+        .q4-c.correct { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .q4-c.wrong { background: #dc2626; border-color: #dc2626; color: #fff; }
+        .q4-c:disabled { cursor: default; }
+        .q4-again { display: none; margin-top: 6px; font-family: inherit; font-size: .82em; background: none; border: none; color: var(--primary); text-decoration: underline; cursor: pointer; }
+        .q4.done .q4-again { display: inline-block; }
+        .mt-result { text-align: center; font-weight: bold; font-size: 1.1em; margin: 10px 0; color: var(--primary); min-height: 1.4em; }
+        .mt-btns { text-align: center; }
+        @media (max-width: 520px) { .q4-choices { grid-template-columns: 1fr; } }
+        /* ── ポップ説明 ── */
+        .pop-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 5000; padding: 16px; }
+        .pop-bg.show { display: flex; }
+        .pop { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 22px 20px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: popin .18s ease-out; }
+        @keyframes popin { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .pop-mark { font-size: 1.6em; font-weight: bold; text-align: center; margin-bottom: 6px; }
+        .pop-mark.ok { color: #16a34a; } .pop-mark.ng { color: #dc2626; }
+        .pop-ans { text-align: center; font-weight: bold; margin-bottom: 10px; }
+        .pop-exp { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 12px; border-radius: 0 8px 8px 0; line-height: 1.8; font-size: .95em; }
+        .pop-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .pop-btns button { font-family: inherit; font-weight: bold; font-size: .95em; padding: 10px 18px; border-radius: 30px; border: 2px solid var(--primary); cursor: pointer; }
+        .pop-say { background: #fff; color: var(--primary); }
+        .pop-close { background: var(--primary); color: #fff; }
+        /* ── まとめ（赤シート） ── */
+        .matome { margin-top: 30px; padding: 20px; border: 2px solid #e2746a; border-radius: 10px; background: #fff7f6; }
+        .matome-head { font-size: 1.15rem; font-weight: bold; color: #b91c1c; margin-bottom: 6px; }
+        .matome-lead { font-size: .86em; color: #555; margin-bottom: 10px; }
+        .matome ol { margin: 0; padding-left: 1.6em; }
+        .matome li { line-height: 2.1; margin-bottom: 6px; }
+        .say-btn { font-family: inherit; font-size: .8em; border: 1px solid #94a3b8; background: #fff; border-radius: 14px; padding: 0 8px; margin-left: 6px; cursor: pointer; vertical-align: middle; }
+        .next-link { display: inline-block; margin: 20px 8px 0; padding: 12px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
+        .next-link.sub { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
     </style>
 </head>
-<body>
+<body class="sheet-on">
 <canvas id="confetti-canvas"></canvas>
 <nav class="page-nav">
     <a href="kagaku1.html" class="nav-btn">① 純物質・混合物</a>
@@ -51,15 +107,11 @@
     <a href="kagaku3.html" class="nav-btn">⑤ 同素体・炎色反応</a>
     <a href="kagaku3-1.html" class="nav-btn">⑥ 演習</a>
 </nav>
-<div class="sticky-header">
-    <div class="challenge-panel">
-        <div>⏱ TIME: <span id="timerDisplay" class="timer">00.0s</span></div>
-        <div id="recordDisplay" style="font-size:0.85em;">記録なし</div>
-        <div style="font-size:0.85em;">化学基礎② 元素と単体・元素記号</div>
-    </div>
-    <div class="word-bank-container">
-        <div id="wordBank" class="word-bank">「チャレンジ開始」をクリックしてください。</div>
-    </div>
+<div class="sheet-bar" id="sheetBar">
+    <span class="sb-title">化学基礎②：元素と単体・元素記号</span>
+    <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートをはずす</button>
+    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+    <span class="sb-hint">かくれた言葉をタップすると1つずつ見られます</span>
 </div>
 <div class="container">
 
@@ -67,34 +119,34 @@
     <div class="section-box">
         <div class="section-title">1. 元素と単体の区別【重要】</div>
         <div class="point-box">
-            <span class="important">元素</span>…物質を構成する<span class="drop-zone" data-ans="成分" onclick="zCl(this)"></span>（実際に存在する物質ではない）<br>
-            <span class="important">単体</span>…1種類の元素でできた実際に存在する<span class="drop-zone" data-ans="物質" onclick="zCl(this)"></span>
+            <span class="important">元素</span>…物質を構成する<span class="rs">成分</span>（実際に存在する物質ではない）<br>
+            <span class="important">単体</span>…1種類の元素でできた実際に存在する<span class="rs">物質</span>
         </div>
         <table>
             <tr><th class="left">文章</th><th style="width:180px;">元素・単体の区別</th></tr>
             <tr>
                 <td class="left">水は<span class="important">水素</span>と<span class="important">酸素</span>からできている。</td>
-                <td>→ <span class="drop-zone" data-ans="元素" onclick="zCl(this)"></span>（成分の意味）</td>
+                <td>→ <span class="rs">元素</span>（成分の意味）</td>
             </tr>
             <tr>
                 <td class="left">空気は<span class="important">窒素</span>と<span class="important">酸素</span>の混合気体である。</td>
-                <td>→ <span class="drop-zone" data-ans="単体" onclick="zCl(this)"></span>（実物の意味）</td>
+                <td>→ <span class="rs">単体</span>（実物の意味）</td>
             </tr>
             <tr>
                 <td class="left">植物の光合成では<span class="important">酸素</span>が放出される。</td>
-                <td>→ <span class="drop-zone" data-ans="単体" onclick="zCl(this)"></span>（実物の意味）</td>
+                <td>→ <span class="rs">単体</span>（実物の意味）</td>
             </tr>
             <tr>
                 <td class="left">水俣病は<span class="important">水銀</span>汚染が原因といわれる。</td>
-                <td>→ <span class="drop-zone" data-ans="元素" onclick="zCl(this)"></span>（成分の意味）</td>
+                <td>→ <span class="rs">元素</span>（成分の意味）</td>
             </tr>
             <tr>
                 <td class="left">ホウレンソウには<span class="important">鉄</span>が含まれる。</td>
-                <td>→ <span class="drop-zone" data-ans="元素" onclick="zCl(this)"></span>（成分の意味）</td>
+                <td>→ <span class="rs">元素</span>（成分の意味）</td>
             </tr>
             <tr>
                 <td class="left"><span class="important">ヘリウム</span>は空気より軽いので気球に使われる。</td>
-                <td>→ <span class="drop-zone" data-ans="単体" onclick="zCl(this)"></span>（実物の意味）</td>
+                <td>→ <span class="rs">単体</span>（実物の意味）</td>
             </tr>
         </table>
         <div class="point-box" style="margin-top:12px;">
@@ -107,8 +159,8 @@
     <div class="section-box">
         <div class="section-title">2. 元素記号の覚え方【暗記】</div>
         <div class="point-box">
-            「<span class="drop-zone" data-ans="水兵" onclick="zCl(this)"></span> リーベ ぼくの <span class="drop-zone" data-ans="ふね" onclick="zCl(this)"></span>」（原子番号1〜10）<br>
-            「<span class="drop-zone" data-ans="七曲がり" onclick="zCl(this)"></span> シップ ス クラーク か」（原子番号11〜20）
+            「<span class="rs">水兵</span> リーベ ぼくの <span class="rs">ふね</span>」（原子番号1〜10）<br>
+            「<span class="rs">七曲がり</span> シップ ス クラーク か」（原子番号11〜20）
         </div>
         <table>
             <tr>
@@ -116,16 +168,16 @@
             </tr>
             <tr>
                 <th>元素記号</th>
-                <td><span class="drop-zone" data-ans="H" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="He" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Li" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Be" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="B" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="C" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="N" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="O" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="F" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Ne" onclick="zCl(this)"></span></td>
+                <td><span class="rs">H</span></td>
+                <td><span class="rs">He</span></td>
+                <td><span class="rs">Li</span></td>
+                <td><span class="rs">Be</span></td>
+                <td><span class="rs">B</span></td>
+                <td><span class="rs">C</span></td>
+                <td><span class="rs">N</span></td>
+                <td><span class="rs">O</span></td>
+                <td><span class="rs">F</span></td>
+                <td><span class="rs">Ne</span></td>
             </tr>
             <tr>
                 <th>元素名</th>
@@ -139,16 +191,16 @@
             </tr>
             <tr>
                 <th>元素記号</th>
-                <td><span class="drop-zone" data-ans="Na" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Mg" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Al" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Si" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="P" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="S" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Cl" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Ar" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="K" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="Ca" onclick="zCl(this)"></span></td>
+                <td><span class="rs">Na</span></td>
+                <td><span class="rs">Mg</span></td>
+                <td><span class="rs">Al</span></td>
+                <td><span class="rs">Si</span></td>
+                <td><span class="rs">P</span></td>
+                <td><span class="rs">S</span></td>
+                <td><span class="rs">Cl</span></td>
+                <td><span class="rs">Ar</span></td>
+                <td><span class="rs">K</span></td>
+                <td><span class="rs">Ca</span></td>
             </tr>
             <tr>
                 <th>元素名</th>
@@ -157,49 +209,194 @@
         </table>
     </div>
 
-    <div class="controls">
-        <button class="main-btn" onclick="stCh()" style="background:#e67e22;">▶ チャレンジ開始！</button>
-        <button class="main-btn" onclick="chAn()" style="background:#27ae60;">✔ 答え合わせ</button>
-        <button class="main-btn" onclick="shMo()" style="background:#7f8c8d;">📖 お手本に戻す</button>
+    <div class="mt-box" id="minitest">
+        <div class="mt-head">✏️ ミニテスト（4択・6問）</div>
+        <div class="mt-lead">赤シートで覚えたら、答えてみよう。答えるとポップで説明が出て、音声で読み上げます。</div>
+        <div id="mtList"></div>
+        <div class="mt-result" id="mtResult"></div>
+        <div class="mt-btns"><button class="main-btn" onclick="mtReset()" style="background:#7f8c8d;">↺ もう一度ちょうせん</button></div>
+    </div>
+    <div class="matome" id="matome">
+        <div class="matome-head">📝 まとめ（赤シート）</div>
+        <div class="matome-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+        <ol>
+            <li>元素 ＝ 物質をつくる<span class="rs">成分</span>　／　単体 ＝ 1種類の元素でできた実際の<span class="rs">物質</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>「〜からできている」「〜が含まれる」→ <span class="rs">元素</span>の意味<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>「〜が発生する」「〜を吸入する」など実物 → <span class="rs">単体</span>の意味<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>覚え方：「<span class="rs">水兵</span> リーベ ぼくの <span class="rs">ふね</span>」「<span class="rs">七曲がり</span> シップ ス クラーク か」<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>1〜10：<span class="rs">H</span>・<span class="rs">He</span>・<span class="rs">Li</span>・<span class="rs">Be</span>・<span class="rs">B</span>・<span class="rs">C</span>・<span class="rs">N</span>・<span class="rs">O</span>・<span class="rs">F</span>・<span class="rs">Ne</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>11〜20：<span class="rs">Na</span>・<span class="rs">Mg</span>・<span class="rs">Al</span>・<span class="rs">Si</span>・<span class="rs">P</span>・<span class="rs">S</span>・<span class="rs">Cl</span>・<span class="rs">Ar</span>・<span class="rs">K</span>・<span class="rs">Ca</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+        </ol>
+    </div>
+    <div style="text-align:center;padding-bottom:60px;">
+        <a class="next-link" href="kagaku2-1.html">🎯 演習へ進む</a>
+        <a class="next-link sub" href="index.html">🏠 単元表へ</a>
+    </div>
+</div>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+    <div class="pop" role="dialog" aria-modal="true">
+        <div class="pop-mark" id="popMark"></div>
+        <div class="pop-ans" id="popAns"></div>
+        <div class="pop-exp" id="popExp"></div>
+        <div class="pop-btns">
+            <button class="pop-say" onclick="say(POP_SAY)">🔊 もう一度聞く</button>
+            <button class="pop-close" onclick="closePop()">OK</button>
+        </div>
     </div>
 </div>
 <script>
-    const words = [
-        "成分","物質","元素","単体",
-        "水兵","ふね","七曲がり",
-        "H","He","Li","Be","B","C","N","O","F","Ne",
-        "Na","Mg","Al","Si","P","S","Cl","Ar","K","Ca"
-    ];
-    let sT, tI, isR = false, sW = null, bestTime = null;
-    function zCl(z) { if (isR && sW) { z.innerText = sW.innerText; sW.classList.remove('selected'); sW = null; } }
-    function stCh() {
-        isR = true; sT = Date.now();
-        tI = setInterval(() => { document.getElementById('timerDisplay').innerText = ((Date.now()-sT)/1000).toFixed(1)+"s"; }, 100);
-        document.querySelectorAll('.drop-zone').forEach(z => { z.innerText=""; z.className="drop-zone"; });
-        const b = document.getElementById('wordBank'); b.innerHTML="";
-        [...new Set(words)].sort(()=>Math.random()-0.5).forEach(w => {
-            const d = document.createElement('div'); d.className='drag-item'; d.innerText=w;
-            d.onclick = function(){ if(sW) sW.classList.remove('selected'); sW=this; this.classList.add('selected'); };
-            b.appendChild(d);
+/* 赤シート：はじめはかかった状態。言葉をタップすると1つずつ見える */
+function toggleSheet(){
+    var on = document.body.classList.toggle('sheet-on');
+    document.querySelectorAll('.rs.peek').forEach(function(e){ e.classList.remove('peek'); });
+    var b = document.getElementById('sheetBtn');
+    b.textContent = on ? '🔴 赤シートをはずす' : '🔴 赤シートをかける';
+    b.classList.toggle('off', !on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+    e.addEventListener('click', function(){ if(document.body.classList.contains('sheet-on')) e.classList.toggle('peek'); });
+});
+
+/* 音声（ブラウザの読み上げ機能） */
+var VOICE_KEY = 'kagaku_voice', voiceOn = localStorage.getItem(VOICE_KEY) !== 'off';
+function setVoiceBtn(){ var b=document.getElementById('voiceBtn'); b.textContent = voiceOn ? '🔊 音声 ON' : '🔇 音声 OFF'; b.classList.toggle('off', !voiceOn); }
+function toggleVoice(){ voiceOn = !voiceOn; localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); if(!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); setVoiceBtn(); }
+setVoiceBtn();
+if(!('speechSynthesis' in window)) document.getElementById('voiceBtn').style.display = 'none';
+function say(text, force){
+    if(!('speechSynthesis' in window) || (!voiceOn && !force)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = 1.0;
+    var v = speechSynthesis.getVoices().filter(function(x){ return /^ja/i.test(x.lang); })[0]; if(v) u.voice = v;
+    speechSynthesis.speak(u);
+}
+function readable(el){
+    var c = el.cloneNode(true); c.querySelectorAll('button').forEach(function(b){ b.remove(); });
+    return c.textContent.replace(/[→／]/g, '、').replace(/・/g, '、').replace(/[＝]/g, 'は').replace(/\s+/g, ' ');
+}
+function sayLine(btn){ say(readable(btn.parentElement), true); }
+
+/* 4択ミニテスト */
+var QUIZ = [
+{
+"q": "「水は水素と酸素からできている」の水素・酸素は、元素と単体のどちらの意味？",
+"c": [
+"元素",
+"単体",
+"化合物",
+"混合物"
+],
+"e": "「〜からできている」は成分を表しているので元素の意味です。"
+},
+{
+"q": "次のうち、「単体」の意味で使われているのはどれ？",
+"c": [
+"ヘリウムは空気より軽いので気球に使われる",
+"ホウレンソウには鉄が含まれる",
+"水は水素と酸素からできている",
+"水俣病は水銀汚染が原因といわれる"
+],
+"e": "気球に入っているのは実際の気体のヘリウムなので単体の意味です。「含まれる」「できている」「汚染」は成分なので元素の意味です。"
+},
+{
+"q": "原子番号8の元素の元素記号は？",
+"c": [
+"O",
+"N",
+"F",
+"Ne"
+],
+"e": "原子番号8は酸素で、元素記号はOです。Nは窒素（7）、Fはフッ素（9）、Neはネオン（10）です。",
+"v": "原子番号8は酸素で、元素記号はオーです。"
+},
+{
+"q": "元素記号 Na の元素は？",
+"c": [
+"ナトリウム",
+"窒素",
+"ネオン",
+"ニッケル"
+],
+"e": "Naはナトリウム（原子番号11）です。窒素はN、ネオンはNe、ニッケルはNiです。",
+"v": "エヌエーはナトリウムで、原子番号11です。"
+},
+{
+"q": "原子番号17の元素は？",
+"c": [
+"Cl（塩素）",
+"S（硫黄）",
+"Ar（アルゴン）",
+"K（カリウム）"
+],
+"e": "原子番号17は塩素Clです。Sは16、Arは18、Kは19です。",
+"v": "原子番号17は塩素です。"
+},
+{
+"q": "元素記号 Ca の元素は？",
+"c": [
+"カルシウム",
+"炭素",
+"カリウム",
+"塩素"
+],
+"e": "Caはカルシウム（原子番号20）です。炭素はC、カリウムはK、塩素はClです。",
+"v": "シーエーはカルシウムで、原子番号20です。"
+}
+];
+var POP_SAY = '';
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mtBuild(){
+    var box = document.getElementById('mtList'); box.innerHTML = '';
+    QUIZ.forEach(function(q, i){
+        var d = document.createElement('div'); d.className = 'q4';
+        var s = document.createElement('div'); s.className = 'q4-stem';
+        s.innerHTML = '<span class="q4-num">問' + (i+1) + '</span>'; s.appendChild(document.createTextNode(q.q));
+        d.appendChild(s);
+        var g = document.createElement('div'); g.className = 'q4-choices';
+        shuffle(q.c).forEach(function(c){
+            var b = document.createElement('button'); b.className = 'q4-c'; b.textContent = c;
+            b.onclick = function(){ answer(d, q, b, c); };
+            g.appendChild(b);
         });
+        d.appendChild(g);
+        var a = document.createElement('button'); a.className = 'q4-again'; a.textContent = '💬 説明をもう一度見る';
+        a.onclick = function(){ showPop(q, d.dataset.ok === '1'); };
+        d.appendChild(a);
+        box.appendChild(d);
+    });
+    document.getElementById('mtResult').textContent = '';
+}
+function answer(d, q, btn, c){
+    if(d.classList.contains('done')) return;
+    var ok = (c === q.c[0]);
+    d.classList.add('done'); d.dataset.ok = ok ? '1' : '0';
+    d.querySelectorAll('.q4-c').forEach(function(b){ b.disabled = true; if(b.textContent === q.c[0]) b.classList.add('correct'); });
+    if(!ok) btn.classList.add('wrong');
+    showPop(q, ok);
+    var all = document.querySelectorAll('.q4'), done = document.querySelectorAll('.q4.done');
+    if(done.length === all.length){
+        var n = document.querySelectorAll('.q4[data-ok="1"]').length;
+        document.getElementById('mtResult').textContent = n + ' / ' + all.length + ' 問正解' + (n === all.length ? '　🎉 全問正解！' : '　まちがえた問題は、上の赤シートで確かめよう');
+        if(n === all.length) setTimeout(startCnf, 400);
     }
-    function chAn() {
-        let ok=true;
-        document.querySelectorAll('.drop-zone').forEach(z => {
-            if(z.innerText.trim()===z.getAttribute('data-ans')) z.classList.add('correct');
-            else { z.classList.add('wrong'); ok=false; }
-        });
-        if(ok && isR){ clearInterval(tI); isR=false; const t=((Date.now()-sT)/1000).toFixed(1); if(bestTime===null||parseFloat(t)<parseFloat(bestTime)){ bestTime=t; document.getElementById('recordDisplay').innerText="🏆 ベスト: "+bestTime+"s"; } startCnf(); }
-    }
-    function shMo() {
-        clearInterval(tI); isR=false;
-        document.querySelectorAll('.drop-zone').forEach(z => { z.innerText=z.getAttribute('data-ans'); z.className="drop-zone"; });
-        document.getElementById('wordBank').innerHTML="お手本表示中。";
-    }
-    const cvs=document.getElementById("confetti-canvas"); const ctx=cvs.getContext("2d"); let pts=[];
-    function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(let i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,c:`hsl(${Math.random()*360},70%,70%)`,sp:Math.random()*3+2}); updateCnf(); }
-    function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(p=>{ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); if(p.y>cvs.height) p.y=-20; }); requestAnimationFrame(updateCnf); }
-    shMo();
+}
+function showPop(q, ok){
+    document.getElementById('popMark').textContent = ok ? '⭕ 正解！' : '❌ ざんねん…';
+    document.getElementById('popMark').className = 'pop-mark ' + (ok ? 'ok' : 'ng');
+    document.getElementById('popAns').textContent = '答え：' + q.c[0];
+    document.getElementById('popExp').textContent = q.e;
+    document.getElementById('popBg').classList.add('show');
+    POP_SAY = (ok ? '正解！' : 'ざんねん。答えは、' + (q.ra || q.c[0]) + '。') + (q.v || q.e);
+    say(POP_SAY);
+}
+function closePop(){ document.getElementById('popBg').classList.remove('show'); if(window.speechSynthesis) speechSynthesis.cancel(); }
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePop(); });
+function mtReset(){ mtBuild(); document.getElementById('minitest').scrollIntoView({behavior:'smooth'}); }
+mtBuild();
+
+var cvs=document.getElementById("confetti-canvas"), ctx=cvs.getContext("2d"), pts=[];
+function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(var i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,sp:Math.random()*3+2,c:"hsl("+Math.random()*360+",80%,60%)"}); updateCnf(); setTimeout(function(){ pts=[]; ctx.clearRect(0,0,cvs.width,cvs.height); },3500); }
+function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
 </script>
 </body>
 </html>

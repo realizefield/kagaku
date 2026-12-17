@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>化学基礎①：純物質・混合物・分離方法</title>
     <style>
         :root { --primary: #1a3a6b; --accent: #F5A623; --bg: #f4f6fb; --correct: #d4edda; --wrong: #f8d7da; --drop-bg: #fff9c4; }
@@ -30,9 +31,64 @@
         .controls { text-align: center; margin-top: 30px; padding-bottom: 80px; }
         .main-btn { padding: 14px 28px; font-size: 1.05rem; cursor: pointer; border: none; border-radius: 8px; font-weight: bold; color: white; margin: 6px 8px; }
         #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+        /* ── 赤シート ── */
+        .sheet-bar { position: sticky; top: 0; z-index: 1000; background: var(--primary); color: #fff; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+        .sheet-bar .sb-title { font-weight: bold; font-size: .9em; width: 100%; text-align: center; }
+        .sheet-bar .sb-hint { font-size: .78em; opacity: .9; width: 100%; text-align: center; }
+        .sheet-btn, .voice-btn { font-family: inherit; font-size: .92em; font-weight: bold; padding: 8px 16px; border-radius: 30px; border: 2px solid #fff; background: #e2746a; color: #fff; cursor: pointer; }
+        .sheet-btn.off, .voice-btn.off { background: #fff; color: var(--primary); }
+        .voice-btn { background: #16a34a; }
+        .rs { color: #cc0000; font-weight: bold; border-radius: 3px; padding: 0 3px; cursor: pointer; display: inline-block; white-space: nowrap; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+        body.sheet-on .rs:not(.peek) { color: transparent; background: #e2746a; user-select: none; -webkit-user-select: none; }
+        body.sheet-on .rs.peek { background: #fde2df; }
+        @media (max-width: 760px) {
+            div[style*="position:relative"] > div[style*="position:absolute"] { position: static !important; margin-top: 8px; font-size: .9em !important; }
+        }
+        /* ── 4択ミニテスト ── */
+        .mt-box { margin-top: 30px; padding: 20px; border: 2px solid var(--accent); border-radius: 10px; background: #fffaf0; }
+        .mt-head { font-size: 1.15rem; font-weight: bold; color: #b45309; margin-bottom: 6px; }
+        .mt-lead { font-size: .88em; color: #555; margin-bottom: 14px; }
+        .q4 { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #e5c07b; }
+        .q4:last-of-type { border-bottom: none; }
+        .q4-stem { font-weight: bold; line-height: 1.7; margin-bottom: 8px; }
+        .q4-num { display: inline-block; background: var(--primary); color: #fff; font-size: .78em; padding: 1px 8px; border-radius: 5px; margin-right: 6px; }
+        .q4-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .q4-c { font-family: inherit; text-align: left; padding: 10px 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; font-size: .92em; font-weight: bold; cursor: pointer; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+        .q4-c:hover { border-color: var(--primary); }
+        .q4-c.correct { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .q4-c.wrong { background: #dc2626; border-color: #dc2626; color: #fff; }
+        .q4-c:disabled { cursor: default; }
+        .q4-again { display: none; margin-top: 6px; font-family: inherit; font-size: .82em; background: none; border: none; color: var(--primary); text-decoration: underline; cursor: pointer; }
+        .q4.done .q4-again { display: inline-block; }
+        .mt-result { text-align: center; font-weight: bold; font-size: 1.1em; margin: 10px 0; color: var(--primary); min-height: 1.4em; }
+        .mt-btns { text-align: center; }
+        @media (max-width: 520px) { .q4-choices { grid-template-columns: 1fr; } }
+        /* ── ポップ説明 ── */
+        .pop-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 5000; padding: 16px; }
+        .pop-bg.show { display: flex; }
+        .pop { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 22px 20px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: popin .18s ease-out; }
+        @keyframes popin { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .pop-mark { font-size: 1.6em; font-weight: bold; text-align: center; margin-bottom: 6px; }
+        .pop-mark.ok { color: #16a34a; } .pop-mark.ng { color: #dc2626; }
+        .pop-ans { text-align: center; font-weight: bold; margin-bottom: 10px; }
+        .pop-exp { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 12px; border-radius: 0 8px 8px 0; line-height: 1.8; font-size: .95em; }
+        .pop-btns { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .pop-btns button { font-family: inherit; font-weight: bold; font-size: .95em; padding: 10px 18px; border-radius: 30px; border: 2px solid var(--primary); cursor: pointer; }
+        .pop-say { background: #fff; color: var(--primary); }
+        .pop-close { background: var(--primary); color: #fff; }
+        /* ── まとめ（赤シート） ── */
+        .matome { margin-top: 30px; padding: 20px; border: 2px solid #e2746a; border-radius: 10px; background: #fff7f6; }
+        .matome-head { font-size: 1.15rem; font-weight: bold; color: #b91c1c; margin-bottom: 6px; }
+        .matome-lead { font-size: .86em; color: #555; margin-bottom: 10px; }
+        .matome ol { margin: 0; padding-left: 1.6em; }
+        .matome li { line-height: 2.1; margin-bottom: 6px; }
+        .say-btn { font-family: inherit; font-size: .8em; border: 1px solid #94a3b8; background: #fff; border-radius: 14px; padding: 0 8px; margin-left: 6px; cursor: pointer; vertical-align: middle; }
+        .next-link { display: inline-block; margin: 20px 8px 0; padding: 12px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
+        .next-link.sub { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
     </style>
 </head>
-<body>
+<body class="sheet-on">
 <canvas id="confetti-canvas"></canvas>
 <nav class="page-nav">
     <a href="kagaku1.html" class="nav-btn active">① 純物質・混合物</a>
@@ -42,37 +98,33 @@
     <a href="kagaku3.html" class="nav-btn">⑤ 同素体・炎色反応</a>
     <a href="kagaku3-1.html" class="nav-btn">⑥ 演習</a>
 </nav>
-<div class="sticky-header">
-    <div class="challenge-panel">
-        <div>⏱ TIME: <span id="timerDisplay" class="timer">00.0s</span></div>
-        <div id="recordDisplay" style="font-size:0.85em;">記録なし</div>
-        <div style="font-size:0.85em;">化学基礎① 純物質・混合物・分離方法</div>
-    </div>
-    <div class="word-bank-container">
-        <div id="wordBank" class="word-bank">「チャレンジ開始」をクリックしてください。</div>
-    </div>
+<div class="sheet-bar" id="sheetBar">
+    <span class="sb-title">化学基礎①：純物質・混合物・分離方法</span>
+    <button class="sheet-btn" id="sheetBtn" onclick="toggleSheet()">🔴 赤シートをはずす</button>
+    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🔊 音声 ON</button>
+    <span class="sb-hint">かくれた言葉をタップすると1つずつ見られます</span>
 </div>
 <div class="container">
     <div class="section-box">
         <div class="section-title">1. 純物質と混合物</div>
         <p>
-            <span class="drop-zone" data-ans="純物質" onclick="zCl(this)"></span>……1種類の物質だけでできているもの。純物質は<span class="drop-zone" data-ans="単体" onclick="zCl(this)"></span>と<span class="drop-zone" data-ans="化合物" onclick="zCl(this)"></span>に分類される。<br><br>
-            <span class="drop-zone" data-ans="混合物" onclick="zCl(this)"></span>……2種類以上の物質が混ざり合っているもの。
+            <span class="rs">純物質</span>……1種類の物質だけでできているもの。純物質は<span class="rs">単体</span>と<span class="rs">化合物</span>に分類される。<br><br>
+            <span class="rs">混合物</span>……2種類以上の物質が混ざり合っているもの。
         </p>
         <div class="point-box">
             【例題】食塩水は純物質か、混合物か？<br>
-            → 食塩（塩化ナトリウム）と水が混ざっているので <span class="drop-zone" data-ans="混合物" onclick="zCl(this)"></span> である。
+            → 食塩（塩化ナトリウム）と水が混ざっているので <span class="rs">混合物</span> である。
         </div>
         <table>
             <tr><th>分類</th><th>説明</th><th>例</th></tr>
             <tr>
-                <td><span class="drop-zone" data-ans="単体" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="1" onclick="zCl(this)"></span>つの元素でできている物質</td>
+                <td><span class="rs">単体</span></td>
+                <td><span class="rs">1</span>つの元素でできている物質</td>
                 <td>酸素 O₂、鉄 Fe</td>
             </tr>
             <tr>
-                <td><span class="drop-zone" data-ans="化合物" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="2" onclick="zCl(this)"></span>種以上の元素でできている物質</td>
+                <td><span class="rs">化合物</span></td>
+                <td><span class="rs">2</span>種以上の元素でできている物質</td>
                 <td>水 H₂O、塩化ナトリウム NaCl</td>
             </tr>
         </table>
@@ -82,124 +134,252 @@
         <table>
             <tr><th style="width:140px;">方法</th><th>説明</th><th>例・ポイント</th></tr>
             <tr>
-                <td>① <span class="drop-zone" data-ans="ろ過" onclick="zCl(this)"></span></td>
-                <td>液体中に混じっている<span class="drop-zone" data-ans="固体" onclick="zCl(this)"></span>をろ紙で分離</td>
-                <td>砂と水の分離。ろうとの先はビーカーの<span class="drop-zone" data-ans="壁" onclick="zCl(this)"></span>につける</td>
+                <td>① <span class="rs">ろ過</span></td>
+                <td>液体中に混じっている<span class="rs">固体</span>をろ紙で分離</td>
+                <td>砂と水の分離。ろうとの先はビーカーの<span class="rs">壁</span>につける</td>
             </tr>
             <tr>
-                <td>② <span class="drop-zone" data-ans="蒸留" onclick="zCl(this)"></span></td>
-                <td><span class="drop-zone" data-ans="沸点" onclick="zCl(this)"></span>の差を利用して液体を蒸気にし冷却して分離</td>
+                <td>② <span class="rs">蒸留</span></td>
+                <td><span class="rs">沸点</span>の差を利用して液体を蒸気にし冷却して分離</td>
                 <td>海水から純水を取り出す（下の装置図参照）</td>
             </tr>
             <tr>
-                <td>③ <span class="drop-zone" data-ans="分留" onclick="zCl(this)"></span></td>
+                <td>③ <span class="rs">分留</span></td>
                 <td>沸点の差を利用して2種以上の液体混合物を分離</td>
-                <td>原油から<span class="drop-zone" data-ans="ガソリン" onclick="zCl(this)"></span>・灯油・重油などを分離</td>
+                <td>原油から<span class="rs">ガソリン</span>・灯油・重油などを分離</td>
             </tr>
             <tr>
-                <td>④ <span class="drop-zone" data-ans="昇華" onclick="zCl(this)"></span></td>
+                <td>④ <span class="rs">昇華</span></td>
                 <td>固体を加熱して直接気体にし冷やして固体を取り出す</td>
-                <td><span class="drop-zone" data-ans="ヨウ素" onclick="zCl(this)"></span>・ナフタレン・ドライアイス</td>
+                <td><span class="rs">ヨウ素</span>・ナフタレン・ドライアイス</td>
             </tr>
             <tr>
-                <td>⑤ <span class="drop-zone" data-ans="抽出" onclick="zCl(this)"></span></td>
-                <td>溶媒に対する<span class="drop-zone" data-ans="溶解度" onclick="zCl(this)"></span>の違いを利用して分離</td>
+                <td>⑤ <span class="rs">抽出</span></td>
+                <td>溶媒に対する<span class="rs">溶解度</span>の違いを利用して分離</td>
                 <td>分液漏斗を使用</td>
             </tr>
             <tr>
-                <td>⑥ <span class="drop-zone" data-ans="再結晶" onclick="zCl(this)"></span></td>
-                <td>温度による<span class="drop-zone" data-ans="溶解度" onclick="zCl(this)"></span>の違いを利用して純粋な固体を取り出す</td>
+                <td>⑥ <span class="rs">再結晶</span></td>
+                <td>温度による<span class="rs">溶解度</span>の違いを利用して純粋な固体を取り出す</td>
                 <td>硝酸カリウムの精製</td>
             </tr>
             <tr>
-                <td>⑦ <span class="drop-zone" data-ans="クロマトグラフィー" onclick="zCl(this)"></span></td>
-                <td>ろ紙などへの<span class="drop-zone" data-ans="吸着" onclick="zCl(this)"></span>の強さの違いを利用して分離</td>
+                <td>⑦ <span class="rs">クロマトグラフィー</span></td>
+                <td>ろ紙などへの<span class="rs">吸着</span>の強さの違いを利用して分離</td>
                 <td>インクの色素分離</td>
             </tr>
         </table>
 
         <div style="margin-top:20px; padding:16px; background:#f8f9fa; border:1px solid #ddd; border-radius:8px;">
-            <div style="font-weight:bold; margin-bottom:10px; color:#1a3a6b;">【蒸留装置】空欄を埋めよ</div>
+            <div style="font-weight:bold; margin-bottom:10px; color:#1a3a6b;">【蒸留装置】赤シートで覚えよう</div>
             <div style="position:relative; width:100%; max-width:750px; margin:0 auto;">
                 <img src="distill_blank.png" style="width:100%; display:block; border:1px solid #ccc; border-radius:6px;" alt="蒸留装置">
                 <div style="position:absolute; top:2%; left:5%; font-size:0.82em; line-height:1.8;">
                     温度計球部はここ。<br>
-                    <span class="drop-zone" data-ans="沸点" onclick="zCl(this)" style="min-width:60px;"></span>の温度を計る。
+                    <span class="rs">沸点</span>の温度を計る。
                 </div>
                 <!-- 理由①②はdata-group="cooling_reason"で順番不問 -->
                 <div style="position:absolute; top:-10%; left:65%; font-size:0.82em; line-height:1.9;">
-                    冷却水は<span class="drop-zone" data-ans="下" onclick="zCl(this)" style="min-width:28px;"></span>から<span class="drop-zone" data-ans="上" onclick="zCl(this)" style="min-width:28px;"></span>へ。<br>
-                    理由①［<span class="drop-zone" data-ans="冷却管内を水で満たすため" data-group="cooling_reason" onclick="zCl(this)" style="min-width:190px;"></span>］<br>
-                    　　②［<span class="drop-zone" data-ans="冷却効率を上げるため" data-group="cooling_reason" onclick="zCl(this)" style="min-width:170px;"></span>］<br>
-                    <span class="drop-zone" data-ans="リービッヒ" onclick="zCl(this)"></span>冷却器
+                    冷却水は<span class="rs">下</span>から<span class="rs">上</span>へ。<br>
+                    理由①［<span class="rs">冷却管内を水で満たすため</span>］<br>
+                    　　②［<span class="rs">冷却効率を上げるため</span>］<br>
+                    <span class="rs">リービッヒ</span>冷却器
                 </div>
                 <div style="position:absolute; bottom:3%; left:1%; font-size:0.82em;">
-                    <span class="drop-zone" data-ans="沸騰石" onclick="zCl(this)"></span>→<span class="drop-zone" data-ans="突沸" onclick="zCl(this)"></span>を防ぐ
+                    <span class="rs">沸騰石</span>→<span class="rs">突沸</span>を防ぐ
                 </div>
                 <div style="position:absolute; bottom:32%; right:-10%; font-size:0.82em;">
-                    注）<span class="drop-zone" data-ans="密栓" onclick="zCl(this)"></span>をしない。
+                    注）<span class="rs">密栓</span>をしない。
                 </div>
             </div>
         </div>
     </div>
-    <div class="controls">
-        <button class="main-btn" onclick="stCh()" style="background:#e67e22;">▶ チャレンジ開始！</button>
-        <button class="main-btn" onclick="chAn()" style="background:#27ae60;">✔ 答え合わせ</button>
-        <button class="main-btn" onclick="shMo()" style="background:#7f8c8d;">📖 お手本に戻す</button>
+    <div class="mt-box" id="minitest">
+        <div class="mt-head">✏️ ミニテスト（4択・6問）</div>
+        <div class="mt-lead">赤シートで覚えたら、答えてみよう。答えるとポップで説明が出て、音声で読み上げます。</div>
+        <div id="mtList"></div>
+        <div class="mt-result" id="mtResult"></div>
+        <div class="mt-btns"><button class="main-btn" onclick="mtReset()" style="background:#7f8c8d;">↺ もう一度ちょうせん</button></div>
+    </div>
+    <div class="matome" id="matome">
+        <div class="matome-head">📝 まとめ（赤シート）</div>
+        <div class="matome-lead">最後にもう一度、赤シートで確かめよう。🔊を押すとその行を読み上げます。</div>
+        <ol>
+            <li>1種類の物質だけ → <span class="rs">純物質</span>　／　2種類以上の物質が混ざる → <span class="rs">混合物</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>純物質のうち、1種類の元素 → <span class="rs">単体</span>　／　2種類以上の元素 → <span class="rs">化合物</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>液体中の固体をろ紙で分ける → <span class="rs">ろ過</span>（ろうとの先はビーカーの<span class="rs">壁</span>につける）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>沸点の差で分ける → <span class="rs">蒸留</span>　／　液体どうしの混合物を分ける → <span class="rs">分留</span>（原油→ガソリンなど）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>固体を加熱して直接気体にして取り出す → <span class="rs">昇華</span>（例：<span class="rs">ヨウ素</span>・ナフタレン）<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>溶媒への溶けやすさの差 → <span class="rs">抽出</span>　／　温度による溶解度の差 → <span class="rs">再結晶</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>ろ紙などへの吸着の強さの差 → <span class="rs">クロマトグラフィー</span><button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+            <li>蒸留装置：<span class="rs">沸騰石</span>で突沸を防ぐ・冷却水は<span class="rs">下</span>から<span class="rs">上</span>へ・<span class="rs">リービッヒ</span>冷却器・<span class="rs">密栓</span>をしない<button class="say-btn" onclick="sayLine(this)" aria-label="読み上げ">🔊</button></li>
+        </ol>
+    </div>
+    <div style="text-align:center;padding-bottom:60px;">
+        <a class="next-link" href="kagaku1-1.html">🎯 演習へ進む</a>
+        <a class="next-link sub" href="index.html">🏠 単元表へ</a>
+    </div>
+</div>
+<div class="pop-bg" id="popBg" onclick="if(event.target===this)closePop()">
+    <div class="pop" role="dialog" aria-modal="true">
+        <div class="pop-mark" id="popMark"></div>
+        <div class="pop-ans" id="popAns"></div>
+        <div class="pop-exp" id="popExp"></div>
+        <div class="pop-btns">
+            <button class="pop-say" onclick="say(POP_SAY)">🔊 もう一度聞く</button>
+            <button class="pop-close" onclick="closePop()">OK</button>
+        </div>
     </div>
 </div>
 <script>
-    const words = [
-        "純物質","混合物","単体","化合物","1","2",
-        "ろ過","蒸留","分留","昇華","抽出","再結晶","クロマトグラフィー",
-        "固体","沸点","壁","ガソリン","ヨウ素","溶解度","吸着",
-        "沸騰石","突沸","下","上","冷却管内を水で満たすため","冷却効率を上げるため","リービッヒ","密栓","沸点"
-    ];
-    let sT, tI, isR = false, sW = null, bestTime = null;
-    function zCl(z) { if (isR && sW) { z.innerText = sW.innerText; sW.classList.remove('selected'); sW = null; } }
-    function stCh() {
-        isR = true; sT = Date.now();
-        tI = setInterval(() => { document.getElementById('timerDisplay').innerText = ((Date.now()-sT)/1000).toFixed(1)+"s"; }, 100);
-        document.querySelectorAll('.drop-zone').forEach(z => { z.innerText=""; z.className="drop-zone"; });
-        const b = document.getElementById('wordBank'); b.innerHTML="";
-        [...new Set(words)].sort(()=>Math.random()-0.5).forEach(w => {
-            const d = document.createElement('div'); d.className='drag-item'; d.innerText=w;
-            d.onclick = function(){ if(sW) sW.classList.remove('selected'); sW=this; this.classList.add('selected'); };
-            b.appendChild(d);
+/* 赤シート：はじめはかかった状態。言葉をタップすると1つずつ見える */
+function toggleSheet(){
+    var on = document.body.classList.toggle('sheet-on');
+    document.querySelectorAll('.rs.peek').forEach(function(e){ e.classList.remove('peek'); });
+    var b = document.getElementById('sheetBtn');
+    b.textContent = on ? '🔴 赤シートをはずす' : '🔴 赤シートをかける';
+    b.classList.toggle('off', !on);
+}
+document.querySelectorAll('.rs').forEach(function(e){
+    e.addEventListener('click', function(){ if(document.body.classList.contains('sheet-on')) e.classList.toggle('peek'); });
+});
+
+/* 音声（ブラウザの読み上げ機能） */
+var VOICE_KEY = 'kagaku_voice', voiceOn = localStorage.getItem(VOICE_KEY) !== 'off';
+function setVoiceBtn(){ var b=document.getElementById('voiceBtn'); b.textContent = voiceOn ? '🔊 音声 ON' : '🔇 音声 OFF'; b.classList.toggle('off', !voiceOn); }
+function toggleVoice(){ voiceOn = !voiceOn; localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); if(!voiceOn && window.speechSynthesis) speechSynthesis.cancel(); setVoiceBtn(); }
+setVoiceBtn();
+if(!('speechSynthesis' in window)) document.getElementById('voiceBtn').style.display = 'none';
+function say(text, force){
+    if(!('speechSynthesis' in window) || (!voiceOn && !force)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = 1.0;
+    var v = speechSynthesis.getVoices().filter(function(x){ return /^ja/i.test(x.lang); })[0]; if(v) u.voice = v;
+    speechSynthesis.speak(u);
+}
+function readable(el){
+    var c = el.cloneNode(true); c.querySelectorAll('button').forEach(function(b){ b.remove(); });
+    return c.textContent.replace(/[→／]/g, '、').replace(/・/g, '、').replace(/[＝]/g, 'は').replace(/\s+/g, ' ');
+}
+function sayLine(btn){ say(readable(btn.parentElement), true); }
+
+/* 4択ミニテスト */
+var QUIZ = [
+{
+"q": "1種類の物質だけでできているものを何という？",
+"c": [
+"純物質",
+"混合物",
+"化合物",
+"単体"
+],
+"e": "1種類の物質だけでできているものが純物質。2種類以上の物質が混ざっているものは混合物です。"
+},
+{
+"q": "次のうち、混合物はどれ？",
+"c": [
+"食塩水",
+"塩化ナトリウム",
+"酸素",
+"水"
+],
+"e": "食塩水は、食塩（塩化ナトリウム）と水が混ざっているので混合物です。ほかの3つは1種類の物質なので純物質です。"
+},
+{
+"q": "2種類以上の元素でできている純物質を何という？",
+"c": [
+"化合物",
+"単体",
+"混合物",
+"同素体"
+],
+"e": "純物質のうち、2種類以上の元素でできているものが化合物、1種類の元素でできているものが単体です。"
+},
+{
+"q": "海水から純粋な水を取り出すのに適した方法は？",
+"c": [
+"蒸留",
+"ろ過",
+"昇華",
+"クロマトグラフィー"
+],
+"e": "海水を加熱して水を蒸気にし、冷やして液体にもどすと純粋な水がとれます。沸点の差を使うこの方法が蒸留です。"
+},
+{
+"q": "ヨウ素と砂の混合物から、ヨウ素だけを取り出す方法は？",
+"c": [
+"昇華",
+"再結晶",
+"分留",
+"抽出"
+],
+"e": "ヨウ素は固体から直接気体になります（昇華）。加熱して出てきた気体を冷やすと、ヨウ素だけが固体で取り出せます。"
+},
+{
+"q": "蒸留で沸騰石を入れるのはなぜ？",
+"c": [
+"突沸を防ぐため",
+"沸点を下げるため",
+"冷却効率を上げるため",
+"液体の量を増やすため"
+],
+"e": "沸騰石は、液体が急に激しく沸騰する突沸を防ぐために入れます。"
+}
+];
+var POP_SAY = '';
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mtBuild(){
+    var box = document.getElementById('mtList'); box.innerHTML = '';
+    QUIZ.forEach(function(q, i){
+        var d = document.createElement('div'); d.className = 'q4';
+        var s = document.createElement('div'); s.className = 'q4-stem';
+        s.innerHTML = '<span class="q4-num">問' + (i+1) + '</span>'; s.appendChild(document.createTextNode(q.q));
+        d.appendChild(s);
+        var g = document.createElement('div'); g.className = 'q4-choices';
+        shuffle(q.c).forEach(function(c){
+            var b = document.createElement('button'); b.className = 'q4-c'; b.textContent = c;
+            b.onclick = function(){ answer(d, q, b, c); };
+            g.appendChild(b);
         });
+        d.appendChild(g);
+        var a = document.createElement('button'); a.className = 'q4-again'; a.textContent = '💬 説明をもう一度見る';
+        a.onclick = function(){ showPop(q, d.dataset.ok === '1'); };
+        d.appendChild(a);
+        box.appendChild(d);
+    });
+    document.getElementById('mtResult').textContent = '';
+}
+function answer(d, q, btn, c){
+    if(d.classList.contains('done')) return;
+    var ok = (c === q.c[0]);
+    d.classList.add('done'); d.dataset.ok = ok ? '1' : '0';
+    d.querySelectorAll('.q4-c').forEach(function(b){ b.disabled = true; if(b.textContent === q.c[0]) b.classList.add('correct'); });
+    if(!ok) btn.classList.add('wrong');
+    showPop(q, ok);
+    var all = document.querySelectorAll('.q4'), done = document.querySelectorAll('.q4.done');
+    if(done.length === all.length){
+        var n = document.querySelectorAll('.q4[data-ok="1"]').length;
+        document.getElementById('mtResult').textContent = n + ' / ' + all.length + ' 問正解' + (n === all.length ? '　🎉 全問正解！' : '　まちがえた問題は、上の赤シートで確かめよう');
+        if(n === all.length) setTimeout(startCnf, 400);
     }
-    // グループ内順番不問判定
-    function checkGroup(groupName) {
-        const zones = [...document.querySelectorAll(`.drop-zone[data-group="${groupName}"]`)];
-        const correct = zones.map(z => z.getAttribute('data-ans')).sort().join('||');
-        const input = zones.map(z => z.innerText.trim()).sort().join('||');
-        return correct === input;
-    }
-    function chAn() {
-        let ok = true;
-        const doneGroups = {};
-        document.querySelectorAll('.drop-zone').forEach(z => {
-            const group = z.getAttribute('data-group');
-            if (group) {
-                if (!(group in doneGroups)) doneGroups[group] = checkGroup(group);
-                if (doneGroups[group]) z.classList.add('correct');
-                else { z.classList.add('wrong'); ok = false; }
-            } else {
-                if (z.innerText.trim() === z.getAttribute('data-ans')) z.classList.add('correct');
-                else { z.classList.add('wrong'); ok = false; }
-            }
-        });
-        if(ok && isR){ clearInterval(tI); isR=false; const t=((Date.now()-sT)/1000).toFixed(1); if(bestTime===null||parseFloat(t)<parseFloat(bestTime)){ bestTime=t; document.getElementById('recordDisplay').innerText="🏆 ベスト: "+bestTime+"s"; } startCnf(); }
-    }
-    function shMo() {
-        clearInterval(tI); isR=false;
-        document.querySelectorAll('.drop-zone').forEach(z => { z.innerText=z.getAttribute('data-ans'); z.className="drop-zone"; });
-        document.getElementById('wordBank').innerHTML="お手本表示中。";
-    }
-    const cvs=document.getElementById("confetti-canvas"); const ctx=cvs.getContext("2d"); let pts=[];
-    function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(let i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,c:`hsl(${Math.random()*360},70%,70%)`,sp:Math.random()*3+2}); updateCnf(); }
-    function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(p=>{ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); if(p.y>cvs.height) p.y=-20; }); requestAnimationFrame(updateCnf); }
-    shMo();
+}
+function showPop(q, ok){
+    document.getElementById('popMark').textContent = ok ? '⭕ 正解！' : '❌ ざんねん…';
+    document.getElementById('popMark').className = 'pop-mark ' + (ok ? 'ok' : 'ng');
+    document.getElementById('popAns').textContent = '答え：' + q.c[0];
+    document.getElementById('popExp').textContent = q.e;
+    document.getElementById('popBg').classList.add('show');
+    POP_SAY = (ok ? '正解！' : 'ざんねん。答えは、' + (q.ra || q.c[0]) + '。') + (q.v || q.e);
+    say(POP_SAY);
+}
+function closePop(){ document.getElementById('popBg').classList.remove('show'); if(window.speechSynthesis) speechSynthesis.cancel(); }
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePop(); });
+function mtReset(){ mtBuild(); document.getElementById('minitest').scrollIntoView({behavior:'smooth'}); }
+mtBuild();
+
+var cvs=document.getElementById("confetti-canvas"), ctx=cvs.getContext("2d"), pts=[];
+function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(var i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,sp:Math.random()*3+2,c:"hsl("+Math.random()*360+",80%,60%)"}); updateCnf(); setTimeout(function(){ pts=[]; ctx.clearRect(0,0,cvs.width,cvs.height); },3500); }
+function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
 </script>
 </body>
 </html>
