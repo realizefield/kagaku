@@ -420,6 +420,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab4_calc_practice.html">🎯 練習問題へ</a></nav>
@@ -439,6 +440,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和の量的関係の基本</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab4_calc_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>中和反応では、酸の H⁺ と塩基の OH⁻ が <strong class="rs">1個ずつペア</strong>になって水になります。</p><p>\[\mathrm{H^+ + OH^- \longrightarrow H_2O}\]</p><p>だから、ちょうど中和したとき（<strong class="rs">中和点</strong>）では、酸が出した H⁺ の物質量と、塩基が出した OH⁻ の物質量が<strong class="rs">等しく</strong>なります。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】中和の量的関係</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>（酸が出す H⁺ の物質量）＝（塩基が出す OH⁻ の物質量）</strong></div></div>
@@ -450,7 +454,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="mb-row"><span class="mb-wrong">✕ 2×0.10×10 ＝ 1×0.10×V のとき、価数をかけ忘れて V＝10mL</span><br><span class="mb-right">○ 硫酸は2価。2×0.10×10＝1×0.10×V → V＝20mL</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 酢酸は弱酸だから、中和の計算でも電離度 0.01 をかける</span><br><span class="mb-right">○ 中和ではすべて反応する。pH の計算とちがい、電離度はかけない</span></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① H⁺ の mol ＝ OH⁻ の mol</li><li>② <b>価数</b>をかけ忘れない（硫酸は2）</li><li>③ 中和では<b>電離度を使わない</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>中和点で等しくなるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸と塩基の質量</button>
 <button class="q4-c" data-v="b">イ：酸と塩基の体積</button>
 <button class="q4-c" data-v="c">ウ：H⁺ と OH⁻ の物質量</button>
@@ -459,11 +465,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：塩酸のほうが多い</button>
 <button class="q4-c" data-v="c">ウ：同じ</button>
 <button class="q4-c" data-v="d">エ：酢酸は中和しない</button></div><div class="q4-exp">正解は<strong>ウ：同じ</strong>。<br>弱酸も中和ではすべて反応します。どちらも1価で物質量が同じなので、必要な NaOH は<strong>同じ</strong>です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>中和点で等しくなるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酸の H⁺ の物質量と塩基の OH⁻ の物質量</button>
+<button class="q4-c" data-v="b">イ：酸と塩基の質量</button>
+<button class="q4-c" data-v="c">ウ：酸と塩基の体積</button>
+<button class="q4-c" data-v="d">エ：酸と塩基の濃度</button>
+</div><div class="q4-exp">正解は<strong>ア：酸の H⁺ の物質量と塩基の OH⁻ の物質量</strong>。<br>中和点では、H⁺ の mol と OH⁻ の mol が等しくなります。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>0.10mol/L 酢酸 10mL と 0.10mol/L 塩酸 10mL を中和するのに必要な NaOH の量の関係はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：酢酸のほうが多い</button>
+<button class="q4-c" data-v="b">イ：酢酸は中和できない</button>
+<button class="q4-c" data-v="c">ウ：同じ</button>
+<button class="q4-c" data-v="d">エ：酢酸のほうが少ない</button>
+</div><div class="q4-exp">正解は<strong>ウ：同じ</strong>。<br>弱酸でも中和ではすべて反応するので、必要な NaOH は同じです。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>中和の計算で使わないものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：電離度</button>
+<button class="q4-c" data-v="b">イ：濃度</button>
+<button class="q4-c" data-v="c">ウ：体積</button>
+<button class="q4-c" data-v="d">エ：価数</button>
+</div><div class="q4-exp">正解は<strong>ア：電離度</strong>。<br>中和ではすべて反応するので、電離度は使いません。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>中和の計算は「mol にそろえる」4パターン</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab4_calc_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>① まず「H⁺ を出す側（酸）」と「OH⁻ を出す側（塩基）」に分ける。<br>② それぞれ、問題に書いてある量（濃度と体積・質量・気体の体積）から<strong class="rs">物質量 mol</strong> を出す。<br>③ <strong class="rs">価数をかけて</strong>、H⁺ の mol と OH⁻ の mol を ＝ で結ぶ。</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>問題に出てくる量</th><th>H⁺（OH⁻）の物質量の出し方</th></tr>
 <tr><td>① 溶液</td><td>濃度 C〔mol/L〕と体積 V〔mL〕</td><td>\(n\times C\times\dfrac{V}{1000}\)</td></tr>
@@ -472,7 +496,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <tr><td>④ 一部をとる</td><td>「○mL にして、そのうち △mL をとった」</td><td>全体の物質量 \(\times\dfrac{\triangle}{○}\)</td></tr>
 </table></div>
 <div class="point-box"><span class="label">★ よく使う数</span><ul><li>モル質量：NaOH＝40g/mol、KOH＝56g/mol、Ca(OH)₂＝74g/mol、Ba(OH)₂＝171g/mol</li><li>標準状態（0℃、1.013×10⁵Pa）の気体 1mol は 22.4L（22400mL）</li></ul></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 溶液：C × V/1000　② 固体：g ÷ モル質量</li><li>③ 気体：L ÷ 22.4　④ 一部：× とった割合</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH 2.0g の物質量は？（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.020mol</button>
 <button class="q4-c" data-v="b">イ：0.050mol</button>
 <button class="q4-c" data-v="c">ウ：0.50mol</button>
@@ -481,11 +507,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：0.50mol</button>
 <button class="q4-c" data-v="c">ウ：0.10mol</button>
 <button class="q4-c" data-v="d">エ：1.12mol</button></div><div class="q4-exp">正解は<strong>ア：0.050mol</strong>。<br>\(\dfrac{1.12}{22.4}=0.050\ \mathrm{mol}\)</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>NaOH 4.0g の物質量はいくらか。（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.40mol</button>
+<button class="q4-c" data-v="b">イ：1.0mol</button>
+<button class="q4-c" data-v="c">ウ：0.10mol</button>
+<button class="q4-c" data-v="d">エ：4.0mol</button>
+</div><div class="q4-exp">正解は<strong>ウ：0.10mol</strong>。<br>4.0÷40＝0.10mol です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>標準状態で 2.24L の HCl の物質量はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.10mol</button>
+<button class="q4-c" data-v="b">イ：1.0mol</button>
+<button class="q4-c" data-v="c">ウ：0.224mol</button>
+<button class="q4-c" data-v="d">エ：2.24mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.10mol</strong>。<br>2.24÷22.4＝0.10mol です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>溶液から物質量を出す式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：体積 ÷ 22.4</button>
+<button class="q4-c" data-v="b">イ：質量 × モル質量</button>
+<button class="q4-c" data-v="c">ウ：濃度 ÷ 体積</button>
+<button class="q4-c" data-v="d">エ：濃度 × 体積〔mL〕÷ 1000</button>
+</div><div class="q4-exp">正解は<strong>エ：濃度 × 体積〔mL〕÷ 1000</strong>。<br>mol＝C×V/1000（V は mL）です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>パターン①：溶液どうしの中和</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab4_calc_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題1】0.10mol/L の硫酸 10.0mL を中和するのに必要な 0.10mol/L の水酸化ナトリウム水溶液の体積 V〔mL〕を求めよ。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>硫酸は <strong>2価</strong> の酸、NaOH は1価の塩基。（H⁺ の物質量）＝（OH⁻ の物質量）</div>\[2\times0.10\times\frac{10.0}{1000}=1\times0.10\times\frac{V}{1000}\]<div>両辺に 1000 をかけて</div>\[2.0=0.10\times V\]<div></div>\[V=\frac{2.0}{0.10}=20\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">V＝20mL</span></div>
@@ -497,7 +541,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 </div>
 
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>式の左右で「<strong>価数 × 濃度 × 体積</strong>」の3つの数をかけた積が等しい、と覚えましょう。両辺の 1000 は消せるので、<br>（価数）×（濃度）×（mL）＝（価数′）×（濃度′）×（mL′）<br>で計算してもかまいません（両方 mL のときだけ）。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① <b>価数 × 濃度 × 体積</b> が等しい</li><li>② 硫酸・Ca(OH)₂ は <b>2価</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>0.020mol/L 硫酸 20mL を中和するのに必要な 0.010mol/L NaOH 水溶液は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：20mL</button>
 <button class="q4-c" data-v="b">イ：40mL</button>
 <button class="q4-c" data-v="c">ウ：80mL</button>
@@ -506,11 +552,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：5.0mL</button>
 <button class="q4-c" data-v="c">ウ：10mL</button>
 <button class="q4-c" data-v="d">エ：1.25mL</button></div><div class="q4-exp">正解は<strong>ア：2.5mL</strong>。<br>\(1\times0.20\times5.0=2\times0.20\times V\) → V＝<strong>2.5mL</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>0.10mol/L 塩酸 20mL を中和するのに必要な 0.10mol/L NaOH 水溶液は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2.0mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：40mL</button>
+<button class="q4-c" data-v="d">エ：10mL</button>
+</div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>1×0.10×20＝1×0.10×V より V＝20mL です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>0.10mol/L 硫酸 10mL を中和するのに必要な 0.20mol/L NaOH 水溶液は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：40mL</button>
+<button class="q4-c" data-v="b">イ：20mL</button>
+<button class="q4-c" data-v="c">ウ：10mL</button>
+<button class="q4-c" data-v="d">エ：5.0mL</button>
+</div><div class="q4-exp">正解は<strong>ウ：10mL</strong>。<br>2×0.10×10＝1×0.20×V より V＝10mL です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>0.050mol/L 塩酸 20mL を中和するのに必要な 0.050mol/L Ca(OH)₂ 水溶液は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0mL</button>
+<button class="q4-c" data-v="b">イ：40mL</button>
+<button class="q4-c" data-v="c">ウ：10mL</button>
+<button class="q4-c" data-v="d">エ：20mL</button>
+</div><div class="q4-exp">正解は<strong>ウ：10mL</strong>。<br>1×0.050×20＝2×0.050×V より V＝10mL です。Ca(OH)₂ は2価です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>パターン②③：固体・気体の中和</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab4_calc_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題3】水酸化ナトリウム 2.0g を中和するのに必要な 1.0mol/L の塩酸の体積 V〔mL〕を求めよ。（NaOH＝40）</div><div class="ex-q"></div>
 <div class="ex-ans"><div>NaOH の物質量（固体 → g ÷ モル質量）</div>\[\frac{2.0}{40}=0.050\ \mathrm{mol}\]<div>（H⁺ の物質量）＝（OH⁻ の物質量）</div>\[1\times1.0\times\frac{V}{1000}=1\times0.050\]<div></div>\[V=50\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">V＝50mL</span></div>
@@ -535,27 +599,74 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="mb-row"><span class="mb-wrong">✕ 気体 1.12L を 1.12mol として計算する</span><br><span class="mb-right">○ 気体は 22.4 でわって mol にする（1.12÷22.4＝0.050mol）</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 答えが L で出たのに mL と書く</span><br><span class="mb-right">○ 22.4L/mol を使ったら L、22400mL/mol を使ったら mL。単位をそろえる</span></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 固体は <b>g ÷ モル質量</b></li><li>② 気体は <b>L ÷ 22.4</b></li><li>③ 単位をそろえる</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>KOH 0.56g を中和するのに必要な 0.10mol/L 硫酸は？（KOH＝56）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：25mL</button>
 <button class="q4-c" data-v="b">イ：50mL</button>
 <button class="q4-c" data-v="c">ウ：100mL</button>
 <button class="q4-c" data-v="d">エ：10mL</button></div><div class="q4-exp">正解は<strong>イ：50mL</strong>。<br>KOH は \(\dfrac{0.56}{56}=0.010\) mol。\(2\times0.10\times\dfrac{V}{1000}=0.010\) → V＝<strong>50mL</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>KOH 2.8g を中和するのに必要な 1.0mol/L 塩酸は何 mL か。（KOH＝56）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：28mL</button>
+<button class="q4-c" data-v="b">イ：100mL</button>
+<button class="q4-c" data-v="c">ウ：50mL</button>
+<button class="q4-c" data-v="d">エ：5.0mL</button>
+</div><div class="q4-exp">正解は<strong>ウ：50mL</strong>。<br>2.8÷56＝0.050mol。1×1.0×V/1000＝0.050 より V＝50mL です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>標準状態で 2.24L の NH₃ を中和するのに必要な 1.0mol/L 塩酸は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：50mL</button>
+<button class="q4-c" data-v="b">イ：224mL</button>
+<button class="q4-c" data-v="c">ウ：100mL</button>
+<button class="q4-c" data-v="d">エ：10mL</button>
+</div><div class="q4-exp">正解は<strong>ウ：100mL</strong>。<br>NH₃ は 0.10mol。1×1.0×V/1000＝0.10 より V＝100mL です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>Ca(OH)₂ 0.74g を中和するのに必要な 0.10mol/L 塩酸は何 mL か。（Ca(OH)₂＝74）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：20mL</button>
+<button class="q4-c" data-v="b">イ：200mL</button>
+<button class="q4-c" data-v="c">ウ：74mL</button>
+<button class="q4-c" data-v="d">エ：100mL</button>
+</div><div class="q4-exp">正解は<strong>イ：200mL</strong>。<br>0.74÷74＝0.010mol、2価なので OH⁻ は 0.020mol。0.10×V/1000＝0.020 より V＝200mL です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>気体 0.448L（標準状態）を物質量に直すとどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.020mol</button>
+<button class="q4-c" data-v="b">イ：2.0mol</button>
+<button class="q4-c" data-v="c">ウ：0.20mol</button>
+<button class="q4-c" data-v="d">エ：0.448mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.020mol</strong>。<br>0.448÷22.4＝0.020mol です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">5</span>パターン④：一部をとって中和する</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab4_calc_lesson-4"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題7】標準状態で 1.12L のアンモニアを水に溶かして 100mL にした。このアンモニア水 10mL を中和するのに必要な 0.10mol/L の塩酸の体積 V〔mL〕を求めよ。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>アンモニア全体の物質量</div>\[\frac{1.12}{22.4}=0.050\ \mathrm{mol}\]<div>100mL のうち <strong>10mL だけ</strong>とったので、その中の NH₃ は 10/100</div>\[0.050\times\frac{10}{100}=0.0050\ \mathrm{mol}\]<div>（H⁺ の物質量）＝（OH⁻ の物質量）</div>\[1\times0.10\times\frac{V}{1000}=1\times0.0050\]<div></div>\[V=50\ \mathrm{mL}\]</div>
 <div class="ex-ans">答え　<span class="ans">V＝50mL</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>先に濃度を出す方法：0.050mol が 100mL（0.100L）に溶けているので、アンモニア水の濃度は 0.050÷0.100＝0.50mol/L。<br>\(1\times0.10\times\dfrac{V}{1000}=1\times0.50\times\dfrac{10}{1000}\) → V＝50mL。</div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>ジュース 100mL に砂糖が 5g 溶けているとき、10mL だけコップに注げば、そのコップの砂糖は <strong class="rs">10分の1</strong> の 0.5g です。<br>「全体を作ってから一部をとる」問題では、<strong class="rs">とった割合</strong>をかけ忘れないようにしましょう。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 全体の mol × <b>とった割合</b></li><li>② 先に<b>濃度</b>を出してもよい</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH 4.0g を水に溶かして 500mL にした。このうち 20mL を中和するのに必要な 0.10mol/L 硫酸は？（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
 <button class="q4-c" data-v="b">イ：20mL</button>
 <button class="q4-c" data-v="c">ウ：40mL</button>
 <button class="q4-c" data-v="d">エ：100mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>NaOH は 0.10mol。20mL 中は \(0.10\times\dfrac{20}{500}=0.0040\) mol。\(2\times0.10\times\dfrac{V}{1000}=0.0040\) → V＝<strong>20mL</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>NaOH 0.10mol を水に溶かして 500mL にし、そのうち 50mL をとった。とった中の NaOH は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.010mol</button>
+<button class="q4-c" data-v="b">イ：0.0010mol</button>
+<button class="q4-c" data-v="c">ウ：0.050mol</button>
+<button class="q4-c" data-v="d">エ：0.10mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.010mol</strong>。<br>とった割合は 50/500＝1/10 なので 0.10×1/10＝0.010mol です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>「全体を作ってから一部をとる」問題で忘れやすいことはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：とった割合をかけること</button>
+<button class="q4-c" data-v="b">イ：価数をたすこと</button>
+<button class="q4-c" data-v="c">ウ：電離度をかけること</button>
+<button class="q4-c" data-v="d">エ：22.4をかけること</button>
+</div><div class="q4-exp">正解は<strong>ア：とった割合をかけること</strong>。<br>全体の物質量に、とった割合をかけるのを忘れないようにします。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>0.20mol/L の NaOH 水溶液 100mL のうち 10mL をとった。とった中の NaOH は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.0020mol</button>
+<button class="q4-c" data-v="b">イ：0.010mol</button>
+<button class="q4-c" data-v="c">ウ：0.20mol</button>
+<button class="q4-c" data-v="d">エ：0.020mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.0020mol</strong>。<br>0.20×10/1000＝0.0020mol です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>ジュース 100mL に砂糖 5g が溶けている。20mL とったときの砂糖は何 g か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2g</button>
+<button class="q4-c" data-v="b">イ：0.5g</button>
+<button class="q4-c" data-v="c">ウ：5g</button>
+<button class="q4-c" data-v="d">エ：1g</button>
+</div><div class="q4-exp">正解は<strong>エ：1g</strong>。<br>20/100＝1/5 なので 5×1/5＝1g です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <section class="matome2" id="matome">
@@ -753,5 +864,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"ab4_calc_lesson-0": [{"ic": "💃", "t": "H⁺ と OH⁻ はペア", "d": "H⁺ 1個 と OH⁻ 1個 で水になる<br>全員ペアでだれもあまらない ＝ <b>中和点</b>", "say": "中和反応では、水素イオンと水酸化物イオンが、1個ずつペアになって水になります。フォークダンスのように、全員がペアになって、だれもあまらない瞬間が、中和点です。", "a": "koe/audio/ab4_calc_lesson/0_0.mp3"}, {"ic": "⚖️", "t": "中和の量的関係", "d": "酸が出す <b>H⁺ の mol</b> ＝ 塩基が出す <b>OH⁻ の mol</b>", "say": "だから中和点では、酸が出した水素イオンのモルと、塩基が出した水酸化物イオンのモルが、等しくなります。", "a": "koe/audio/ab4_calc_lesson/0_1.mp3"}, {"ic": "🧮", "t": "公式", "d": "<b>価数 × C × V/1000</b> ＝ 価数′ × C′ × V′/1000<br>mL は 1000 でわって L に", "say": "式にすると、価数かける濃度かける体積が、酸と塩基で等しい、となります。ミリリットルは、1000でわってリットルに直します。", "a": "koe/audio/ab4_calc_lesson/0_2.mp3"}, {"ic": "⚠️", "t": "弱酸も全部中和する", "d": "酢酸・アンモニアも<b>すべて</b>反応<br>中和の計算では<b>電離度はかけない</b>", "say": "大事な注意です。酢酸のような弱い酸や、アンモニアのような弱い塩基でも、中和ではすべて反応します。だから中和の計算では、電離度はかけません。ペーハーの計算とのちがいに気をつけましょう。", "a": "koe/audio/ab4_calc_lesson/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① H⁺ の mol ＝ OH⁻ の mol<br>② <b>価数</b>をかけ忘れない（硫酸は2）<br>③ 中和では<b>電離度を使わない</b>", "say": "ポイントです。水素イオンのモルと、水酸化物イオンのモルが等しい。価数をかけ忘れないこと。中和の計算では電離度を使いません。", "a": "koe/audio/ab4_calc_lesson/0_4.mp3"}], "ab4_calc_lesson-1": [{"ic": "🗂️", "t": "mol にそろえる", "d": "① 酸と塩基に分ける<br>② それぞれ <b>mol</b> を出す<br>③ <b>価数</b>をかけて ＝ で結ぶ", "say": "中和の計算は、モルにそろえるのがコツです。酸と塩基に分けて、それぞれモルを出し、価数をかけて、イコールで結びます。", "a": "koe/audio/ab4_calc_lesson/1_0.mp3"}, {"ic": "🧪", "t": "① 溶液", "d": "濃度と体積 → <b>C × V/1000</b>", "say": "パターン1、溶液なら、濃度かける、体積わる1000でモルを出します。", "a": "koe/audio/ab4_calc_lesson/1_1.mp3"}, {"ic": "🧂", "t": "② 固体　③ 気体", "d": "固体：質量 ÷ <b>モル質量</b><br>気体：体積〔L〕÷ <b>22.4</b>", "say": "パターン2、固体なら、質量をモル質量でわります。パターン3、気体なら、標準状態の体積を22.4でわります。", "a": "koe/audio/ab4_calc_lesson/1_2.mp3"}, {"ic": "🥤", "t": "④ 一部をとる", "d": "全体の mol × <b>とった割合</b>", "say": "パターン4、全体をつくってから一部をとるときは、全体のモルに、とった割合をかけます。", "a": "koe/audio/ab4_calc_lesson/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 溶液：C × V/1000　② 固体：g ÷ モル質量<br>③ 気体：L ÷ 22.4　④ 一部：× とった割合", "say": "ポイントです。溶液は濃度かける体積、固体は質量わるモル質量、気体は体積わる22.4、一部をとるなら、とった割合をかけます。", "a": "koe/audio/ab4_calc_lesson/1_4.mp3"}], "ab4_calc_lesson-2": [{"ic": "🧪", "t": "例：硫酸と NaOH", "d": "2 × 0.10 × 10.0/1000 ＝ 1 × 0.10 × V/1000", "say": "0.10モルパーリットルの硫酸10ミリリットルを、0.10モルパーリットルの水酸化ナトリウムで中和します。硫酸は2価なので、2かける0.10かける10.0、イコール、1かける0.10かけるブイ、です。", "a": "koe/audio/ab4_calc_lesson/2_0.mp3"}, {"ic": "✅", "t": "答え", "d": "2.0 ＝ 0.10 × V → <b>V ＝ 20mL</b>", "say": "両辺に1000をかけると、2.0イコール0.10ブイ。ブイは20ミリリットルです。", "a": "koe/audio/ab4_calc_lesson/2_1.mp3"}, {"ic": "🔀", "t": "mL のままでもよい", "d": "価数 × 濃度 × <b>mL</b> ＝ 価数′ × 濃度′ × <b>mL′</b><br>（両方 mL のとき）", "say": "両方ともミリリットルなら、1000は消せるので、価数かける濃度かけるミリリットルで計算してもかまいません。", "a": "koe/audio/ab4_calc_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① <b>価数 × 濃度 × 体積</b> が等しい<br>② 硫酸・Ca(OH)₂ は <b>2価</b>", "say": "ポイントです。価数かける濃度かける体積が、両方で等しくなります。硫酸と水酸化カルシウムは2価です。", "a": "koe/audio/ab4_calc_lesson/2_3.mp3"}], "ab4_calc_lesson-3": [{"ic": "🧂", "t": "固体の中和", "d": "NaOH 2.0g → 2.0 ÷ 40 ＝ <b>0.050mol</b><br>1.0mol/L 塩酸 → V ＝ <b>50mL</b>", "say": "固体の水酸化ナトリウム2.0グラムなら、モル質量40でわって0.050モル。1.0モルパーリットルの塩酸なら、50ミリリットルで中和できます。", "a": "koe/audio/ab4_calc_lesson/3_0.mp3"}, {"ic": "🎈", "t": "気体の中和", "d": "NH₃ 1.12L → 1.12 ÷ 22.4 ＝ <b>0.050mol</b><br>0.10mol/L 硫酸（2価）→ V ＝ <b>250mL</b>", "say": "気体のアンモニア1.12リットルなら、22.4でわって0.050モル。0.10モルパーリットルの硫酸は2価なので、250ミリリットルです。", "a": "koe/audio/ab4_calc_lesson/3_1.mp3"}, {"ic": "⚠️", "t": "よくある間違い", "d": "1.12L を 1.12mol としない<br>L と mL の<b>単位をそろえる</b>", "say": "気体の1.12リットルを、そのまま1.12モルとしないこと。リットルとミリリットルの単位もそろえましょう。", "a": "koe/audio/ab4_calc_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 固体は <b>g ÷ モル質量</b><br>② 気体は <b>L ÷ 22.4</b><br>③ 単位をそろえる", "say": "ポイントです。固体はモル質量でわる、気体は22.4でわる。単位をそろえることも忘れずに。", "a": "koe/audio/ab4_calc_lesson/3_3.mp3"}], "ab4_calc_lesson-4": [{"ic": "🥤", "t": "一部をとる問題", "d": "ジュース 100mL に砂糖 5g → 10mL 注ぐと <b>0.5g</b><br>とった<b>割合</b>をかける", "say": "ジュース100ミリリットルに砂糖が5グラム溶けているとき、10ミリリットルだけコップに注げば、そのコップの砂糖は10分の1の0.5グラムです。", "a": "koe/audio/ab4_calc_lesson/4_0.mp3"}, {"ic": "🧮", "t": "例", "d": "NH₃ 0.050mol を 100mL に → そのうち 10mL<br>0.050 × 10/100 ＝ <b>0.0050mol</b>", "say": "アンモニア0.050モルを溶かして100ミリリットルにし、そのうち10ミリリットルをとると、0.050かける100分の10で、0.0050モルです。", "a": "koe/audio/ab4_calc_lesson/4_1.mp3"}, {"ic": "✅", "t": "答え", "d": "1 × 0.10 × V/1000 ＝ 0.0050<br><b>V ＝ 50mL</b>", "say": "0.10モルパーリットルの塩酸で中和すると、ブイは50ミリリットルになります。", "a": "koe/audio/ab4_calc_lesson/4_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 全体の mol × <b>とった割合</b><br>② 先に<b>濃度</b>を出してもよい", "say": "ポイントです。全体のモルに、とった割合をかけます。先に濃度を出して解いてもかまいません。", "a": "koe/audio/ab4_calc_lesson/4_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>

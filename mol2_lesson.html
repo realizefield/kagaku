@@ -433,6 +433,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol2_practice.html">🎯 練習問題へ</a></nav>
@@ -452,10 +453,15 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit" id="u1">
 <div class="unit-title"><span class="num">1</span>アボガドロ数と物質量（mol）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>原子や分子はとても小さいので、1個ずつ数えるのは無理です。そこで、<strong class="rs">6.0×10²³個</strong>をひとまとめにして「<strong class="rs">1mol（モル）</strong>」と数えます。この 6.0×10²³ を<strong class="rs">アボガドロ数</strong>といいます。</p><p>なぜこんな数なのでしょう？ 炭素原子1個は 1.99×10⁻²³g なので、1.99×10⁻²³g × 6.02×10²³ ＝ <strong class="rs">12.0g</strong>。つまり 6.02×10²³個 集めると、ちょうど<strong>原子量に g をつけた質量</strong>になるのです。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>鉛筆は12本を「1ダース」と数えますね。化学では 6.0×10²³個 を「1mol」と数えます。1ダースの鉛筆と同じで、<strong>1mol はただの「まとめた数え方」</strong>です。</div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】アボガドロ数と物質量</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">アボガドロ数 ＝ <strong class="rs">6.02×10²³</strong>（計算では 6.0×10²³ を使うことが多い）</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">6.0×10²³個 の粒子の集まりを <strong class="rs">1mol</strong> とし、mol で表した量を<strong class="rs">物質量</strong>という</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">1mol あたりの質量を<strong class="rs">モル質量</strong>〔g/mol〕という。モル質量は原子量・分子量・式量に g/mol をつけたもの（例：N₂＝28 → 28g/mol）</div></div></div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 1mol ＝ <b>6.0×10²³個</b></li><li>② モル質量 ＝ 分子量などに <b>g/mol</b></li><li>③ mol は「まとめた数え方」</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="d"><div class="q4-stem"><span class="q4-num">問1</span>1mol にふくまれる粒子の数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.0×10²³個</button>
 <button class="q4-c" data-v="b">イ：22.4個</button>
 <button class="q4-c" data-v="c">ウ：12個</button>
@@ -466,10 +472,28 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：16g/mol</button>
 <button class="q4-c" data-v="d">エ：10g/mol</button>
 </div><div class="q4-exp">正解は<strong>ア：18g/mol</strong>。<br>分子量18に g/mol をつけて <strong>18g/mol</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>アボガドロ数はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：6.0×10²²</button>
+<button class="q4-c" data-v="b">イ：1.0×10²³</button>
+<button class="q4-c" data-v="c">ウ：22.4</button>
+<button class="q4-c" data-v="d">エ：6.0×10²³</button>
+</div><div class="q4-exp">正解は<strong>エ：6.0×10²³</strong>。<br>6.0×10²³個の粒子の集まりが1mol です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>二酸化炭素 CO₂ のモル質量はどれか。（C＝12, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：44 g/mol</button>
+<button class="q4-c" data-v="b">イ：12 g/mol</button>
+<button class="q4-c" data-v="c">ウ：88 g/mol</button>
+<button class="q4-c" data-v="d">エ：28 g/mol</button>
+</div><div class="q4-exp">正解は<strong>ア：44 g/mol</strong>。<br>CO₂ の分子量は 12＋16×2＝44 なので、モル質量は 44g/mol です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>「1mol」の考え方に最も近いものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：原子1個の重さ</button>
+<button class="q4-c" data-v="b">イ：1g のこと</button>
+<button class="q4-c" data-v="c">ウ：1L のこと</button>
+<button class="q4-c" data-v="d">エ：鉛筆の「1ダース」のようなまとめた数え方</button>
+</div><div class="q4-exp">正解は<strong>エ：鉛筆の「1ダース」のようなまとめた数え方</strong>。<br>6.0×10²³個をひとまとめにして1mol と数えます。1ダース＝12本と同じ考え方です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u2">
 <div class="unit-title"><span class="num">2</span>「mol を通る」計算の地図</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>物質量の計算は、<strong>粒子の数・質量・気体の体積</strong>のどれからでも、まず<strong class="rs">mol</strong>に直すのがコツです。下の地図を見ながら、かけるのか・わるのかを考えましょう。</p></div>
 <div class="fig"><svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
 <rect width="560" height="330" fill="#f8fafc"/>
@@ -490,21 +514,48 @@ body.sheet-on .rs.peek{background:#fde2df;}
 </svg></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】3つの公式（単位を見れば式がわかる）</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>物質量〔mol〕＝ 粒子の数〔個〕÷ 6.0×10²³〔個/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>物質量〔mol〕＝ 質量〔g〕÷ モル質量〔g/mol〕</strong></div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><strong>物質量〔mol〕＝ 気体の体積〔L〕÷ 22.4〔L/mol〕</strong>（標準状態）</div></div></div></div>
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>単位を分数のように計算すると、式がまちがっていないか確かめられます。<br>例：g ÷ g/mol ＝ g × mol/g ＝ <strong class="rs">mol</strong>　　mol × g/mol ＝ <strong class="rs">g</strong></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① まず <b>mol</b> に直す</li><li>② 6.0×10²³、モル質量、22.4 で<b>わる</b>と mol</li><li>③ 単位で式を確かめる</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>質量から物質量を求めるときの計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：質量×モル質量</button>
 <button class="q4-c" data-v="b">イ：質量÷モル質量</button>
 <button class="q4-c" data-v="c">ウ：質量÷22.4</button>
 <button class="q4-c" data-v="d">エ：質量×6.0×10²³</button>
 </div><div class="q4-exp">正解は<strong>イ：質量÷モル質量</strong>。<br>g ÷ g/mol ＝ mol。<strong>質量÷モル質量</strong>です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問2</span>粒子の数から物質量を求める計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：個数 ÷ 22.4</button>
+<button class="q4-c" data-v="b">イ：個数 × 6.0×10²³</button>
+<button class="q4-c" data-v="c">ウ：個数 ÷ 6.0×10²³</button>
+<button class="q4-c" data-v="d">エ：個数 × 22.4</button>
+</div><div class="q4-exp">正解は<strong>ウ：個数 ÷ 6.0×10²³</strong>。<br>物質量〔mol〕＝ 粒子の数 ÷ 6.0×10²³〔個/mol〕です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>標準状態の気体の体積から物質量を求める計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：体積〔L〕÷ 6.0×10²³</button>
+<button class="q4-c" data-v="b">イ：体積〔L〕× モル質量</button>
+<button class="q4-c" data-v="c">ウ：体積〔L〕× 22.4</button>
+<button class="q4-c" data-v="d">エ：体積〔L〕÷ 22.4</button>
+</div><div class="q4-exp">正解は<strong>エ：体積〔L〕÷ 22.4</strong>。<br>物質量〔mol〕＝ 気体の体積〔L〕÷ 22.4〔L/mol〕です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>物質量から質量を求める計算はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：mol × モル質量</button>
+<button class="q4-c" data-v="b">イ：mol ÷ 22.4</button>
+<button class="q4-c" data-v="c">ウ：mol ÷ モル質量</button>
+<button class="q4-c" data-v="d">エ：mol × 22.4</button>
+</div><div class="q4-exp">正解は<strong>ア：mol × モル質量</strong>。<br>質量〔g〕＝ mol × g/mol です。単位を計算すると確かめられます。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>g ÷ g/mol を計算すると、単位は何になるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：mol</button>
+<button class="q4-c" data-v="b">イ：g²/mol</button>
+<button class="q4-c" data-v="c">ウ：L</button>
+<button class="q4-c" data-v="d">エ：g</button>
+</div><div class="q4-exp">正解は<strong>ア：mol</strong>。<br>g ÷ g/mol ＝ g × mol/g ＝ mol です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u3">
 <div class="unit-title"><span class="num">3</span>粒子の数 ⇔ 物質量</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box hide-ans"><div class="ex-title">【例題1】炭素 C 2.0mol にふくまれる炭素原子は何個か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>mol × 6.0×10²³個/mol ＝ 個</div><div>6.0×10²³ × 2.0 ＝ 1.2×10²⁴個</div><div>答え　<span class="ans">1.2×10²⁴個</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題2】銅原子 Cu 3.0×10²⁴個 は何 mol か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>個 ÷ 6.0×10²³個/mol ＝ mol</div><div>3.0×10²⁴ ÷ 6.0×10²³ ＝ 5.0mol</div><div>答え　<span class="ans">5.0mol</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題3】塩化カルシウム CaCl₂ 3.0mol にふくまれる Ca²⁺ と Cl⁻ はそれぞれ何個か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CaCl₂ → Ca²⁺ ＋ 2Cl⁻ なので、CaCl₂ 1mol から Ca²⁺ 1mol、Cl⁻ 2mol</div><div>Ca²⁺：6.0×10²³×3.0＝1.8×10²⁴個</div><div>Cl⁻：6.0×10²³×3.0×2＝3.6×10²⁴個</div><div>答え　<span class="ans">Ca²⁺ 1.8×10²⁴個、Cl⁻ 3.6×10²⁴個</span></div></div></div>
 <div class="warn-box"><span class="label">⚠ 10の何乗の計算</span><br>10²³ × 10 ＝ 10²⁴ のように、かけ算では「乗」の数をたします。わり算では引きます（10²⁴ ÷ 10²³ ＝ 10¹）。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 個数 ＝ mol × <b>6.0×10²³</b></li><li>② かけ算は乗の数を<b>たす</b>、わり算は<b>引く</b></li><li>③ イオンの数は式の係数に注意</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>ナトリウム Na 0.25mol にふくまれる原子は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2.4×10²³個</button>
 <button class="q4-c" data-v="b">イ：6.0×10²³個</button>
 <button class="q4-c" data-v="c">ウ：1.5×10²³個</button>
@@ -515,15 +566,35 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：0.0050mol</button>
 <button class="q4-c" data-v="d">エ：0.050mol</button>
 </div><div class="q4-exp">正解は<strong>エ：0.050mol</strong>。<br>3.0×10²²÷6.0×10²³＝<strong>0.050mol</strong></div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>酸素 O₂ 0.50mol にふくまれる分子は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3.0×10²²個</button>
+<button class="q4-c" data-v="b">イ：3.0×10²³個</button>
+<button class="q4-c" data-v="c">ウ：6.0×10²³個</button>
+<button class="q4-c" data-v="d">エ：1.2×10²⁴個</button>
+</div><div class="q4-exp">正解は<strong>イ：3.0×10²³個</strong>。<br>6.0×10²³ × 0.50 ＝ 3.0×10²³個 です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>塩化カルシウム CaCl₂ 1.0mol にふくまれる Cl⁻ は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.8×10²⁴個</button>
+<button class="q4-c" data-v="b">イ：1.2×10²⁴個</button>
+<button class="q4-c" data-v="c">ウ：6.0×10²³個</button>
+<button class="q4-c" data-v="d">エ：3.0×10²³個</button>
+</div><div class="q4-exp">正解は<strong>イ：1.2×10²⁴個</strong>。<br>CaCl₂ 1mol に Cl⁻ は 2mol。6.0×10²³ × 2 ＝ 1.2×10²⁴個 です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>原子 1.2×10²⁴個 は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.50mol</button>
+<button class="q4-c" data-v="b">イ：20mol</button>
+<button class="q4-c" data-v="c">ウ：7.2mol</button>
+<button class="q4-c" data-v="d">エ：2.0mol</button>
+</div><div class="q4-exp">正解は<strong>エ：2.0mol</strong>。<br>1.2×10²⁴ ÷ 6.0×10²³ ＝ 2.0mol です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u4">
 <div class="unit-title"><span class="num">4</span>質量 ⇔ 物質量</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box hide-ans"><div class="ex-title">【例題4】二酸化炭素 CO₂ 3mol の質量は何 g か。（C＝12, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>CO₂＝44 → モル質量 44g/mol</div><div>44g/mol × 3mol ＝ 132g</div><div>答え　<span class="ans">132g</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題5】硫酸 H₂SO₄ 49g は何 mol か。（H＝1, S＝32, O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>H₂SO₄＝1×2＋32＋16×4＝98 → 98g/mol</div><div>49g ÷ 98g/mol ＝ 0.50mol</div><div>答え　<span class="ans">0.50mol</span></div></div></div>
 <div class="betsu"><span class="label">🔀 別解</span><br>比で解く方法：1mol：98g ＝ x mol：49g → x＝0.50mol</div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ 49g × 98g/mol で計算する</span><br><span class="mb-right">○ 単位が g²/mol になって変。g ÷ g/mol ＝ mol なので<strong class="rs">わり算</strong></span></div></div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 質量 ＝ mol × <b>モル質量</b></li><li>② mol ＝ 質量 ÷ <b>モル質量</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>マグネシウム Mg 7.2g は何 mol か。（Mg＝24）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.30mol</button>
 <button class="q4-c" data-v="b">イ：3.3mol</button>
 <button class="q4-c" data-v="c">ウ：0.20mol</button>
@@ -534,16 +605,36 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：34g</button>
 <button class="q4-c" data-v="d">エ：13.6g</button>
 </div><div class="q4-exp">正解は<strong>イ：85g</strong>。<br>H₂S＝34。34×2.5＝<strong>85g</strong></div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>水酸化ナトリウム NaOH 0.25mol は何 g か。（NaOH＝40）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：4.0g</button>
+<button class="q4-c" data-v="b">イ：10g</button>
+<button class="q4-c" data-v="c">ウ：160g</button>
+<button class="q4-c" data-v="d">エ：40g</button>
+</div><div class="q4-exp">正解は<strong>イ：10g</strong>。<br>40g/mol × 0.25mol ＝ 10g です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>水 H₂O 9.0g は何 mol か。（H＝1, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.25mol</button>
+<button class="q4-c" data-v="b">イ：0.50mol</button>
+<button class="q4-c" data-v="c">ウ：2.0mol</button>
+<button class="q4-c" data-v="d">エ：162mol</button>
+</div><div class="q4-exp">正解は<strong>イ：0.50mol</strong>。<br>H₂O＝18g/mol。9.0 ÷ 18 ＝ 0.50mol です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>二酸化炭素 CO₂ 22g は何 mol か。（C＝12, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.25mol</button>
+<button class="q4-c" data-v="b">イ：2.0mol</button>
+<button class="q4-c" data-v="c">ウ：1.0mol</button>
+<button class="q4-c" data-v="d">エ：0.50mol</button>
+</div><div class="q4-exp">正解は<strong>エ：0.50mol</strong>。<br>CO₂＝44g/mol。22 ÷ 44 ＝ 0.50mol です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u5">
 <div class="unit-title"><span class="num">5</span>気体の体積 ⇔ 物質量</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-4"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>0℃、1.013×10⁵Pa（1atm）の状態を<strong class="rs">標準状態</strong>といいます。</p><p>アボガドロの法則から、同じ温度・圧力なら、気体の種類に関係なく同じ数の分子は同じ体積になります。標準状態では、どんな気体も<strong>1mol で 22.4L</strong> です。これを<strong class="rs">モル体積</strong>（22.4L/mol）といいます。</p></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】モル体積</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">標準状態（0℃、1.013×10⁵Pa）で、気体1mol の体積は種類に関係なく <strong class="rs">22.4L</strong></div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">モル体積 ＝ <strong class="rs">22.4L/mol</strong>（混合気体でも同じ）</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題6】酸素 O₂ 3.00mol は標準状態で何 L か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>3.00mol × 22.4L/mol ＝ 67.2L</div><div>答え　<span class="ans">67.2L</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題7】標準状態で 67.2L の塩化水素 HCl は何 mol か。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>67.2L ÷ 22.4L/mol ＝ 3.00mol</div><div>答え　<span class="ans">3.00mol</span></div></div></div>
 <div class="warn-box"><span class="label">⚠ 液体や固体には使えない</span><br>22.4L/mol は<strong class="rs">気体だけ</strong>、しかも<strong class="rs">標準状態</strong>のときだけ使えます。水（液体）には使えません。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 気体1mol ＝ <b>22.4L</b>（標準状態）</li><li>② 体積 ÷ 22.4 ＝ mol</li><li>③ <b>気体だけ</b>に使える</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>標準状態で 2.24L の水素 H₂ は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：1.00mol</button>
 <button class="q4-c" data-v="b">イ：10.0mol</button>
 <button class="q4-c" data-v="c">ウ：0.100mol</button>
@@ -554,17 +645,37 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：11.2L</button>
 <button class="q4-c" data-v="d">エ：44.8L</button>
 </div><div class="q4-exp">正解は<strong>エ：44.8L</strong>。<br>2.00×22.4＝<strong>44.8L</strong>（O₃ でも1molは22.4L）</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>標準状態とはどんな状態か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0℃、1.013×10⁵Pa</button>
+<button class="q4-c" data-v="b">イ：100℃、1.013×10⁵Pa</button>
+<button class="q4-c" data-v="c">ウ：0℃、1.0Pa</button>
+<button class="q4-c" data-v="d">エ：25℃、1.013×10⁵Pa</button>
+</div><div class="q4-exp">正解は<strong>ア：0℃、1.013×10⁵Pa</strong>。<br>0℃、1.013×10⁵Pa（1atm）を標準状態といいます。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>二酸化炭素 CO₂ 0.25mol は標準状態で何 L か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：89.6L</button>
+<button class="q4-c" data-v="b">イ：22.4L</button>
+<button class="q4-c" data-v="c">ウ：5.6L</button>
+<button class="q4-c" data-v="d">エ：11.2L</button>
+</div><div class="q4-exp">正解は<strong>ウ：5.6L</strong>。<br>0.25mol × 22.4L/mol ＝ 5.6L です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問5</span>22.4L/mol を使えないものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：標準状態の窒素</button>
+<button class="q4-c" data-v="b">イ：液体の水</button>
+<button class="q4-c" data-v="c">ウ：標準状態の酸素</button>
+<button class="q4-c" data-v="d">エ：標準状態の空気</button>
+</div><div class="q4-exp">正解は<strong>イ：液体の水</strong>。<br>22.4L/mol は気体だけ、しかも標準状態のときだけ使えます。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u6">
 <div class="unit-title"><span class="num">6</span>2段階の計算（いったん mol を求める）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol2_lesson-5"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>「個数→質量」「体積→質量」のように、どちらも mol でないときは、<strong>まず mol を求めてから</strong>次へ進みます。地図の真ん中を通るイメージです。</div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題8】水素分子 H₂ 1.5×10²³個 は何 g か。（H＝1）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① mol を求める：1.5×10²³ ÷ 6.0×10²³ ＝ 0.25mol</div><div>② 質量へ：H₂＝2g/mol なので 0.25 × 2 ＝ 0.50g</div><div>答え　<span class="ans">0.50g</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題9】ダイヤモンド C 1.2g にふくまれる炭素原子は何個か。（C＝12）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 1.2 ÷ 12 ＝ 0.10mol</div><div>② 0.10 × 6.0×10²³ ＝ 6.0×10²²個</div><div>答え　<span class="ans">6.0×10²²個</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題10】標準状態で 5.6L の酸素 O₂ は何 g か。（O＝16）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.6 ÷ 22.4 ＝ 0.25mol</div><div>② O₂＝32g/mol なので 0.25 × 32 ＝ 8.0g</div><div>答え　<span class="ans">8.0g</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題11】水素 H₂ 5.0g は標準状態で何 L か。（H＝1）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 5.0 ÷ 2 ＝ 2.5mol</div><div>② 2.5 × 22.4 ＝ 56L</div><div>答え　<span class="ans">56L</span></div></div></div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ ヘリウム He のモル質量を 2g/mol とする</span><br><span class="mb-right">○ He は原子1個で分子（単原子分子）。<strong class="rs">4.0g/mol</strong>。H₂ と混同しない</span></div></div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① まず <b>mol</b>、それから目的の量へ</li><li>② He は <b>4.0</b>g/mol</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>鉄 Fe 2.8g にふくまれる鉄原子は何個か。（Fe＝56）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3.0×10²²個</button>
 <button class="q4-c" data-v="b">イ：3.0×10²³個</button>
 <button class="q4-c" data-v="c">ウ：1.2×10²³個</button>
@@ -580,6 +691,16 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：1.4×10²L</button>
 <button class="q4-c" data-v="d">エ：6.25L</button>
 </div><div class="q4-exp">正解は<strong>ウ：1.4×10²L</strong>。<br>3.75×10²⁴÷6.0×10²³＝6.25mol。6.25×22.4＝140L＝<strong>1.4×10²L</strong></div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>標準状態で 11.2L の二酸化炭素 CO₂ は何 g か。（C＝12, O＝16）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：11g</button>
+<button class="q4-c" data-v="b">イ：88g</button>
+<button class="q4-c" data-v="c">ウ：22g</button>
+<button class="q4-c" data-v="d">エ：44g</button>
+</div><div class="q4-exp">正解は<strong>ウ：22g</strong>。<br>① 11.2 ÷ 22.4 ＝ 0.50mol　② 0.50 × 44 ＝ 22g です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>水素 H₂ 1.0g にふくまれる分子は何個か。（H＝1）</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：6.0×10²³個</button>
+<button class="q4-c" data-v="b">イ：1.2×10²⁴個</button>
+<button class="q4-c" data-v="c">ウ：1.5×10²³個</button>
+<button class="q4-c" data-v="d">エ：3.0×10²³個</button>
+</div><div class="q4-exp">正解は<strong>エ：3.0×10²³個</strong>。<br>① 1.0 ÷ 2 ＝ 0.50mol　② 0.50 × 6.0×10²³ ＝ 3.0×10²³個 です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
@@ -781,5 +902,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"mol2_lesson-0": [{"ic": "✏️", "t": "まとめて数える", "d": "鉛筆12本 ＝ 1ダース<br>粒子 <b>6.0×10²³個</b> ＝ <b>1mol</b>", "say": "原子や分子はとても小さいので、1個ずつ数えるのは無理です。鉛筆12本を1ダースと数えるように、化学では、6.0かける10の23乗個をひとまとめにして、1モルと数えます。", "a": "koe/audio/mol2_lesson/0_0.mp3"}, {"ic": "🔢", "t": "アボガドロ数", "d": "<b>6.02×10²³</b>（計算では 6.0×10²³）<br>mol で表した量 ＝ <b>物質量</b>", "say": "この、6.0かける10の23乗という数を、アボガドロ数といいます。モルで表した量を、物質量といいます。", "a": "koe/audio/mol2_lesson/0_1.mp3"}, {"ic": "🤔", "t": "なぜこの数？", "d": "C 原子を 6.02×10²³個 集めると<br>ちょうど <b>12g</b>（原子量に g をつけた質量）", "say": "なぜこんな数なのでしょう。炭素原子を6.02かける10の23乗個集めると、ちょうど12グラムになります。つまり、原子量にグラムをつけた質量になるように決めてあるのです。", "a": "koe/audio/mol2_lesson/0_2.mp3"}, {"ic": "⚖️", "t": "モル質量", "d": "1mol あたりの質量〔g/mol〕<br>＝ 原子量・分子量・式量に <b>g/mol</b> をつける<br>例：N₂ → 28g/mol", "say": "1モルあたりの質量を、モル質量といいます。原子量や分子量に、グラムパーモルをつけたものです。窒素なら、28グラムパーモルです。", "a": "koe/audio/mol2_lesson/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 1mol ＝ <b>6.0×10²³個</b><br>② モル質量 ＝ 分子量などに <b>g/mol</b><br>③ mol は「まとめた数え方」", "say": "ポイントです。1モルは6.0かける10の23乗個。モル質量は、分子量などにグラムパーモルをつけたものです。モルは、ダースと同じ、まとめた数え方です。", "a": "koe/audio/mol2_lesson/0_4.mp3"}], "mol2_lesson-1": [{"ic": "🗺️", "t": "mol を通る", "d": "粒子の数・質量・気体の体積<br>どれからでも、まず <b>mol</b> に直す", "say": "物質量の計算は、粒子の数、質量、気体の体積のどれからでも、まずモルに直すのがコツです。モルが地図の真ん中です。", "a": "koe/audio/mol2_lesson/1_0.mp3"}, {"ic": "📐", "t": "3つの公式", "d": "mol ＝ 個数 ÷ <b>6.0×10²³</b><br>mol ＝ 質量 ÷ <b>モル質量</b><br>mol ＝ 体積〔L〕÷ <b>22.4</b>", "say": "公式は3つです。モルは、個数を6.0かける10の23乗でわる。質量をモル質量でわる。気体の体積を22.4でわる。この3つです。", "a": "koe/audio/mol2_lesson/1_1.mp3"}, {"ic": "🔍", "t": "単位を見れば式がわかる", "d": "g ÷ g/mol ＝ <b>mol</b><br>mol × g/mol ＝ <b>g</b>", "say": "単位を分数のように計算すると、式がまちがっていないか確かめられます。グラムを、グラムパーモルでわると、モルになります。", "a": "koe/audio/mol2_lesson/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① まず <b>mol</b> に直す<br>② 6.0×10²³、モル質量、22.4 で<b>わる</b>と mol<br>③ 単位で式を確かめる", "say": "ポイントです。まずモルに直します。個数、質量、体積を、それぞれの数でわるとモルになります。迷ったら単位で確かめましょう。", "a": "koe/audio/mol2_lesson/1_3.mp3"}], "mol2_lesson-2": [{"ic": "✖️", "t": "mol → 個数", "d": "mol × 6.0×10²³<br>例：C 2.0mol → 6.0×10²³ × 2.0 ＝ <b>1.2×10²⁴個</b>", "say": "モルから個数を求めるときは、6.0かける10の23乗をかけます。炭素2.0モルなら、1.2かける10の24乗個です。", "a": "koe/audio/mol2_lesson/2_0.mp3"}, {"ic": "➗", "t": "個数 → mol", "d": "個数 ÷ 6.0×10²³<br>例：3.0×10²⁴個 → <b>5.0mol</b>", "say": "個数からモルを求めるときは、6.0かける10の23乗でわります。3.0かける10の24乗個なら、5.0モルです。", "a": "koe/audio/mol2_lesson/2_1.mp3"}, {"ic": "🧂", "t": "イオンの数", "d": "CaCl₂ → Ca²⁺ ＋ <b>2</b>Cl⁻<br>CaCl₂ 1mol から Cl⁻ は <b>2mol</b>", "say": "塩化カルシウムのように、イオンからできた物質では、ばらばらにしたときの数に注意します。塩化カルシウム1モルからは、カルシウムイオンが1モル、塩化物イオンが2モルできます。", "a": "koe/audio/mol2_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 個数 ＝ mol × <b>6.0×10²³</b><br>② かけ算は乗の数を<b>たす</b>、わり算は<b>引く</b><br>③ イオンの数は式の係数に注意", "say": "ポイントです。個数は、モルに6.0かける10の23乗をかけます。10の何乗の計算は、かけ算なら乗の数をたし、わり算なら引きます。", "a": "koe/audio/mol2_lesson/2_3.mp3"}], "mol2_lesson-3": [{"ic": "✖️", "t": "mol → 質量", "d": "mol × モル質量<br>例：CO₂ 3mol → 44 × 3 ＝ <b>132g</b>", "say": "モルから質量を求めるときは、モル質量をかけます。二酸化炭素3モルなら、44かける3で、132グラムです。", "a": "koe/audio/mol2_lesson/3_0.mp3"}, {"ic": "➗", "t": "質量 → mol", "d": "質量 ÷ モル質量<br>例：H₂SO₄ 49g → 49 ÷ 98 ＝ <b>0.50mol</b>", "say": "質量からモルを求めるときは、モル質量でわります。硫酸49グラムなら、49わる98で、0.50モルです。", "a": "koe/audio/mol2_lesson/3_1.mp3"}, {"ic": "⚠️", "t": "よくある間違い", "d": "49g × 98g/mol ✕<br>単位が変 → <b>わり算</b>にする", "say": "49グラムに98をかけてしまうまちがいがよくあります。単位を見ると変になるので、わり算だと気づけます。", "a": "koe/audio/mol2_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 質量 ＝ mol × <b>モル質量</b><br>② mol ＝ 質量 ÷ <b>モル質量</b>", "say": "ポイントです。質量は、モルにモル質量をかける。モルは、質量をモル質量でわる。これだけです。", "a": "koe/audio/mol2_lesson/3_3.mp3"}], "mol2_lesson-4": [{"ic": "🌡️", "t": "標準状態", "d": "<b>0℃、1.013×10⁵Pa</b>（1atm）", "say": "0度、1気圧の状態を、標準状態といいます。", "a": "koe/audio/mol2_lesson/4_0.mp3"}, {"ic": "🎈", "t": "モル体積", "d": "標準状態では、どんな気体も<br>1mol で <b>22.4L</b>", "say": "アボガドロの法則から、標準状態では、どんな気体も1モルで22.4リットルになります。これをモル体積といいます。混合気体でも同じです。", "a": "koe/audio/mol2_lesson/4_1.mp3"}, {"ic": "🧮", "t": "計算", "d": "O₂ 3.00mol → 3.00 × 22.4 ＝ <b>67.2L</b><br>67.2L → 67.2 ÷ 22.4 ＝ <b>3.00mol</b>", "say": "酸素3.00モルは、22.4をかけて67.2リットル。67.2リットルなら、22.4でわって3.00モルです。", "a": "koe/audio/mol2_lesson/4_2.mp3"}, {"ic": "🚫", "t": "使えないとき", "d": "22.4L/mol は<b>気体</b>だけ<br>液体の水などには使えない", "say": "22.4リットルパーモルは、気体で、しかも標準状態のときだけ使えます。液体の水などには使えません。", "a": "koe/audio/mol2_lesson/4_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 気体1mol ＝ <b>22.4L</b>（標準状態）<br>② 体積 ÷ 22.4 ＝ mol<br>③ <b>気体だけ</b>に使える", "say": "ポイントです。標準状態の気体1モルは22.4リットル。体積を22.4でわるとモルです。気体だけに使えます。", "a": "koe/audio/mol2_lesson/4_4.mp3"}], "mol2_lesson-5": [{"ic": "🔀", "t": "2段階の計算", "d": "どちらも mol でないときは<br><b>まず mol</b> を求めてから次へ", "say": "個数から質量、体積から質量のように、どちらもモルでないときは、まずモルを求めてから次へ進みます。地図の真ん中を通るイメージです。", "a": "koe/audio/mol2_lesson/5_0.mp3"}, {"ic": "1️⃣", "t": "例：個数 → 質量", "d": "H₂ 1.5×10²³個<br>① ÷ 6.0×10²³ ＝ 0.25mol　② × 2 ＝ <b>0.50g</b>", "say": "水素分子1.5かける10の23乗個の質量を求めます。まず6.0かける10の23乗でわって0.25モル。次に、モル質量2をかけて0.50グラムです。", "a": "koe/audio/mol2_lesson/5_1.mp3"}, {"ic": "2️⃣", "t": "例：体積 → 質量", "d": "O₂ 5.6L<br>① ÷ 22.4 ＝ 0.25mol　② × 32 ＝ <b>8.0g</b>", "say": "標準状態で5.6リットルの酸素は、まず22.4でわって0.25モル。次に32をかけて8.0グラムです。", "a": "koe/audio/mol2_lesson/5_2.mp3"}, {"ic": "⚠️", "t": "He に注意", "d": "He は原子1個で分子（単原子分子）<br>モル質量は <b>4.0g/mol</b>", "say": "ヘリウムは、原子1個で分子になっています。モル質量は4.0グラムパーモルです。水素の2とまちがえないようにしましょう。", "a": "koe/audio/mol2_lesson/5_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① まず <b>mol</b>、それから目的の量へ<br>② He は <b>4.0</b>g/mol", "say": "ポイントです。2段階の計算は、まずモルを求めてから、目的の量へ進みます。ヘリウムのモル質量は4.0です。", "a": "koe/audio/mol2_lesson/5_4.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>

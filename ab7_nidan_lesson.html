@@ -420,6 +420,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab7_nidan_practice.html">🎯 練習問題へ</a></nav>
@@ -439,13 +440,18 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>潮解と風解</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab7_nidan_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="tbl-wrap"><table class="t-table"><tr><th></th><th>潮解（ちょうかい）</th><th>風解（ふうかい）</th></tr>
 <tr><td>どうなる？</td><td>結晶が空気中の<strong class="rs">水分を吸って溶ける</strong>（ベトベト）</td><td>水和物の結晶が<strong class="rs">水和水を失って</strong>くずれる（カラカラ）</td></tr>
 <tr><td>例</td><td>NaOH、KOH、MgCl₂、P₄O₁₀</td><td>Na₂CO₃・10H₂O → Na₂CO₃・H₂O</td></tr>
 </table></div>
 <div class="read-box"><p>固体の NaOH は空気中の水分を吸収するので、質量を正確にはかるのはむずかしいです。さらに放置すると、空気中の CO₂ も吸収して、表面が<strong>炭酸ナトリウム Na₂CO₃</strong> に変わります。</p><p>\[\mathrm{2NaOH + CO_2 \longrightarrow Na_2CO_3 + H_2O}\]</p><p>だから「空気中に放置した NaOH」は、NaOH と Na₂CO₃ の<strong class="rs">混合物</strong>になっています。これを調べるのが二段滴定です。</p></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>潮解は「<strong>潮（しお）＝水で、ぬれて溶ける</strong>」、風解は「<strong>風にふかれて、かわいてくずれる</strong>」とイメージしましょう。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 潮解 ＝ 水を<b>吸って</b>溶ける（NaOH）</li><li>② 風解 ＝ 水和水を<b>失って</b>くずれる</li><li>③ 放置 NaOH は Na₂CO₃ をふくむ</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>潮解する物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaCl</button>
 <button class="q4-c" data-v="b">イ：NaOH</button>
 <button class="q4-c" data-v="c">ウ：Na₂CO₃・10H₂O</button>
@@ -454,11 +460,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：Na₂CO₃</button>
 <button class="q4-c" data-v="c">ウ：Na₂O</button>
 <button class="q4-c" data-v="d">エ：NaCl</button></div><div class="q4-exp">正解は<strong>イ：Na₂CO₃</strong>。<br>2NaOH ＋ CO₂ → <strong>Na₂CO₃</strong> ＋ H₂O</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>風解する物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃・10H₂O</button>
+<button class="q4-c" data-v="b">イ：KOH</button>
+<button class="q4-c" data-v="c">ウ：NaOH</button>
+<button class="q4-c" data-v="d">エ：MgCl₂</button>
+</div><div class="q4-exp">正解は<strong>ア：Na₂CO₃・10H₂O</strong>。<br>炭酸ナトリウム十水和物は水和水を失ってくずれます（風解）。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>NaOH を空気中に放置すると表面にできる物質はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaCl</button>
+<button class="q4-c" data-v="b">イ：NaHSO₄</button>
+<button class="q4-c" data-v="c">ウ：Na₂CO₃</button>
+<button class="q4-c" data-v="d">エ：Na₂O</button>
+</div><div class="q4-exp">正解は<strong>ウ：Na₂CO₃</strong>。<br>空気中の CO₂ を吸収して、炭酸ナトリウムに変わります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>潮解の説明として正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：水和水を失ってくずれる</button>
+<button class="q4-c" data-v="b">イ：光で分解する</button>
+<button class="q4-c" data-v="c">ウ：空気中で燃える</button>
+<button class="q4-c" data-v="d">エ：空気中の水分を吸って溶ける</button>
+</div><div class="q4-exp">正解は<strong>エ：空気中の水分を吸って溶ける</strong>。<br>潮解は、結晶が空気中の水分を吸って溶けることです。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>炭酸ナトリウムの二段階中和</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab7_nidan_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="rule-box"><div class="rule-box-title">【重要】Na₂CO₃ を塩酸で中和すると2段階で進む</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>第一段階　Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</strong><br>終わり（第一中和点）は弱い塩基性 → <strong class="rs">フェノールフタレイン</strong>（赤 → 無色）</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>第二段階　NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</strong><br>終わり（第二中和点）は弱い酸性（CO₂ が溶けている）→ <strong class="rs">メチルオレンジ</strong>（黄 → 赤）</div></div>
@@ -561,7 +585,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="mb-row"><span class="mb-wrong">✕ 第二中和点の色の変化を「青 → 赤」と書く</span><br><span class="mb-right">○ メチルオレンジは 黄 → 赤（塩基性側が黄色）。青になるのは BTB</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 第一中和点にメチルオレンジを使う</span><br><span class="mb-right">○ 第一中和点は弱い塩基性（NaHCO₃）なのでフェノールフタレイン</span></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 第一中和点 → <b>フェノールフタレイン</b></li><li>② 第二中和点 → <b>メチルオレンジ</b>（黄 → 赤）</li><li>③ Na₂CO₃ だけなら <b>V₁ ＝ V₂</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>Na₂CO₃ 水溶液を塩酸で滴定したとき、第一中和点までに起こる反応は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃ ＋ 2HCl → 2NaCl ＋ H₂O ＋ CO₂</button>
 <button class="q4-c" data-v="b">イ：Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃</button>
 <button class="q4-c" data-v="c">ウ：NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ CO₂</button>
@@ -570,11 +596,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：20mL</button>
 <button class="q4-c" data-v="c">ウ：5.0mL</button>
 <button class="q4-c" data-v="d">エ：40mL</button></div><div class="q4-exp">正解は<strong>イ：20mL</strong>。<br>Na₂CO₃ 1mol に HCl 2mol。\(0.100\times10.0\times2=0.100\times x\) → x＝<strong>20mL</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>Na₂CO₃ を塩酸で滴定するとき、第一段階でできるものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH</button>
+<button class="q4-c" data-v="b">イ：H₂CO₃</button>
+<button class="q4-c" data-v="c">ウ：CO₂</button>
+<button class="q4-c" data-v="d">エ：NaHCO₃</button>
+</div><div class="q4-exp">正解は<strong>エ：NaHCO₃</strong>。<br>Na₂CO₃ ＋ HCl → NaCl ＋ NaHCO₃ です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>第二中和点で、メチルオレンジは何色から何色に変わるか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：黄色 → 赤色</button>
+<button class="q4-c" data-v="b">イ：赤色 → 無色</button>
+<button class="q4-c" data-v="c">ウ：無色 → 赤色</button>
+<button class="q4-c" data-v="d">エ：青色 → 赤色</button>
+</div><div class="q4-exp">正解は<strong>ア：黄色 → 赤色</strong>。<br>メチルオレンジは塩基性側が黄色なので、黄色から赤色に変わります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>Na₂CO₃ 0.010mol をすべて中和するのに必要な HCl は何 mol か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：0.020mol</button>
+<button class="q4-c" data-v="b">イ：0.010mol</button>
+<button class="q4-c" data-v="c">ウ：0.0050mol</button>
+<button class="q4-c" data-v="d">エ：0.030mol</button>
+</div><div class="q4-exp">正解は<strong>ア：0.020mol</strong>。<br>Na₂CO₃ は2段階で HCl と反応するので、2倍の 0.020mol 必要です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>二段滴定は3つのパターン</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab7_nidan_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>第一中和点までの体積を <strong class="rs">a</strong>、第一中和点から第二中和点までに<strong class="rs">さらに</strong>加えた体積を <strong class="rs">b</strong> とします。<br><strong>b の部分は、いつも NaHCO₃ → CO₂ の反応だけ</strong>。だから a と b の大小で中身がわかります。<br>⚠ 問題文が「<strong class="rs">さらに</strong> ○mL」なのか「<strong class="rs">通算で（全体で）</strong> ○mL」なのかを必ず確認！ 通算なら b ＝ 通算 － a。</div>
 <div class="tbl-wrap"><table class="pat-table"><tr><th>パターン</th><th>a と b</th><th>第一中和点まで（a）</th><th>さらに（b）</th><th>求め方</th></tr>
 <tr><td>① Na₂CO₃ だけ</td><td>a ＝ b</td><td>Na₂CO₃ → NaHCO₃</td><td>NaHCO₃ → CO₂</td><td>Na₂CO₃ の分 ＝ a（＝b）</td></tr>
@@ -604,7 +648,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <text x="443.3" y="89" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">Na₂CO₃ から</text>
 </svg><figcaption>Na₂CO₃＋NaHCO₃ のとき：b のほうが長い → もとからあった NaHCO₃ の分＝b－a</figcaption></figure>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>Na₂CO₃ は「<strong>2回ノックされないとドアを開けない</strong>」お客さんです。1回目のノック（第一中和点まで）と2回目のノック（さらに b）で、<strong class="rs">同じ回数（体積）</strong>だけ HCl を使います。<br>NaOH は1回目で全部中和され、もとからの NaHCO₃ は2回目のほうにだけ顔を出します。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① a ＝ b：Na₂CO₃ だけ</li><li>② a ＞ b：NaOH の分 ＝ <b>a － b</b></li><li>③ a ＜ b：NaHCO₃ の分 ＝ <b>b － a</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を二段滴定したら、a＝30mL、b＝10mL だった。NaOH の中和に使われた HCl は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
 <button class="q4-c" data-v="b">イ：20mL</button>
 <button class="q4-c" data-v="c">ウ：30mL</button>
@@ -613,11 +659,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：NaOH と Na₂CO₃</button>
 <button class="q4-c" data-v="c">ウ：Na₂CO₃ と NaHCO₃</button>
 <button class="q4-c" data-v="d">エ：NaOH だけ</button></div><div class="q4-exp">正解は<strong>ウ：Na₂CO₃ と NaHCO₃</strong>。<br>b のほうが長い → もとから NaHCO₃ があった → <strong>Na₂CO₃ と NaHCO₃</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>第一中和点までの体積 a と、さらに加えた体積 b が等しいとき、中身はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH ＋ Na₂CO₃</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃ だけ</button>
+<button class="q4-c" data-v="c">ウ：NaOH だけ</button>
+<button class="q4-c" data-v="d">エ：Na₂CO₃ ＋ NaHCO₃</button>
+</div><div class="q4-exp">正解は<strong>イ：Na₂CO₃ だけ</strong>。<br>Na₂CO₃ だけのとき、a＝b になります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>a ＞ b のとき、中身はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH ＋ Na₂CO₃</button>
+<button class="q4-c" data-v="b">イ：Na₂CO₃ だけ</button>
+<button class="q4-c" data-v="c">ウ：NaHCO₃ だけ</button>
+<button class="q4-c" data-v="d">エ：Na₂CO₃ ＋ NaHCO₃</button>
+</div><div class="q4-exp">正解は<strong>ア：NaOH ＋ Na₂CO₃</strong>。<br>NaOH は第一中和点までに中和されるので、a のほうが大きくなります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>第一中和点まで 15mL、通算で 25mL かかった。b はいくらか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：10mL</button>
+<button class="q4-c" data-v="b">イ：40mL</button>
+<button class="q4-c" data-v="c">ウ：15mL</button>
+<button class="q4-c" data-v="d">エ：25mL</button>
+</div><div class="q4-exp">正解は<strong>ア：10mL</strong>。<br>通算なので b＝25－15＝10mL です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>パターン②：NaOH ＋ Na₂CO₃</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab7_nidan_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題2】炭酸ナトリウムと水酸化ナトリウムの混合溶液 20mL にフェノールフタレインを加え、0.10mol/L の塩酸で滴定したところ、終点までに 30mL を要した。次にメチルオレンジを加えて滴定を続けたところ、<strong class="rs">さらに</strong> 10mL を要した。Na₂CO₃ と NaOH のモル濃度を求めよ。</div><div class="ex-q"><figure class="fig small"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="340" height="250" fill="#fff"/>
 <line x1="40" y1="216.0" x2="328" y2="216.0" stroke="#e2e8f0" stroke-width="1"/>
@@ -670,26 +734,73 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="ex-ans">答え　<span class="ans">2：1</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>同じ濃度の塩酸を使っているので、物質量の比は <strong class="rs">HCl の体積の比</strong>と同じです。20.0：10.0＝2：1 と、計算せずに出せます。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① Na₂CO₃ の分 ＝ <b>b</b></li><li>② NaOH の分 ＝ <b>a － b</b></li><li>③ 同じ塩酸なら mol 比 ＝ 体積の比</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>NaOH と Na₂CO₃ の混合液を 0.10mol/L 塩酸で二段滴定すると、a＝20.0mL、さらに b＝5.0mL だった。Na₂CO₃ の物質量は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：5.0×10⁻⁴ mol</button>
 <button class="q4-c" data-v="b">イ：1.5×10⁻³ mol</button>
 <button class="q4-c" data-v="c">ウ：2.0×10⁻³ mol</button>
 <button class="q4-c" data-v="d">エ：2.5×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>ア：5.0×10⁻⁴ mol</strong>。<br>Na₂CO₃ の分は b＝5.0mL。\(0.10\times\dfrac{5.0}{1000}=\) <strong>5.0×10⁻⁴ mol</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>NaOH ＋ Na₂CO₃ の混合物で、a＝25mL、b＝10mL のとき、NaOH の分は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：15mL</button>
+<button class="q4-c" data-v="b">イ：35mL</button>
+<button class="q4-c" data-v="c">ウ：10mL</button>
+<button class="q4-c" data-v="d">エ：25mL</button>
+</div><div class="q4-exp">正解は<strong>ア：15mL</strong>。<br>NaOH の分は a－b＝25－10＝15mL です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>NaOH ＋ Na₂CO₃ の混合物で、Na₂CO₃ の分にあたる体積はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：a</button>
+<button class="q4-c" data-v="b">イ：a＋b</button>
+<button class="q4-c" data-v="c">ウ：a－b</button>
+<button class="q4-c" data-v="d">エ：b</button>
+</div><div class="q4-exp">正解は<strong>エ：b</strong>。<br>b の部分は NaHCO₃ → CO₂ の反応だけで、それが Na₂CO₃ の分です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>同じ濃度の塩酸で、NaOH の分 20mL、Na₂CO₃ の分 10mL のとき、NaOH：Na₂CO₃ の物質量の比はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3：1</button>
+<button class="q4-c" data-v="b">イ：1：2</button>
+<button class="q4-c" data-v="c">ウ：2：1</button>
+<button class="q4-c" data-v="d">エ：1：1</button>
+</div><div class="q4-exp">正解は<strong>ウ：2：1</strong>。<br>同じ濃度の塩酸なので、物質量の比は体積の比 20：10＝2：1 です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問5</span>NaOH ＋ Na₂CO₃ を滴定すると、第一中和点までに起こる反応はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：NaOH の中和だけ</button>
+<button class="q4-c" data-v="b">イ：NaOH の中和と Na₂CO₃ → NaHCO₃</button>
+<button class="q4-c" data-v="c">ウ：Na₂CO₃ → CO₂</button>
+<button class="q4-c" data-v="d">エ：NaHCO₃ → CO₂ だけ</button>
+</div><div class="q4-exp">正解は<strong>イ：NaOH の中和と Na₂CO₃ → NaHCO₃</strong>。<br>第一中和点までに、NaOH の中和と Na₂CO₃ → NaHCO₃ が起こります。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">5</span>パターン③：Na₂CO₃ ＋ NaHCO₃</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab7_nidan_lesson-4"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box"><div class="ex-title">【例題4】炭酸ナトリウムと炭酸水素ナトリウムの混合水溶液 20mL を 0.10mol/L の塩酸で滴定したところ、第1中和点までに 10mL、第2中和点までに（通算で）40mL を要した。Na₂CO₃ と NaHCO₃ のモル濃度を求めよ。</div><div class="ex-q"></div>
 <div class="ex-ans"><div>第一中和点まで（a＝10mL）は Na₂CO₃ だけが反応。Na₂CO₃ を x〔mol/L〕とすると</div>\[x\times\frac{20}{1000}=0.10\times\frac{10}{1000}\qquad x=0.050\ \mathrm{mol/L}\]<div>b＝40－10＝30mL では「Na₂CO₃ からできた NaHCO₃（x）」と「もとの NaHCO₃（y）」が反応</div>\[(x+y)\times\frac{20}{1000}=0.10\times\frac{30}{1000}\qquad x+y=0.15\]<div></div>\[y=0.15-0.050=0.10\ \mathrm{mol/L}\]</div>
 <div class="ex-ans">答え　<span class="ans">Na₂CO₃ 0.050mol/L、NaHCO₃ 0.10mol/L</span></div>
 </div>
 <div class="betsu"><span class="label">🔀 別解</span><br>パターン表から：NaHCO₃ の分 ＝ b－a ＝ 30－10 ＝ 20mL。\(y\times\dfrac{20}{1000}=0.10\times\dfrac{20}{1000}\) → y＝0.10mol/L。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① Na₂CO₃ の分 ＝ <b>a</b></li><li>② もとの NaHCO₃ の分 ＝ <b>b － a</b></li><li>③ 「通算」なら b を引き算で出す</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>Na₂CO₃ と NaHCO₃ の混合液を 0.100mol/L 塩酸で滴定。第一中和点まで 12.0mL、さらに 18.0mL。もとの NaHCO₃ の物質量は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：6.00×10⁻⁴ mol</button>
 <button class="q4-c" data-v="b">イ：1.20×10⁻³ mol</button>
 <button class="q4-c" data-v="c">ウ：1.80×10⁻³ mol</button>
 <button class="q4-c" data-v="d">エ：3.00×10⁻³ mol</button></div><div class="q4-exp">正解は<strong>ア：6.00×10⁻⁴ mol</strong>。<br>NaHCO₃ の分＝b－a＝18.0－12.0＝6.0mL。\(0.100\times\dfrac{6.0}{1000}=\) <strong>6.00×10⁻⁴ mol</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問2</span>Na₂CO₃ ＋ NaHCO₃ の混合物で、もとの NaHCO₃ の分にあたる体積はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：b－a</button>
+<button class="q4-c" data-v="b">イ：a</button>
+<button class="q4-c" data-v="c">ウ：a＋b</button>
+<button class="q4-c" data-v="d">エ：b</button>
+</div><div class="q4-exp">正解は<strong>ア：b－a</strong>。<br>b にはもとの NaHCO₃ の分がふくまれるので、b－a です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>Na₂CO₃ ＋ NaHCO₃ の混合物で、a と b の関係はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：a ＝ b</button>
+<button class="q4-c" data-v="b">イ：a ＞ b</button>
+<button class="q4-c" data-v="c">ウ：a ＜ b</button>
+<button class="q4-c" data-v="d">エ：a ＝ 0</button>
+</div><div class="q4-exp">正解は<strong>ウ：a ＜ b</strong>。<br>もとの NaHCO₃ は第二段階だけで反応するので、b のほうが大きくなります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>a＝8mL、b＝20mL のとき、もとの NaHCO₃ の分は何 mL か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：12mL</button>
+<button class="q4-c" data-v="b">イ：8mL</button>
+<button class="q4-c" data-v="c">ウ：20mL</button>
+<button class="q4-c" data-v="d">エ：28mL</button>
+</div><div class="q4-exp">正解は<strong>ア：12mL</strong>。<br>b－a＝20－8＝12mL です。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>Na₂CO₃ ＋ NaHCO₃ の混合物で、第一中和点までに反応するのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Na₂CO₃ だけ</button>
+<button class="q4-c" data-v="b">イ：どちらも反応しない</button>
+<button class="q4-c" data-v="c">ウ：NaHCO₃ だけ</button>
+<button class="q4-c" data-v="d">エ：両方</button>
+</div><div class="q4-exp">正解は<strong>ア：Na₂CO₃ だけ</strong>。<br>第一中和点までは Na₂CO₃ → NaHCO₃ だけが起こります。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <section class="matome2" id="matome">
@@ -886,5 +997,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"ab7_nidan_lesson-0": [{"ic": "💦", "t": "潮解", "d": "結晶が空気中の<b>水分を吸って溶ける</b>（ベトベト）<br>例：NaOH、KOH、MgCl₂", "say": "潮解は、結晶が空気中の水分を吸って溶けることです。ベトベトになります。水酸化ナトリウムや水酸化カリウムが潮解します。", "a": "koe/audio/ab7_nidan_lesson/0_0.mp3"}, {"ic": "🌬️", "t": "風解", "d": "水和物が<b>水和水を失って</b>くずれる（カラカラ）<br>例：Na₂CO₃・10H₂O", "say": "風解は、水和物の結晶が、水和水を失ってくずれることです。カラカラになります。炭酸ナトリウム十水和物が風解します。", "a": "koe/audio/ab7_nidan_lesson/0_1.mp3"}, {"ic": "🧴", "t": "放置した NaOH", "d": "CO₂ を吸収 → <b>Na₂CO₃</b> に変わる<br>→ NaOH と Na₂CO₃ の<b>混合物</b>", "say": "水酸化ナトリウムを放置すると、空気中の二酸化炭素も吸収して、表面が炭酸ナトリウムに変わります。だから、放置した水酸化ナトリウムは、炭酸ナトリウムとの混合物です。これを調べるのが二段滴定です。", "a": "koe/audio/ab7_nidan_lesson/0_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 潮解 ＝ 水を<b>吸って</b>溶ける（NaOH）<br>② 風解 ＝ 水和水を<b>失って</b>くずれる<br>③ 放置 NaOH は Na₂CO₃ をふくむ", "say": "ポイントです。潮解は水を吸って溶ける、風解は水和水を失ってくずれる。潮はぬれる、風はかわく、とイメージしましょう。", "a": "koe/audio/ab7_nidan_lesson/0_3.mp3"}], "ab7_nidan_lesson-1": [{"ic": "1️⃣", "t": "第一段階", "d": "Na₂CO₃ ＋ HCl → NaCl ＋ <b>NaHCO₃</b><br>終点は弱い塩基性 → <b>フェノールフタレイン</b>（赤 → 無色）", "say": "炭酸ナトリウムを塩酸で中和すると、2段階で進みます。第一段階では、炭酸水素ナトリウムができます。終わりは弱い塩基性なので、フェノールフタレインを使い、赤から無色に変わります。", "a": "koe/audio/ab7_nidan_lesson/1_0.mp3"}, {"ic": "2️⃣", "t": "第二段階", "d": "NaHCO₃ ＋ HCl → NaCl ＋ H₂O ＋ <b>CO₂</b><br>終点は弱い酸性 → <b>メチルオレンジ</b>（黄 → 赤）", "say": "第二段階では、炭酸水素ナトリウムが反応して、二酸化炭素が出ます。終わりは弱い酸性なので、メチルオレンジを使い、黄色から赤に変わります。", "a": "koe/audio/ab7_nidan_lesson/1_1.mp3"}, {"ic": "🪜", "t": "2段の階段", "d": "1段目を終えるまで2段目に進まない<br>1段目と2段目の体積は<b>同じ</b>（V₁ ＝ V₂）", "say": "2段の階段のように、1段目をのぼりきるまで、2段目には進みません。炭酸ナトリウム1個から炭酸水素ナトリウムが1個できるので、1段目と2段目の塩酸の体積は同じです。", "a": "koe/audio/ab7_nidan_lesson/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 第一中和点 → <b>フェノールフタレイン</b><br>② 第二中和点 → <b>メチルオレンジ</b>（黄 → 赤）<br>③ Na₂CO₃ だけなら <b>V₁ ＝ V₂</b>", "say": "ポイントです。第一中和点はフェノールフタレイン、第二中和点はメチルオレンジで黄色から赤。炭酸ナトリウムだけなら、2つの体積は等しくなります。", "a": "koe/audio/ab7_nidan_lesson/1_3.mp3"}], "ab7_nidan_lesson-2": [{"ic": "📏", "t": "a と b", "d": "a ＝ 第一中和点までの体積<br>b ＝ そこから<b>さらに</b>加えた体積", "say": "第一中和点までの体積をエー、そこからさらに加えた体積をビーとします。ビーの部分は、いつも炭酸水素ナトリウムの反応だけです。", "a": "koe/audio/ab7_nidan_lesson/2_0.mp3"}, {"ic": "🔍", "t": "a と b で中身がわかる", "d": "a ＝ b → <b>Na₂CO₃ だけ</b><br>a ＞ b → <b>NaOH ＋ Na₂CO₃</b><br>a ＜ b → <b>Na₂CO₃ ＋ NaHCO₃</b>", "say": "エーとビーの大きさをくらべると、中身がわかります。同じなら炭酸ナトリウムだけ。エーのほうが大きければ、水酸化ナトリウムがまざっています。ビーのほうが大きければ、炭酸水素ナトリウムがまざっています。", "a": "koe/audio/ab7_nidan_lesson/2_1.mp3"}, {"ic": "⚠️", "t": "「さらに」か「通算」か", "d": "通算なら <b>b ＝ 通算 － a</b>", "say": "問題文が、さらに何ミリリットルなのか、通算で何ミリリットルなのかを必ず確かめましょう。通算なら、ビーは通算からエーを引きます。", "a": "koe/audio/ab7_nidan_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① a ＝ b：Na₂CO₃ だけ<br>② a ＞ b：NaOH の分 ＝ <b>a － b</b><br>③ a ＜ b：NaHCO₃ の分 ＝ <b>b － a</b>", "say": "ポイントです。エーとビーが同じなら炭酸ナトリウムだけ。エーが大きければ、水酸化ナトリウムの分はエーひくビー。ビーが大きければ、炭酸水素ナトリウムの分はビーひくエーです。", "a": "koe/audio/ab7_nidan_lesson/2_3.mp3"}], "ab7_nidan_lesson-3": [{"ic": "🧪", "t": "NaOH ＋ Na₂CO₃", "d": "a ＝ 30mL、さらに b ＝ 10mL<br>Na₂CO₃ の分 ＝ <b>b ＝ 10mL</b>", "say": "水酸化ナトリウムと炭酸ナトリウムの混合物です。第一中和点まで30ミリリットル、さらに10ミリリットル。ビーの10ミリリットルが、炭酸ナトリウムの分です。", "a": "koe/audio/ab7_nidan_lesson/3_0.mp3"}, {"ic": "➖", "t": "NaOH の分", "d": "a － b ＝ 30 － 10 ＝ <b>20mL</b>", "say": "水酸化ナトリウムの分は、エーひくビーで、20ミリリットルです。", "a": "koe/audio/ab7_nidan_lesson/3_1.mp3"}, {"ic": "✅", "t": "濃度", "d": "Na₂CO₃：x × 20 ＝ 0.10 × 10 → <b>0.050mol/L</b><br>NaOH：y × 20 ＝ 0.10 × 20 → <b>0.10mol/L</b>", "say": "それぞれ中和の式を立てると、炭酸ナトリウムは0.050モルパーリットル、水酸化ナトリウムは0.10モルパーリットルです。", "a": "koe/audio/ab7_nidan_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① Na₂CO₃ の分 ＝ <b>b</b><br>② NaOH の分 ＝ <b>a － b</b><br>③ 同じ塩酸なら mol 比 ＝ 体積の比", "say": "ポイントです。炭酸ナトリウムの分はビー、水酸化ナトリウムの分はエーひくビー。同じ濃度の塩酸なら、モルの比は体積の比と同じです。", "a": "koe/audio/ab7_nidan_lesson/3_3.mp3"}], "ab7_nidan_lesson-4": [{"ic": "🧪", "t": "Na₂CO₃ ＋ NaHCO₃", "d": "a ＝ 10mL、通算 40mL → <b>b ＝ 30mL</b>", "say": "炭酸ナトリウムと炭酸水素ナトリウムの混合物です。第一中和点まで10ミリリットル、通算で40ミリリットルなので、ビーは30ミリリットルです。", "a": "koe/audio/ab7_nidan_lesson/4_0.mp3"}, {"ic": "1️⃣", "t": "Na₂CO₃ の分", "d": "a ＝ 10mL → x × 20 ＝ 0.10 × 10<br>x ＝ <b>0.050mol/L</b>", "say": "第一中和点までは、炭酸ナトリウムだけが反応します。エーの10ミリリットルから、炭酸ナトリウムは0.050モルパーリットルです。", "a": "koe/audio/ab7_nidan_lesson/4_1.mp3"}, {"ic": "2️⃣", "t": "NaHCO₃ の分", "d": "b － a ＝ 30 － 10 ＝ 20mL<br>y ＝ <b>0.10mol/L</b>", "say": "もとからあった炭酸水素ナトリウムの分は、ビーひくエーで20ミリリットル。濃度は0.10モルパーリットルです。", "a": "koe/audio/ab7_nidan_lesson/4_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① Na₂CO₃ の分 ＝ <b>a</b><br>② もとの NaHCO₃ の分 ＝ <b>b － a</b><br>③ 「通算」なら b を引き算で出す", "say": "ポイントです。炭酸ナトリウムの分はエー、もとからの炭酸水素ナトリウムの分はビーひくエー。通算と書いてあれば、ビーは引き算で出します。", "a": "koe/audio/ab7_nidan_lesson/4_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>

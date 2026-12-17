@@ -420,6 +420,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="ab5_titr_practice.html">🎯 練習問題へ</a></nav>
@@ -439,6 +440,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit">
 <div class="unit-title"><span class="num">1</span>中和滴定とは</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab5_titr_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p><strong class="rs">中和滴定</strong>：濃度がわかっている酸（または塩基）の水溶液を使って、濃度がわからない塩基（または酸）の濃度を求める操作です。</p><p>中和の基準にする、濃度が正確にわかっている溶液を <strong class="rs">標準溶液</strong> といいます。</p></div>
 <div class="step-calc"><div class="sc-title">📝 中和滴定の流れ（濃度未知の酢酸を、NaOH 水溶液で滴定する例）</div><div class="sc-body">
 <div class="sc-step"><span class="sc-num">1</span><div style="flex:1">標準溶液をつくる：シュウ酸の結晶を正確にはかり、<strong class="rs">メスフラスコ</strong>に入れ、標線まで純水を入れる</div></div>
@@ -447,7 +451,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="sc-step"><span class="sc-num">4</span><div style="flex:1">指示薬の色が変わったところ（中和点）で止め、滴下した体積を読む → 中和の式で濃度を計算<span class="sc-eq">\[1\times c\times\frac{10.0}{1000}=1\times C^{\prime}\times\frac{V^{\prime}}{1000}\]</span></div></div>
 </div></div>
 <div class="point-box"><span class="label">★ ポイント</span><ul><li>シュウ酸 (COOH)₂ は結晶で正確に質量をはかることができ、空気中で変化しないので、標準溶液によく使われる。</li><li>NaOH は空気中の水分を吸ったり（潮解）、CO₂ を吸収したりするので、質量を正確にはかれない。そのため NaOH 水溶液の濃度は、シュウ酸の標準溶液で滴定して決める。</li><li>硫酸（吸湿性）・塩酸（HCl が揮発）・NaOH（CO₂ を吸収）は空気にふれると変化しやすいので、ふつうビュレットに入れて滴定する。</li></ul></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 濃度がわかる溶液 ＝ <b>標準溶液</b></li><li>② 標準溶液には<b>シュウ酸</b></li><li>③ NaOH は正確にはかれない</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>中和の基準にする、濃度が正確にわかっている溶液を何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：標準溶液</button>
 <button class="q4-c" data-v="b">イ：指示薬</button>
 <button class="q4-c" data-v="c">ウ：飽和溶液</button>
@@ -456,11 +462,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：シュウ酸</button>
 <button class="q4-c" data-v="c">ウ：塩化水素</button>
 <button class="q4-c" data-v="d">エ：アンモニア</button></div><div class="q4-exp">正解は<strong>イ：シュウ酸</strong>。<br><strong>シュウ酸</strong>の結晶は正確にはかれて、空気中で変化しません。NaOH は潮解・CO₂ 吸収があるので不向き。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問3</span>濃度が正確にわかっている溶液を何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：混合溶液</button>
+<button class="q4-c" data-v="b">イ：緩衝溶液</button>
+<button class="q4-c" data-v="c">ウ：標準溶液</button>
+<button class="q4-c" data-v="d">エ：飽和溶液</button>
+</div><div class="q4-exp">正解は<strong>ウ：標準溶液</strong>。<br>中和の基準にする、濃度が正確にわかっている溶液を標準溶液といいます。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>NaOH の質量を正確にはかれない理由はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：光で分解するから</button>
+<button class="q4-c" data-v="b">イ：色がついているから</button>
+<button class="q4-c" data-v="c">ウ：気体だから</button>
+<button class="q4-c" data-v="d">エ：空気中の水分や CO₂ を吸収するから</button>
+</div><div class="q4-exp">正解は<strong>エ：空気中の水分や CO₂ を吸収するから</strong>。<br>NaOH は潮解し、CO₂ も吸収するので、正確にはかれません。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>滴定で、溶液を少しずつ落とすのに使う器具はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：ビュレット</button>
+<button class="q4-c" data-v="b">イ：ホールピペット</button>
+<button class="q4-c" data-v="c">ウ：メスシリンダー</button>
+<button class="q4-c" data-v="d">エ：メスフラスコ</button>
+</div><div class="q4-exp">正解は<strong>ア：ビュレット</strong>。<br>ビュレットから少しずつ滴下して、落とした体積を読みます。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">2</span>器具の名前と洗い方</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab5_titr_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="tbl-wrap"><table class="t-table"><tr><th>器具</th><th>使いみち</th><th>ぬれているとき</th><th>加熱して乾燥</th></tr>
 <tr><td>メスフラスコ</td><td>決まった体積（100mL、1L など）の溶液をつくる</td><td>純水でぬれたまま使ってよい</td><td><span class="red rs">×</span></td></tr>
 <tr><td>ホールピペット</td><td>決まった体積の溶液を正確にはかり取る</td><td><strong class="rs">共洗い</strong>してから使う</td><td><span class="red rs">×</span></td></tr>
@@ -479,7 +503,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="mb-row"><span class="mb-wrong">✕ コニカルビーカーも、入れる溶液で共洗いする</span><br><span class="mb-right">○ 共洗いすると、ビーカーに残った溶液のぶん溶質が増えてしまう。純水でぬれたままでよい</span></div>
 <div class="mb-row"><span class="mb-wrong">✕ 早く乾かすために、ビュレットを乾燥機で加熱する</span><br><span class="mb-right">○ 目盛りがくるうので加熱しない。共洗いすれば、ぬれていても使える</span></div>
 </div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 上から落とすは<b>共洗い</b></li><li>② 下に置くのは<b>純水</b>でぬれたままOK</li><li>③ 目盛りのある器具は<b>加熱しない</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>一定体積の溶液を正確にはかり取る器具は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メスシリンダー</button>
 <button class="q4-c" data-v="b">イ：ホールピペット</button>
 <button class="q4-c" data-v="c">ウ：こまごめピペット</button>
@@ -492,18 +518,33 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：ホールピペット</button>
 <button class="q4-c" data-v="c">ウ：ビュレット</button>
 <button class="q4-c" data-v="d">エ：コニカルビーカー</button></div><div class="q4-exp">正解は<strong>エ：コニカルビーカー</strong>。<br>目盛りで体積をはからない<strong>コニカルビーカー</strong>は加熱乾燥してもかまいません。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>共洗いとはどんな操作か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：器具をアルコールでふくこと</button>
+<button class="q4-c" data-v="b">イ：純水で器具をすすぐこと</button>
+<button class="q4-c" data-v="c">ウ：器具を加熱して乾かすこと</button>
+<button class="q4-c" data-v="d">エ：これから入れる溶液で器具をすすぐこと</button>
+</div><div class="q4-exp">正解は<strong>エ：これから入れる溶液で器具をすすぐこと</strong>。<br>これから中に入れる溶液で、器具を数回すすぐことです。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>メスフラスコを加熱して乾燥させてはいけない理由はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：色が変わるから</button>
+<button class="q4-c" data-v="b">イ：割れやすいから</button>
+<button class="q4-c" data-v="c">ウ：溶液が蒸発するから</button>
+<button class="q4-c" data-v="d">エ：ガラスがのびちぢみして目盛りがくるうから</button>
+</div><div class="q4-exp">正解は<strong>エ：ガラスがのびちぢみして目盛りがくるうから</strong>。<br>目盛りのある器具は、加熱すると体積がくるうので加熱しません。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">3</span>指示薬</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab5_titr_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>中和点では見た目の変化がないので、<strong>pH によって色が変わる色素（指示薬）</strong>を少し加えて、中和点を知ります。色が変わる pH の範囲を <strong class="rs">変色域</strong> といいます。</p></div>
 <div class="rule-box"><div class="rule-box-title">【重要】2つの指示薬</div><div class="rule-box-body">
 <div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><strong>フェノールフタレイン　変色域 pH 8.0〜9.8</strong><br>酸性側 <strong class="rs">無色</strong> → 塩基性側 <span class="red rs">赤色</span>（塩基性側で変色）</div></div>
 <div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><strong>メチルオレンジ　変色域 pH 3.1〜4.4</strong><br>酸性側 <span class="red rs">赤色</span> → 塩基性側 <strong style="color:#ca8a04">黄色</strong>（酸性側で変色）</div></div>
 </div></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>フェノールフタレインは<strong>塩基性になると赤くなる</strong>ので、「塩基が来たら<strong class="rs">顔が赤くなる</strong>」とイメージしましょう。<br>メチルオレンジは名前のとおりオレンジ色のなかまで、<strong class="rs">赤 → 黄</strong>（赤とオレンジと黄色）の間で変わります。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① フェノールフタレイン：無色 → <b>赤</b>（塩基性側）</li><li>② メチルオレンジ：<b>赤 → 黄</b>（酸性側）</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>フェノールフタレインの、塩基性での色は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：無色</button>
 <button class="q4-c" data-v="b">イ：赤色</button>
 <button class="q4-c" data-v="c">ウ：黄色</button>
@@ -512,11 +553,29 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：pH 6.0〜7.6</button>
 <button class="q4-c" data-v="c">ウ：pH 8.0〜9.8</button>
 <button class="q4-c" data-v="d">エ：pH 10〜12</button></div><div class="q4-exp">正解は<strong>ア：pH 3.1〜4.4</strong>。<br>メチルオレンジは酸性側の <strong>pH 3.1〜4.4</strong> で 赤 → 黄 に変わります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>フェノールフタレインの変色域に近いのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：pH 1〜2</button>
+<button class="q4-c" data-v="b">イ：pH 6〜7</button>
+<button class="q4-c" data-v="c">ウ：pH 3.1〜4.4</button>
+<button class="q4-c" data-v="d">エ：pH 8.0〜9.8</button>
+</div><div class="q4-exp">正解は<strong>エ：pH 8.0〜9.8</strong>。<br>フェノールフタレインは pH8.0〜9.8 で、無色から赤色に変わります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>メチルオレンジは酸性側で何色か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：青色</button>
+<button class="q4-c" data-v="b">イ：無色</button>
+<button class="q4-c" data-v="c">ウ：黄色</button>
+<button class="q4-c" data-v="d">エ：赤色</button>
+</div><div class="q4-exp">正解は<strong>エ：赤色</strong>。<br>メチルオレンジは酸性側で赤色、塩基性側で黄色です。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問5</span>中和点を知るために加える、pH で色が変わる色素を何というか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：触媒</button>
+<button class="q4-c" data-v="b">イ：標準溶液</button>
+<button class="q4-c" data-v="c">ウ：指示薬</button>
+<button class="q4-c" data-v="d">エ：乾燥剤</button>
+</div><div class="q4-exp">正解は<strong>ウ：指示薬</strong>。<br>pH によって色が変わる色素を指示薬といいます。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
 <div class="unit">
 <div class="unit-title"><span class="num">4</span>滴定曲線と指示薬の選び方</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="ab5_titr_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>滴下した量を横軸、混合液の pH を縦軸にとったグラフを <strong class="rs">滴定曲線</strong> といいます。中和点の近くで pH が<strong class="rs">急に大きく変わる</strong>（ほぼ垂直になる）ところがあります。</p></div>
 <div class="fig-row"><figure class="fig"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Meiryo',sans-serif" role="img">
 <rect x="0" y="0" width="300" height="230" fill="#fff"/>
@@ -853,7 +912,9 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <div class="ex-ans">答え　<span class="ans">③</span></div>
 </div>
 
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全3問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 指示薬は<b>強いほう</b>に合わせる</li><li>② 強塩基 → <b>フェノールフタレイン</b></li><li>③ 強酸 → <b>メチルオレンジ</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>酢酸を水酸化ナトリウム水溶液で滴定するときの指示薬は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：メチルオレンジ</button>
 <button class="q4-c" data-v="b">イ：フェノールフタレイン</button>
 <button class="q4-c" data-v="c">ウ：どちらでもよい</button>
@@ -866,6 +927,16 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="b">イ：フェノールフタレインだけ</button>
 <button class="q4-c" data-v="c">ウ：どちらでもよい</button>
 <button class="q4-c" data-v="d">エ：どちらも使えない</button></div><div class="q4-exp">正解は<strong>ウ：どちらでもよい</strong>。<br>強酸＋強塩基は pH が大きく変わる範囲が広いので、<strong>どちらでもよい</strong>。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>酢酸を NaOH で滴定するとき、中和点の液性はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：塩基性</button>
+<button class="q4-c" data-v="b">イ：わからない</button>
+<button class="q4-c" data-v="c">ウ：中性</button>
+<button class="q4-c" data-v="d">エ：酸性</button>
+</div><div class="q4-exp">正解は<strong>ア：塩基性</strong>。<br>できる CH₃COONa は弱酸と強塩基の塩なので、中和点は塩基性です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>弱酸と弱塩基の中和滴定について正しいものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：フェノールフタレインが使える</button>
+<button class="q4-c" data-v="b">イ：メチルオレンジが使える</button>
+<button class="q4-c" data-v="c">ウ：どちらの指示薬も使える</button>
+<button class="q4-c" data-v="d">エ：pH の急な変化がなく指示薬が使えない</button>
+</div><div class="q4-exp">正解は<strong>エ：pH の急な変化がなく指示薬が使えない</strong>。<br>弱酸＋弱塩基では、中和点付近で pH が急に変わらないので、指示薬が使えません。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <section class="matome2" id="matome">
@@ -1065,5 +1136,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"ab5_titr_lesson-0": [{"ic": "🎯", "t": "中和滴定", "d": "濃度がわかっている溶液で<br>濃度が<b>わからない</b>溶液の濃度を求める", "say": "中和滴定は、濃度がわかっている酸や塩基の水溶液を使って、濃度がわからない塩基や酸の濃度を求める操作です。濃度が正確にわかっている溶液を、標準溶液といいます。", "a": "koe/audio/ab5_titr_lesson/0_0.mp3"}, {"ic": "🪜", "t": "滴定の流れ", "d": "① <b>メスフラスコ</b>で標準溶液をつくる<br>② <b>ホールピペット</b>で一定量とる → <b>コニカルビーカー</b><br>③ <b>ビュレット</b>から少しずつ落とす", "say": "流れです。まず、メスフラスコで標準溶液をつくります。次に、濃度がわからない溶液を、ホールピペットで一定量とって、コニカルビーカーに入れ、指示薬を加えます。そして、ビュレットから少しずつ落としていきます。", "a": "koe/audio/ab5_titr_lesson/0_1.mp3"}, {"ic": "🎨", "t": "中和点で止める", "d": "指示薬の色が変わったら止める<br>落とした体積を読み、中和の式で計算", "say": "指示薬の色が変わったところが中和点です。そこで止めて、落とした体積を読み、中和の式で濃度を計算します。", "a": "koe/audio/ab5_titr_lesson/0_2.mp3"}, {"ic": "🍃", "t": "シュウ酸が標準溶液", "d": "シュウ酸：質量を<b>正確にはかれる</b><br>NaOH：水分や CO₂ を吸う → はかれない", "say": "シュウ酸の結晶は、正確に質量をはかれて、空気中で変化しないので、標準溶液によく使われます。水酸化ナトリウムは、空気中の水分や二酸化炭素を吸うので、正確にはかれません。そこで、シュウ酸で滴定して濃度を決めます。", "a": "koe/audio/ab5_titr_lesson/0_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 濃度がわかる溶液 ＝ <b>標準溶液</b><br>② 標準溶液には<b>シュウ酸</b><br>③ NaOH は正確にはかれない", "say": "ポイントです。濃度がわかっている溶液が標準溶液。標準溶液にはシュウ酸がよく使われます。水酸化ナトリウムは正確にはかれません。", "a": "koe/audio/ab5_titr_lesson/0_4.mp3"}], "ab5_titr_lesson-1": [{"ic": "🧪", "t": "4つの器具", "d": "<b>メスフラスコ</b>：決まった体積の溶液をつくる<br><b>ホールピペット</b>：一定量を正確にとる<br><b>ビュレット</b>：落とした体積をはかる<br><b>コニカルビーカー</b>：反応させる容器", "say": "器具は4つです。メスフラスコは、決まった体積の溶液をつくる。ホールピペットは、一定量を正確にとる。ビュレットは、落とした体積をはかる。コニカルビーカーは、反応させる容器です。", "a": "koe/audio/ab5_titr_lesson/1_0.mp3"}, {"ic": "🔁", "t": "共洗い", "d": "これから入れる<b>溶液</b>で数回すすぐこと", "say": "共洗いとは、器具を、これから中に入れる溶液で、数回すすぐことです。", "a": "koe/audio/ab5_titr_lesson/1_1.mp3"}, {"ic": "⬇️", "t": "上から落とす → 共洗い", "d": "<b>ホールピペット・ビュレット</b><br>水が残ると溶液がうすまる", "say": "溶液を上から落とす、ホールピペットとビュレットは、中に水が残ると溶液がうすまってしまうので、共洗いします。", "a": "koe/audio/ab5_titr_lesson/1_2.mp3"}, {"ic": "⬆️", "t": "下で受ける → 純水でOK", "d": "<b>コニカルビーカー・メスフラスコ</b><br>ぬれていても溶質の mol は変わらない", "say": "溶液を下で受ける、コニカルビーカーとメスフラスコは、水でぬれていても、入れた溶質のモルは変わらないので、純水でぬれたままでかまいません。", "a": "koe/audio/ab5_titr_lesson/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 上から落とすは<b>共洗い</b><br>② 下に置くのは<b>純水</b>でぬれたままOK<br>③ 目盛りのある器具は<b>加熱しない</b>", "say": "ポイントです。上から落とすは共洗い、下に置くのは純水でよい。目盛りのある器具は、目盛りがくるうので加熱して乾かしてはいけません。", "a": "koe/audio/ab5_titr_lesson/1_4.mp3"}], "ab5_titr_lesson-2": [{"ic": "🎨", "t": "指示薬", "d": "pH によって色が変わる色素<br>色が変わる範囲 ＝ <b>変色域</b>", "say": "中和点では見た目の変化がないので、ペーハーによって色が変わる指示薬を少し加えて、中和点を知ります。色が変わるペーハーの範囲を、変色域といいます。", "a": "koe/audio/ab5_titr_lesson/2_0.mp3"}, {"ic": "🌸", "t": "フェノールフタレイン", "d": "変色域 pH <b>8.0〜9.8</b><br>無色 → <b>赤色</b>（塩基性側）", "say": "フェノールフタレインは、ペーハー8.0から9.8で、無色から赤色に変わります。塩基が来たら顔が赤くなる、とイメージしましょう。", "a": "koe/audio/ab5_titr_lesson/2_1.mp3"}, {"ic": "🍊", "t": "メチルオレンジ", "d": "変色域 pH <b>3.1〜4.4</b><br><b>赤色 → 黄色</b>（酸性側）", "say": "メチルオレンジは、ペーハー3.1から4.4で、赤色から黄色に変わります。酸性側で色が変わります。", "a": "koe/audio/ab5_titr_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① フェノールフタレイン：無色 → <b>赤</b>（塩基性側）<br>② メチルオレンジ：<b>赤 → 黄</b>（酸性側）", "say": "ポイントです。フェノールフタレインは無色から赤で、塩基性側。メチルオレンジは赤から黄色で、酸性側です。", "a": "koe/audio/ab5_titr_lesson/2_3.mp3"}], "ab5_titr_lesson-3": [{"ic": "📈", "t": "滴定曲線", "d": "中和点の近くで pH が<b>急に変わる</b>", "say": "落とした量を横軸、ペーハーを縦軸にとったグラフを、滴定曲線といいます。中和点の近くで、ペーハーが急に大きく変わります。", "a": "koe/audio/ab5_titr_lesson/3_0.mp3"}, {"ic": "🧂", "t": "中和点の液性", "d": "できる<b>塩の液性</b>と同じ<br>酢酸 ＋ NaOH → <b>塩基性</b>　塩酸 ＋ NH₃ → <b>酸性</b>", "say": "中和点の液性は、できる塩の液性と同じです。酢酸と水酸化ナトリウムなら塩基性、塩酸とアンモニアなら酸性になります。", "a": "koe/audio/ab5_titr_lesson/3_1.mp3"}, {"ic": "🎯", "t": "指示薬の選び方", "d": "強酸＋強塩基 → <b>どちらも可</b><br>弱酸＋強塩基 → <b>フェノールフタレイン</b><br>強酸＋弱塩基 → <b>メチルオレンジ</b>", "say": "強い酸と強い塩基なら、どちらの指示薬も使えます。弱い酸と強い塩基なら、フェノールフタレイン。強い酸と弱い塩基なら、メチルオレンジです。弱い酸と弱い塩基は、急な変化がないので使えません。", "a": "koe/audio/ab5_titr_lesson/3_2.mp3"}, {"ic": "👀", "t": "グラフの読み方", "d": "スタートの pH：1 付近 強酸、3 付近 弱酸<br>13 付近 強塩基、11 付近 弱塩基", "say": "グラフは、スタートのペーハーを見ます。1くらいなら強酸、3くらいなら弱酸、13くらいなら強塩基、11くらいなら弱塩基です。", "a": "koe/audio/ab5_titr_lesson/3_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 指示薬は<b>強いほう</b>に合わせる<br>② 強塩基 → <b>フェノールフタレイン</b><br>③ 強酸 → <b>メチルオレンジ</b>", "say": "ポイントです。指示薬は強いほうに合わせます。強い塩基ならフェノールフタレイン、強い酸ならメチルオレンジです。", "a": "koe/audio/ab5_titr_lesson/3_4.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>

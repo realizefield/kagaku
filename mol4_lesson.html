@@ -433,6 +433,7 @@ body.sheet-on .rs.peek{background:#fde2df;}
 .matome2 li .rs{color:#cc0000;font-weight:700;padding:0 3px;display:inline-block;white-space:nowrap;line-height:1.5;}
 .say-btn{font-family:inherit;font-size:.8em;border:1px solid #94a3b8;background:#fff;border-radius:14px;padding:0 8px;margin-left:6px;cursor:pointer;vertical-align:middle;}
 </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <nav class="topnav"><span class="brand">⚗️ GAMBA 化学</span><span class="sep">|</span><a href="index.html">📊 単元表</a><a href="mol4_practice.html">🎯 練習問題へ</a></nav>
@@ -452,25 +453,55 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <main>
 <div class="unit" id="u1">
 <div class="unit-title"><span class="num">1</span>化学反応式とは</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>化学変化を化学式を使って表した式を<strong class="rs">化学反応式</strong>（反応式）といいます。</p><p>反応の前後で原子がなくなったり、新しく生まれたりはしません（原子の組み合わせが変わるだけ）。だから、<strong>左辺と右辺で、それぞれの原子の数が等しく</strong>なるように係数をつけます。</p></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】化学反応式の書き方</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">左辺に<strong class="rs">反応する物質</strong>（反応物）、右辺に<strong class="rs">できる物質</strong>（生成物）の化学式を書き、→で結ぶ</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の原子の数が等しくなるように<strong class="rs">係数</strong>をつける</div></div><div class="rule-item"><span class="rule-num">3</span><div class="rule-body">係数は<strong class="rs">いちばん簡単な整数</strong>にする。1は書かない</div></div></div></div>
 <div class="point-box"><span class="label">★ 係数の求め方は2通り</span><ul><li><strong class="rs">目算法</strong>：いちばん複雑な物質の係数を1として、順に合わせる（燃焼の式に便利）</li><li><strong class="rs">未定係数法</strong>：係数を a, b, c… とおいて連立方程式で解く（複雑な式に便利）</li></ul></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全1問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 両辺の<b>原子の数</b>を等しく</li><li>② 係数は簡単な整数、1は書かない</li><li>③ 求め方：<b>目算法</b>と<b>未定係数法</b></li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="b"><div class="q4-stem"><span class="q4-num">問1</span>化学反応式で、両辺で必ず等しくなるのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：分子の数</button>
 <button class="q4-c" data-v="b">イ：それぞれの原子の数</button>
 <button class="q4-c" data-v="c">ウ：係数の合計</button>
 <button class="q4-c" data-v="d">エ：物質の種類</button>
 </div><div class="q4-exp">正解は<strong>イ：それぞれの原子の数</strong>。<br>原子は消えたり生まれたりしないので、<strong>原子の数</strong>が等しくなります。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問2</span>化学反応式の左辺に書くのはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：溶媒</button>
+<button class="q4-c" data-v="b">イ：触媒</button>
+<button class="q4-c" data-v="c">ウ：生成物（できる物質）</button>
+<button class="q4-c" data-v="d">エ：反応物（反応する物質）</button>
+</div><div class="q4-exp">正解は<strong>エ：反応物（反応する物質）</strong>。<br>左辺に反応物、右辺に生成物を書き、→ で結びます。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問3</span>係数が1のときはどうするか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：書かない</button>
+<button class="q4-c" data-v="b">イ：必ず書く</button>
+<button class="q4-c" data-v="c">ウ：かっこに入れる</button>
+<button class="q4-c" data-v="d">エ：0と書く</button>
+</div><div class="q4-exp">正解は<strong>ア：書かない</strong>。<br>係数1は書きません。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問4</span>係数はどのようにするか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：いちばん簡単な整数の比</button>
+<button class="q4-c" data-v="b">イ：小数</button>
+<button class="q4-c" data-v="c">ウ：できるだけ大きな数</button>
+<button class="q4-c" data-v="d">エ：分数のまま</button>
+</div><div class="q4-exp">正解は<strong>ア：いちばん簡単な整数の比</strong>。<br>係数はいちばん簡単な整数にします。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>2H₂ ＋ O₂ → 2H₂O の左辺の H 原子は何個か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：2個</button>
+<button class="q4-c" data-v="b">イ：8個</button>
+<button class="q4-c" data-v="c">ウ：6個</button>
+<button class="q4-c" data-v="d">エ：4個</button>
+</div><div class="q4-exp">正解は<strong>エ：4個</strong>。<br>H₂ が2つなので H は 2×2＝4個です。右辺も H₂O 2つで4個。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u2">
 <div class="unit-title"><span class="num">2</span>目算法（燃焼の反応式）</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>C・H（・O）でできた物質が完全燃焼すると、<strong>二酸化炭素 CO₂ と水 H₂O</strong> ができます。</p></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題1】エタン C₂H₆ の完全燃焼の化学反応式を書け。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 反応物と生成物を書く：C₂H₆ ＋ O₂ → CO₂ ＋ H₂O</div><div>② C₂H₆ の係数を1として、C と H を合わせる：C₂H₆ ＋ O₂ → <strong>2</strong>CO₂ ＋ <strong>3</strong>H₂O</div><div>③ 右辺の O は 2×2＋3＝7個。O₂ の係数は 7/2：C₂H₆ ＋ <strong>7/2</strong>O₂ → 2CO₂ ＋ 3H₂O</div><div>④ 分数をなくすため両辺を2倍：2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</div><div>答え　<span class="ans">2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</span></div></div></div>
 <div class="mega"><span class="label">👀 目のつけどころ</span><br>燃焼の式は <strong class="rs">C → H → O</strong> の順に合わせます。O はいちばん最後。O₂ の係数が分数になったら、全体を2倍します。</div>
 <div class="tbl-wrap"><table class="t-table left"><tr><th>燃える物質</th><th>完全燃焼の化学反応式</th></tr><tr><td>メタン CH₄</td><td>CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</td></tr><tr><td>プロパン C₃H₈</td><td>C₃H₈ ＋ 5O₂ → 3CO₂ ＋ 4H₂O</td></tr><tr><td>エチレン C₂H₄</td><td>C₂H₄ ＋ 3O₂ → 2CO₂ ＋ 2H₂O</td></tr><tr><td>アセチレン C₂H₂</td><td>2C₂H₂ ＋ 5O₂ → 4CO₂ ＋ 2H₂O</td></tr><tr><td>エタノール C₂H₅OH</td><td>C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O</td></tr><tr><td>メタノール CH₃OH</td><td>2CH₃OH ＋ 3O₂ → 2CO₂ ＋ 4H₂O</td></tr></table></div>
 <div class="mistake-box"><div class="mb-title">❌ よくある間違い</div><div class="mb-body"><div class="mb-row"><span class="mb-wrong">✕ エタノールの O を数え忘れる</span><br><span class="mb-right">○ C₂H₅OH の中にも O が1個ある。右辺の O（7個）から 1個引いて、O₂ は 3個</span></div></div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① <b>C → H → O</b> の順に合わせる</li><li>② O₂ が分数なら<b>2倍</b></li><li>③ エタノールは中の <b>O</b> も数える</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>プロパン C₃H₈ の完全燃焼で、O₂ の係数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
 <button class="q4-c" data-v="b">イ：4</button>
 <button class="q4-c" data-v="c">ウ：5</button>
@@ -481,14 +512,34 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：4Ag ＋ 2O₂ → 2Ag₂O</button>
 <button class="q4-c" data-v="d">エ：4Ag ＋ O₂ → 2Ag₂O</button>
 </div><div class="q4-exp">正解は<strong>エ：4Ag ＋ O₂ → 2Ag₂O</strong>。<br>O₂ 1個で Ag₂O が2個、Ag は4個。<strong>4Ag＋O₂→2Ag₂O</strong></div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>メタン CH₄ の完全燃焼の化学反応式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：CH₄ ＋ O₂ → CO₂ ＋ H₂O</button>
+<button class="q4-c" data-v="b">イ：CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</button>
+<button class="q4-c" data-v="c">ウ：2CH₄ ＋ O₂ → 2CO₂ ＋ H₂O</button>
+<button class="q4-c" data-v="d">エ：CH₄ ＋ 3O₂ → CO₂ ＋ 2H₂O</button>
+</div><div class="q4-exp">正解は<strong>イ：CH₄ ＋ 2O₂ → CO₂ ＋ 2H₂O</strong>。<br>C → H → O の順に合わせます。右辺の O は 2＋2＝4個なので O₂ は2。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問4</span>燃焼の式で、最後に合わせる原子はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：N</button>
+<button class="q4-c" data-v="b">イ：H</button>
+<button class="q4-c" data-v="c">ウ：C</button>
+<button class="q4-c" data-v="d">エ：O</button>
+</div><div class="q4-exp">正解は<strong>エ：O</strong>。<br>燃焼の式は C → H → O の順。O はいちばん最後です。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問5</span>エタノール C₂H₅OH の完全燃焼で、O₂ の係数はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：7</button>
+<button class="q4-c" data-v="b">イ：3</button>
+<button class="q4-c" data-v="c">ウ：7/2</button>
+<button class="q4-c" data-v="d">エ：2</button>
+</div><div class="q4-exp">正解は<strong>イ：3</strong>。<br>C₂H₅OH ＋ 3O₂ → 2CO₂ ＋ 3H₂O。エタノールの中の O 1個を忘れないこと。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u3">
 <div class="unit-title"><span class="num">3</span>未定係数法</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="ex-box hide-ans"><div class="ex-title">【例題2】a C₂H₆ ＋ b O₂ → c CO₂ ＋ d H₂O の係数を未定係数法で求めよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>C について：2a ＝ c ……①　H について：6a ＝ 2d ……②　O について：2b ＝ 2c ＋ d ……③</div><div>a＝1 とすると、①より c＝2、②より d＝3、③より 2b＝4＋3 → b＝7/2</div><div>全体を2倍して a＝2, b＝7, c＝4, d＝6</div><div>答え　<span class="ans">2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</span></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題3】a Cu ＋ b HNO₃ → c Cu(NO₃)₂ ＋ d NO ＋ e H₂O（希硝酸）</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>Cu：a＝c ①　H：b＝2e ②　N：b＝2c＋d ③　O：3b＝6c＋d＋e ④</div><div>a＝c＝1 として ② を ③④ に入れる：2e＝2＋d、6e＝6＋d＋e → 5e＝6＋d</div><div>引き算して 3e＝4 → e＝4/3、d＝2/3、b＝8/3</div><div>全体を3倍して a＝3, b＝8, c＝3, d＝2, e＝4</div><div>答え　<span class="ans">3Cu ＋ 8HNO₃ → 3Cu(NO₃)₂ ＋ 2NO ＋ 4H₂O</span></div></div></div>
 <div class="tatoe"><span class="label">🧸 たとえると</span><br>未定係数法は「パズルを式にして解く」方法です。迷ったら、原子ごとに「左の数＝右の数」の式を書けば必ず解けます。</div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 原子ごとに<b>左 ＝ 右</b>の式</li><li>② どれかを <b>1</b> とおいて解く</li><li>③ 分数は最後に整数にする</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="a"><div class="q4-stem"><span class="q4-num">問1</span>a NH₃ ＋ b O₂ → c NO ＋ d H₂O の係数として正しいものは？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：a＝4, b＝5, c＝4, d＝6</button>
 <button class="q4-c" data-v="b">イ：a＝2, b＝5, c＝2, d＝3</button>
 <button class="q4-c" data-v="c">ウ：a＝4, b＝3, c＝4, d＝6</button>
@@ -499,15 +550,35 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：2</button>
 <button class="q4-c" data-v="d">エ：11</button>
 </div><div class="q4-exp">正解は<strong>イ：8</strong>。<br>S は左に 4×2＝8個。<strong>8</strong>SO₂。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問3</span>未定係数法とはどんな方法か。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：電子の数で合わせる</button>
+<button class="q4-c" data-v="b">イ：係数を文字でおき、原子ごとに式を立てて解く</button>
+<button class="q4-c" data-v="c">ウ：いちばん複雑な物質の係数を1にして順に合わせる</button>
+<button class="q4-c" data-v="d">エ：質量で合わせる</button>
+</div><div class="q4-exp">正解は<strong>イ：係数を文字でおき、原子ごとに式を立てて解く</strong>。<br>係数を a, b, c…とおいて、原子ごとに「左の数＝右の数」の式を立てます。</div></div>
+<div class="q4" data-add="1" data-correct="c"><div class="q4-stem"><span class="q4-num">問4</span>a C₂H₆ ＋ b O₂ → c CO₂ ＋ d H₂O で、C についての式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：6a ＝ c</button>
+<button class="q4-c" data-v="b">イ：2a ＝ 2c</button>
+<button class="q4-c" data-v="c">ウ：2a ＝ c</button>
+<button class="q4-c" data-v="d">エ：a ＝ c</button>
+</div><div class="q4-exp">正解は<strong>ウ：2a ＝ c</strong>。<br>左辺の C は 2a 個、右辺は c 個なので 2a ＝ c です。</div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問5</span>3Cu ＋ 8HNO₃ → 3Cu(NO₃)₂ ＋ 2NO ＋ □H₂O の □ はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：3</button>
+<button class="q4-c" data-v="b">イ：8</button>
+<button class="q4-c" data-v="c">ウ：2</button>
+<button class="q4-c" data-v="d">エ：4</button>
+</div><div class="q4-exp">正解は<strong>エ：4</strong>。<br>H について：左辺 8個 ＝ 右辺 2×□ なので □＝4 です。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 <div class="unit" id="u4">
 <div class="unit-title"><span class="num">4</span>イオン反応式</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="mol4_lesson-3"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
 <div class="read-box"><p>水溶液中のイオンが関係する反応では、<strong>反応にかかわらないイオンを除いて</strong>、かかわるイオンだけで表すことがあります。これを<strong class="rs">イオン反応式</strong>といいます。</p></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題4】AgNO₃ ＋ NaCl → AgCl↓ ＋ NaNO₃ をイオン反応式にせよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>① 水溶液中のイオンで書く：Ag⁺ ＋ NO₃⁻ ＋ Na⁺ ＋ Cl⁻ → AgCl ＋ Na⁺ ＋ NO₃⁻</div><div>② 両辺で変わらない Na⁺ と NO₃⁻ を消す</div><div>答え　<span class="ans">Ag⁺ ＋ Cl⁻ → AgCl</span></div></div></div>
 <div class="rule-box" data-juyo="true"><div class="rule-box-title">【重要】イオン反応式のきまり</div><div class="rule-box-body"><div class="rule-item"><span class="rule-num">1</span><div class="rule-body">両辺の<strong class="rs">原子の数</strong>が等しい</div></div><div class="rule-item"><span class="rule-num">2</span><div class="rule-body">両辺の<strong class="rs">電荷の合計</strong>も等しい</div></div></div></div>
 <div class="ex-box hide-ans"><div class="ex-title">【例題5】a Cu ＋ b Ag⁺ → c Cu²⁺ ＋ d Ag を完成させよ。</div><button class="ex-toggle">👀 解き方と答えを見る</button><div class="ex-ans"><div>原子：a＝c、b＝d　電荷：b＝2c</div><div>c＝1 とすると a＝1, b＝2, d＝2</div><div>答え　<span class="ans">Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag</span></div></div></div>
-<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全2問）</div>
+<!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 変わらないイオンは<b>消す</b></li><li>② <b>原子の数</b>と<b>電荷の合計</b>を両辺でそろえる</li></ul></div><!--/koe-->
+<!--koe--><div class="step-label">③ 4択で確かめる</div><!--/koe-->
+<div class="minitest-wrap"><div class="mt-title">✏️ 確認テスト（全5問）</div>
 <div class="q4" data-correct="c"><div class="q4-stem"><span class="q4-num">問1</span>CuSO₄ ＋ BaCl₂ → BaSO₄↓ ＋ CuCl₂ のイオン反応式は？</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：Cu²⁺ ＋ 2Cl⁻ → CuCl₂</button>
 <button class="q4-c" data-v="b">イ：Cu²⁺ ＋ Ba²⁺ → CuBa</button>
 <button class="q4-c" data-v="c">ウ：Ba²⁺ ＋ SO₄²⁻ → BaSO₄</button>
@@ -518,6 +589,21 @@ body.sheet-on .rs.peek{background:#fde2df;}
 <button class="q4-c" data-v="c">ウ：2Al ＋ 3H⁺ → 2Al³⁺ ＋ 3H₂</button>
 <button class="q4-c" data-v="d">エ：2Al ＋ 6H⁺ → 2Al³⁺ ＋ 3H₂</button>
 </div><div class="q4-exp">正解は<strong>エ：2Al ＋ 6H⁺ → 2Al³⁺ ＋ 3H₂</strong>。<br>電荷：b＝3c、H：b＝2d、Al：a＝c。c＝2 とすると b＝6, d＝3。<strong>2Al＋6H⁺→2Al³⁺＋3H₂</strong></div></div>
+<div class="q4" data-add="1" data-correct="d"><div class="q4-stem"><span class="q4-num">問3</span>イオン反応式で、両辺でそろえるものはどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：質量だけ</button>
+<button class="q4-c" data-v="b">イ：分子の数</button>
+<button class="q4-c" data-v="c">ウ：原子の数だけ</button>
+<button class="q4-c" data-v="d">エ：原子の数と電荷の合計</button>
+</div><div class="q4-exp">正解は<strong>エ：原子の数と電荷の合計</strong>。<br>イオン反応式は、原子の数と電荷の合計の両方を等しくします。</div></div>
+<div class="q4" data-add="1" data-correct="b"><div class="q4-stem"><span class="q4-num">問4</span>AgNO₃ ＋ NaCl → AgCl ＋ NaNO₃ のイオン反応式はどれか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：AgNO₃ → Ag⁺ ＋ NO₃⁻</button>
+<button class="q4-c" data-v="b">イ：Ag⁺ ＋ Cl⁻ → AgCl</button>
+<button class="q4-c" data-v="c">ウ：Na⁺ ＋ NO₃⁻ → NaNO₃</button>
+<button class="q4-c" data-v="d">エ：Na ＋ Cl → NaCl</button>
+</div><div class="q4-exp">正解は<strong>イ：Ag⁺ ＋ Cl⁻ → AgCl</strong>。<br>反応にかかわらない Na⁺ と NO₃⁻ を消すと Ag⁺ ＋ Cl⁻ → AgCl になります。</div></div>
+<div class="q4" data-add="1" data-correct="a"><div class="q4-stem"><span class="q4-num">問5</span>Cu ＋ 2Ag⁺ → Cu²⁺ ＋ 2Ag の左辺の電荷の合計はいくつか。</div><div class="q4-choices"><button class="q4-c" data-v="a">ア：＋2</button>
+<button class="q4-c" data-v="b">イ：＋1</button>
+<button class="q4-c" data-v="c">ウ：－2</button>
+<button class="q4-c" data-v="d">エ：0</button>
+</div><div class="q4-exp">正解は<strong>ア：＋2</strong>。<br>Ag⁺ が2個なので＋2。右辺も Cu²⁺ で＋2 になっています。</div></div>
 <div class="mt-result"></div><button class="mt-reset" onclick="resetBlock(this)">↻ もう一度</button></div>
 </div>
 
@@ -719,5 +805,6 @@ document.querySelectorAll('.mt-reset').forEach(function(b){
 function closePop(){document.getElementById('popBg').classList.remove('show');if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 </script>
+<!--koe--><script>window.KOE={"mol4_lesson-0": [{"ic": "📝", "t": "化学反応式", "d": "化学変化を<b>化学式</b>で表した式<br>左辺 ＝ 反応物、右辺 ＝ 生成物", "say": "化学変化を、化学式を使って表した式を、化学反応式といいます。左に反応する物質、右にできる物質を書いて、矢印で結びます。", "a": "koe/audio/mol4_lesson/0_0.mp3"}, {"ic": "⚖️", "t": "原子の数をそろえる", "d": "原子はなくならない、生まれない<br>→ 両辺の<b>原子の数</b>を等しくする", "say": "反応の前と後で、原子がなくなったり、新しく生まれたりはしません。組み合わせが変わるだけです。だから、左と右で、それぞれの原子の数が等しくなるように係数をつけます。", "a": "koe/audio/mol4_lesson/0_1.mp3"}, {"ic": "🔢", "t": "係数のきまり", "d": "<b>いちばん簡単な整数</b>にする<br><b>1</b>は書かない", "say": "係数は、いちばん簡単な整数にします。1は書きません。", "a": "koe/audio/mol4_lesson/0_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 両辺の<b>原子の数</b>を等しく<br>② 係数は簡単な整数、1は書かない<br>③ 求め方：<b>目算法</b>と<b>未定係数法</b>", "say": "ポイントです。両辺の原子の数を等しくします。係数は簡単な整数で、1は書きません。係数の求め方には、目算法と未定係数法の2通りがあります。", "a": "koe/audio/mol4_lesson/0_3.mp3"}], "mol4_lesson-1": [{"ic": "🔥", "t": "完全燃焼", "d": "C・H（・O）の物質が燃えると<br><b>CO₂</b> と <b>H₂O</b> ができる", "say": "炭素と水素でできた物質が完全燃焼すると、二酸化炭素と水ができます。", "a": "koe/audio/mol4_lesson/1_0.mp3"}, {"ic": "1️⃣", "t": "C → H → O の順", "d": "C₂H₆ の係数を1として C、H を合わせる<br>C₂H₆ ＋ O₂ → <b>2</b>CO₂ ＋ <b>3</b>H₂O", "say": "エタンで考えます。いちばん複雑なエタンの係数を1として、まず炭素、次に水素を合わせます。二酸化炭素が2、水が3になります。", "a": "koe/audio/mol4_lesson/1_1.mp3"}, {"ic": "2️⃣", "t": "O は最後", "d": "右辺の O は 2×2＋3 ＝ 7個<br>O₂ の係数は <b>7/2</b>", "say": "酸素はいちばん最後に合わせます。右の酸素原子は、2かける2たす3で7個。だから酸素分子の係数は、2分の7です。", "a": "koe/audio/mol4_lesson/1_2.mp3"}, {"ic": "3️⃣", "t": "分数は2倍", "d": "全体を2倍<br><b>2C₂H₆ ＋ 7O₂ → 4CO₂ ＋ 6H₂O</b>", "say": "分数をなくすために、全体を2倍します。これで完成です。", "a": "koe/audio/mol4_lesson/1_3.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① <b>C → H → O</b> の順に合わせる<br>② O₂ が分数なら<b>2倍</b><br>③ エタノールは中の <b>O</b> も数える", "say": "ポイントです。炭素、水素、酸素の順に合わせます。酸素分子の係数が分数になったら全体を2倍します。エタノールのように、物質の中に酸素がある場合は、それも数えましょう。", "a": "koe/audio/mol4_lesson/1_4.mp3"}], "mol4_lesson-2": [{"ic": "🔤", "t": "未定係数法", "d": "係数を <b>a, b, c, d</b> とおいて<br>原子ごとに「左 ＝ 右」の式をつくる", "say": "未定係数法は、係数をエー、ビー、シー、ディーとおいて、原子ごとに、左の数と右の数が等しいという式をつくる方法です。", "a": "koe/audio/mol4_lesson/2_0.mp3"}, {"ic": "📐", "t": "式をつくる", "d": "C：2a ＝ c　H：6a ＝ 2d<br>O：2b ＝ 2c ＋ d", "say": "エタンの燃焼なら、炭素について、2エーイコールシー。水素について、6エーイコール2ディー。酸素について、2ビーイコール2シーたすディー、となります。", "a": "koe/audio/mol4_lesson/2_1.mp3"}, {"ic": "🧩", "t": "a ＝ 1 として解く", "d": "c ＝ 2、d ＝ 3、b ＝ 7/2<br>→ 2倍して 2, 7, 4, 6", "say": "エーを1とすると、シーは2、ディーは3、ビーは2分の7。全体を2倍して、2、7、4、6です。", "a": "koe/audio/mol4_lesson/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 原子ごとに<b>左 ＝ 右</b>の式<br>② どれかを <b>1</b> とおいて解く<br>③ 分数は最後に整数にする", "say": "ポイントです。原子ごとに、左イコール右の式を書きます。どれかを1とおいて解き、分数が出たら最後に整数にします。迷ったら、この方法で必ず解けます。", "a": "koe/audio/mol4_lesson/2_3.mp3"}], "mol4_lesson-3": [{"ic": "✂️", "t": "イオン反応式", "d": "反応にかかわらないイオンを<b>除いて</b><br>かかわるイオンだけで表す", "say": "水溶液の中のイオンが関係する反応では、反応にかかわらないイオンを除いて、かかわるイオンだけで表すことがあります。これをイオン反応式といいます。", "a": "koe/audio/mol4_lesson/3_0.mp3"}, {"ic": "🧪", "t": "例：塩化銀の沈殿", "d": "Ag⁺ ＋ NO₃⁻ ＋ Na⁺ ＋ Cl⁻ → AgCl ＋ Na⁺ ＋ NO₃⁻<br>→ <b>Ag⁺ ＋ Cl⁻ → AgCl</b>", "say": "硝酸銀と塩化ナトリウムの反応では、両辺で変わらないナトリウムイオンと硝酸イオンを消します。銀イオンと塩化物イオンから、塩化銀ができる、という式になります。", "a": "koe/audio/mol4_lesson/3_1.mp3"}, {"ic": "⚡", "t": "電荷もそろえる", "d": "Cu ＋ <b>2</b>Ag⁺ → Cu²⁺ ＋ <b>2</b>Ag<br>電荷：左 ＋2 ＝ 右 ＋2", "say": "イオン反応式では、原子の数だけでなく、電荷の合計も両辺で等しくします。銅と銀イオンの反応では、銀イオンが2つで、左右の電荷がプラス2でそろいます。", "a": "koe/audio/mol4_lesson/3_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 変わらないイオンは<b>消す</b><br>② <b>原子の数</b>と<b>電荷の合計</b>を両辺でそろえる", "say": "ポイントです。変わらないイオンは消します。原子の数と、電荷の合計の両方を、左右でそろえましょう。", "a": "koe/audio/mol4_lesson/3_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>
