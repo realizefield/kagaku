@@ -97,6 +97,7 @@
         .next-link { display: inline-block; margin: 20px 8px 0; padding: 12px 24px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
         .next-link.sub { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
     </style>
+<!--koe--><link rel="stylesheet" href="koe/koe.css"><!--/koe-->
 </head>
 <body class="sheet-on">
 <canvas id="confetti-canvas"></canvas>
@@ -120,6 +121,9 @@
     <!-- セクション1：同素体 -->
     <div class="section-box">
         <div class="section-title">1. 同素体</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-0"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
         <p>
             <span class="rs">同素体</span>……同じ<span class="rs">元素</span>からできている単体であるが、原子の結合の仕方が異なるため性質の異なる物質どうしをいう。
         </p>
@@ -169,11 +173,15 @@
                 <td>常温で安定し毒性は少ない。マッチをこする<span class="rs">側板</span>に使われる。</td>
             </tr>
         </table>
-    </div>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 同素体は <b>S・C・O・P</b>（スコップ）</li><li>② 黒鉛は電気を<b>通す</b>、ダイヤモンドは通さない</li><li>③ 黄リンは<b>水中</b>で保存</li></ul></div><!--/koe-->
+</div>
 
     <!-- セクション2：炎色反応 -->
     <div class="section-box">
         <div class="section-title">2. 炎色反応による元素の識別</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-1"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
         <p>白金線に金属をつけ火中に入れると炎の色が特定の色に変わる。これを<span class="rs">炎色反応</span>という。</p>
         <div class="point-box">
             【暗記】「リアカーなき K村、動力を借るとうすれどもくれない馬力」<br>
@@ -201,11 +209,15 @@
                 <td><span class="rs">緑</span></td>
             </tr>
         </table>
-    </div>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① Na は<b>黄</b>、K は<b>紫</b>、Cu は<b>緑</b></li><li>② Li <b>赤</b>・Sr <b>紅</b>・Ca <b>橙</b>・Ba <b>黄緑</b></li></ul></div><!--/koe-->
+</div>
 
     <!-- セクション3：沈殿反応 -->
     <div class="section-box">
         <div class="section-title">3. 沈殿反応による元素の識別</div>
+<!--koe--><div class="step-label">① 【解説】を聞く</div><div class="koe" data-koe="kagaku3-2"></div><div class="step-label">② 赤シートで覚える</div><!--/koe-->
+
+
         <table>
             <tr>
                 <th style="width:20%;">検出する元素</th>
@@ -223,7 +235,8 @@
                 <td class="left"><span class="rs">炭酸カルシウム</span> CaCO₃ の白色沈殿が生じる<br>Ca(OH)₂ ＋ CO₂ → CaCO₃↓</td>
             </tr>
         </table>
-    </div>
+    <!--koe--><div class="point-add"><span class="pa-label">⭐ ポイント</span><ul><li>① 塩素 → <b>硝酸銀</b>で AgCl の白色沈殿</li><li>② 二酸化炭素 → <b>石灰水</b>が白くにごる</li></ul></div><!--/koe-->
+</div>
 
     <div class="mt-box" id="minitest">
         <div class="mt-head">✏️ ミニテスト（4択・7問）</div>
@@ -452,5 +465,6 @@ var cvs=document.getElementById("confetti-canvas"), ctx=cvs.getContext("2d"), pt
 function startCnf(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; pts=[]; for(var i=0;i<150;i++) pts.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height-cvs.height,s:Math.random()*8+4,sp:Math.random()*3+2,c:"hsl("+Math.random()*360+",80%,60%)"}); updateCnf(); setTimeout(function(){ pts=[]; ctx.clearRect(0,0,cvs.width,cvs.height); },3500); }
 function updateCnf(){ if(pts.length===0) return; ctx.clearRect(0,0,cvs.width,cvs.height); pts.forEach(function(p){ p.y+=p.sp; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); requestAnimationFrame(updateCnf); }
 </script>
+<!--koe--><script>window.KOE={"kagaku3-0": [{"ic": "💎", "t": "同素体とは", "d": "同じ<b>元素</b>からできた単体なのに<br>結合の仕方がちがうので<b>性質がちがう</b>物質どうし", "say": "同素体とは、同じ元素からできている単体なのに、原子のつながり方がちがうため、性質がちがう物質どうしのことです。", "a": "koe/audio/kagaku3/0_0.mp3"}, {"ic": "🪏", "t": "覚え方は「スコップ」", "d": "同素体がある元素は<br><b>S・C・O・P</b> ＝「スコップ」", "say": "同素体がある元素は、硫黄、炭素、酸素、リンの4つです。元素記号の頭文字をつなげて、スコップと覚えます。", "a": "koe/audio/kagaku3/0_1.mp3"}, {"ic": "👑", "t": "硫黄の同素体", "d": "<b>斜方硫黄</b>：王冠型 S₈、黄色、いちばん安定<br>単斜硫黄：針状　ゴム状硫黄：急冷してできる<br>→ 放置すると<b>斜方硫黄</b>になる", "say": "硫黄の同素体は3つです。斜方硫黄は、王冠の形をした分子で、黄色い固体です。いちばん安定しています。単斜硫黄は針のような形、ゴム状硫黄は、とかした硫黄を急に冷やしてできます。どちらも、置いておくと斜方硫黄にもどります。", "a": "koe/audio/kagaku3/0_2.mp3"}, {"ic": "✏️", "t": "炭素の同素体", "d": "ダイヤモンド：とても<b>硬い</b>、電気を<b>通さない</b><br>黒鉛：軟らかい、電気を<b>通す</b><br>フラーレン：<b>サッカーボール</b>型", "say": "炭素の同素体です。ダイヤモンドはとても硬く、電気を通しません。鉛筆のしんに使われる黒鉛は、軟らかくて、電気を通します。フラーレンは、サッカーボールの形をした分子です。", "a": "koe/audio/kagaku3/0_3.mp3"}, {"ic": "🌬️", "t": "酸素の同素体", "d": "酸素 O₂：無色・無臭<br>オゾン O₃：<b>淡青色</b>・特異臭・強い<b>酸化</b>力<br>→ 水の殺菌に使われる", "say": "酸素の同素体は、酸素とオゾンです。酸素は色もにおいもありません。オゾンは、うすい青色で、独特のにおいがあり、強い酸化力をもちます。飲み水の殺菌にも使われます。", "a": "koe/audio/kagaku3/0_4.mp3"}, {"ic": "🔥", "t": "リンの同素体", "d": "<b>黄リン</b>：約60℃で自然発火 → <b>水中</b>で保存、毒性あり<br>赤リン：安定、マッチの側薬", "say": "リンの同素体は、黄リンと赤リンです。黄リンは、約60度で自然に火がつくので、水の中で保存します。毒性もあります。赤リンは安定していて、マッチ箱のこする面に使われます。", "a": "koe/audio/kagaku3/0_5.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 同素体は <b>S・C・O・P</b>（スコップ）<br>② 黒鉛は電気を<b>通す</b>、ダイヤモンドは通さない<br>③ 黄リンは<b>水中</b>で保存", "say": "ポイントです。同素体はスコップ。黒鉛は電気を通すけれど、ダイヤモンドは通しません。黄リンは自然発火するので水中で保存します。", "a": "koe/audio/kagaku3/0_6.mp3"}], "kagaku3-1": [{"ic": "🎆", "t": "炎色反応とは", "d": "金属を炎に入れると<br>元素ごとに<b>決まった色</b>の炎が出る", "say": "炎色反応は、白金線に金属の成分をつけて炎に入れると、元素ごとに決まった色の炎が出る現象です。花火の色も、この炎色反応です。", "a": "koe/audio/kagaku3/1_0.mp3"}, {"ic": "🛒", "t": "ごろ合わせ", "d": "「<b>リアカーなき K村、動力を借るとうすれども くれない馬力</b>」", "say": "ごろ合わせで覚えましょう。リアカーなき、ケーむら、どうりょくをかるとうすれども、くれないばりき、です。", "a": "koe/audio/kagaku3/1_1.mp3"}, {"ic": "🌈", "t": "7つの色", "d": "Li <b>赤</b>　Na <b>黄</b>　K <b>紫</b>　Ca <b>橙</b><br>Sr <b>紅</b>　Ba <b>黄緑</b>　Cu <b>緑</b>", "say": "リチウムは赤、ナトリウムは黄色、カリウムは紫、カルシウムはだいだい色、ストロンチウムは紅色、バリウムは黄緑、銅は緑です。", "a": "koe/audio/kagaku3/1_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① Na は<b>黄</b>、K は<b>紫</b>、Cu は<b>緑</b><br>② Li <b>赤</b>・Sr <b>紅</b>・Ca <b>橙</b>・Ba <b>黄緑</b>", "say": "ポイントです。特によく出るのは、ナトリウムの黄色、カリウムの紫、銅の緑です。リチウムの赤、ストロンチウムの紅、カルシウムのだいだい、バリウムの黄緑も、ごろ合わせで確かめましょう。", "a": "koe/audio/kagaku3/1_3.mp3"}], "kagaku3-2": [{"ic": "🧫", "t": "沈殿で見分ける", "d": "水に溶けない固体（<b>沈殿</b>）ができるかどうかで<br>元素や物質を見分ける", "say": "最後は沈殿反応です。水に溶けない固体、つまり沈殿ができるかどうかで、ふくまれている元素や物質を見分けます。", "a": "koe/audio/kagaku3/2_0.mp3"}, {"ic": "🧂", "t": "塩素の検出", "d": "<b>硝酸銀</b>水溶液を加える<br>→ 塩化銀 AgCl の<b>白色</b>沈殿", "say": "塩素を調べるときは、硝酸銀水溶液を加えます。塩素があれば、塩化銀の白い沈殿ができます。", "a": "koe/audio/kagaku3/2_1.mp3"}, {"ic": "🫧", "t": "二酸化炭素の検出", "d": "<b>石灰水</b>に通じる<br>→ 炭酸カルシウム CaCO₃ の<b>白色</b>沈殿（白くにごる）", "say": "二酸化炭素を調べるときは、石灰水に通します。二酸化炭素があれば、炭酸カルシウムの白い沈殿ができて、石灰水が白くにごります。", "a": "koe/audio/kagaku3/2_2.mp3"}, {"point": true, "ic": "⭐", "t": "ポイント", "d": "① 塩素 → <b>硝酸銀</b>で AgCl の白色沈殿<br>② 二酸化炭素 → <b>石灰水</b>が白くにごる", "say": "ポイントです。塩素は硝酸銀で塩化銀の白い沈殿。二酸化炭素は石灰水が白くにごる。この2つをセットで覚えましょう。", "a": "koe/audio/kagaku3/2_3.mp3"}]};</script><script src="koe/koe.js"></script><!--/koe-->
 </body>
 </html>
